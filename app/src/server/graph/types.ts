@@ -8,8 +8,10 @@ export type WardSlug = "meguro" | "shibuya" | "minato";
 export type SourceDocumentMeta = {
   id: string;
   file: string;
+  /** markdown: one chunk per `## ` section. item-list-json: one chunk per listed item. */
+  format: "markdown" | "item-list-json";
   title: string;
-  sourceType: "official_municipal_guidance" | "official_municipal_fee_notice";
+  sourceType: "official_municipal_guidance" | "official_municipal_fee_notice" | "official_reception_item_list";
   url: string;
   verifiedAt: string;
 };
@@ -17,18 +19,20 @@ export type SourceDocumentMeta = {
 export type RuleKind =
   /** Collected as municipal bulky waste with a listed fee. */
   | "bulky_fee"
-  /** Collected as bulky waste, but the fee is not on the published list and must be confirmed. */
-  | "bulky_confirm_fee"
   /** Not collected by the ward; a separate legal route applies. */
   | "not_accepted";
+
+/** Which measurement a size band is defined on, matching how the ward words its bands. */
+export type Measure = "any" | "width" | "height" | "longestSide" | "twoLongestSum";
 
 export type SizeBand = {
   id: string;
   label: string;
-  /** Inclusive lower bound on the item's width in cm. */
-  minWidthCm: number;
-  /** Exclusive upper bound on the item's width in cm. */
-  maxWidthCm: number;
+  measure: Measure;
+  /** Exclusive lower bound in cm ("over X cm"). */
+  minCm: number;
+  /** Inclusive upper bound in cm ("X cm or less"). */
+  maxCm: number;
 };
 
 export type DisposalRuleDef = {
@@ -37,11 +41,12 @@ export type DisposalRuleDef = {
   kind: RuleKind;
   sizeBand: SizeBand;
   feeJpy: number | null;
-  /** Short label for what the fee covers, e.g. "Sofa for two or more people". */
+  /** Sticker split as the ward lists it, e.g. "2 × A (¥200) + 3 × B (¥300)". */
+  stickers: string | null;
   feeLabel: string;
   bookingChannelId: string | null;
   instructions: string;
-  /** Supporting evidence: the document and section heading the rule was extracted from. */
+  /** Supporting evidence: the document and chunk section (heading, or listed item name) it came from. */
   documentId: string;
   section: string;
 };
@@ -59,7 +64,6 @@ export type WardPackage = {
   status: "loaded" | "not_loaded";
   /** Days the ward says collection can take after booking. */
   collectionLeadDays: number;
-  stickerDenominationsJpy: number[];
   documents: SourceDocumentMeta[];
   bookingChannels: BookingChannel[];
   rules: DisposalRuleDef[];
@@ -75,11 +79,13 @@ export type SourceChunk = {
 
 export type LoadedDocument = SourceDocumentMeta & { contentHash: string; chunks: SourceChunk[] };
 
+export type Dimensions = { widthCm: number; depthCm: number; heightCm: number };
+
 export type RuleLookupInput = {
   ward: WardSlug;
   /** Canonical category slug (see categories.ts). */
   category: string;
-  widthCm: number;
+  dimensions: Dimensions;
 };
 
 /** What the decision engine gets back for one item. */
@@ -88,6 +94,9 @@ export type RuleEvidence = {
   kind: RuleKind;
   category: string;
   sizeBandLabel: string;
+  /** The measured value the band was chosen on, e.g. 152 for "two longest sides = 152 cm". */
+  measuredCm: number | null;
+  measure: Measure;
   feeJpy: number | null;
   feeLabel: string;
   stickerCombination: string | null;

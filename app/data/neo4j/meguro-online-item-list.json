@@ -1,0 +1,2594 @@
+{
+ "source": "Meguro City Oversized Garbage Reception Center — online item list (粗大ごみ受付センター インターネット申込 品目一覧)",
+ "ward": "meguro",
+ "url": "https://www2.sodai-web.jp/sodai/itemSelect.na?id=10&ptype=4",
+ "entryUrl": "https://www2.sodai-web.jp/meguro/index.html",
+ "retrievedAt": "2026-12-12",
+ "note": "Full list as returned by the item-type searches (5 categories). Items not on the list must be booked by phone. Fees in yen per item; ticketA = ¥200 sticker count, ticketB = ¥300 sticker count, as listed.",
+ "counts": {
+  "電気・ガス・石油・厨房器具": 64,
+  "家具・寝具・建具": 162,
+  "OA機器": 8,
+  "趣味・スポーツ・レジャー用品": 45,
+  "その他・作業用具": 89,
+  "total": 368
+ },
+ "items": [
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "アイロン台",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "アンテナ（テレビアンテナ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ウォシュレット・便座",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （アンプ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （ＬＤ（レーザーディスク）プレイヤー）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （カセットデッキ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （ＣＤプレイヤー）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （チューナー）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （ラジオ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （ラジカセ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーディオ機器 （レコードプレーヤー）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーブン",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーブントースター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "オーブンレンジ （電気またはガス）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "加湿器",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "換気扇",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "換気扇フード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ガステーブル （ガスコンロ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "空気清浄機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "グリル鍋",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "コーヒーメーカー・エスプレッソマシン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "小型調理器",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "こたつ （家具調）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "こたつ （こたつ板、家具調こたつを除く）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "こたつ板",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "米びつ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "食器洗い乾燥機 （乾燥機）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "食器乾燥機 （乾燥機）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "照明器具",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ジューサーミキサー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "浄水器（整水器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "除湿器 【外国製で冷媒としてプロパンガス使用のものを除く】",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "炊飯器 （６合炊き以上）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ステレオセット 幅が５０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ステレオセット 幅が５０ｃｍ超～９０ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ステレオセット 幅が９０ｃｍ超",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "スピーカー （楽器用アンプ）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "スピーカー（１個） 最大辺 ５０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "スピーカー（１個） 最大辺 ５０ｃｍ超",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ズボンプレッサー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "扇風機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "掃除機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "暖房器具 【オイルヒーター】",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "暖房器具 【温風ヒーター】",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "暖房器具 【ファンヒーター】",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "暖房器具 【ストーブ・電気ストーブ・ハロゲンヒーター】",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "暖房器具 【パネルヒーター】",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "電気鍋",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "電子レンジ",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "電磁調理器 （ＩＨ調理器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "時計 （置時計、掛時計、柱時計）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "パン焼き機 （パン作り機）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ビデオ（ＤＶＤ）デッキ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ビデオプロジェクター （プロジェクター）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "布団乾燥機 （乾燥機）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "風呂釜",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ホットプレート",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ポット",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ミシン （卓上型以外：箱型、足踏み式）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ミシン （卓上型）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "無線機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "餅つき器",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "湯沸器",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "電気・ガス・石油・厨房器具",
+   "item": "ロースター （魚焼き器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "アコーデオンカーテン （高さ２００ｃｍ以下）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "衣装箱（収納箱：プラスチック製等）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "衣装箱 （行李：こうり）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "衣装箱 （茶箱）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "衣装箱 （布張りファンシーケース）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （ソファー。応接用一人掛け）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （ソファー。応接用二人以上掛け ２００ｃｍ以下）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子（ＯＡチェアー・子供学習用椅子）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （折りたたみ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （座椅子：1人掛け、回転しないもの）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （座椅子：回転式）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子（座椅子：2人掛け）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （スツール）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （テーブル用椅子）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （長いす・ベンチタイプ）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （パイプ椅子）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （２人用クッションソファー）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "椅子 （リクライニングチェアー）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "縁台・台 最大辺又は直径が １００ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "縁台・台 最大辺又は直径が １００ｃｍ超１５０ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "縁台・台 最大辺又は直径が １５０ｃｍ超",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "オーディオラック・ＣＤラック 【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "オーディオラック・ＣＤラック 【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "オーディオラック・ＣＤラック 【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "オーディオラック・ＣＤラック【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "オーディオラック・ＣＤラック【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "押入れたんす 【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "押入れたんす【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "押入れたんす【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "押入れたんす【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "押入れたんす【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カーテンレール （長さ２００ｃｍ以下で、１本式は１０本まで、２本式は５本まで）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カウンター 【小】 最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カウンター【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カウンター【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カウンター【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カウンター【極大】 最大２辺の計が ３６０ｃｍ超。一辺が２００ｃｍ以上は、解体済みであること。",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カラーボックス【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カラーボックス【中】最大２辺計１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カラーボックス【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カラーボックス【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "カラーボックス【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "鏡台 （ドレッサー）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "げた箱・シューズラック【小】最大２辺の計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "げた箱・シューズラック【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "げた箱・シューズラック【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "げた箱・シューズラック【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "げた箱・シューズラック【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "サイドボード【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "サイドボード【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "サイドボード【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "サイドボード【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "サイドボード【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "座卓・ちゃぶ台 （ガラス製天板を除く） 最大辺又は直径が １００ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "座卓・ちゃぶ台 （ガラス製天板を除く） 最大辺又は直径が １００ｃｍ超１５０ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "座卓・ちゃぶ台 （ガラス製天板を除く） 最大辺又は直径が １５０ｃｍ超",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "書棚・本棚【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "書棚・本棚【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "書棚・本棚【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "書棚・本棚【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "書棚・本棚【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ＣＤカセットケース",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "敷物・じゅうたん 広さが２畳以下 （ウッドカーペット、フローリングを除く）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "敷物・じゅうたん 広さが２畳超 （ウッドカーペット、フローリングを除く）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ホットカーペット 広さが2畳以下 (電気ｶｰﾍﾟｯﾄを含む)",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ホットカーペット 広さが2畳を超える (電気ｶｰﾍﾟｯﾄを含む)",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ウッドカーペット・フローリング（６畳未満）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ウッドカーペット・フローリング（６畳以上）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ござ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "姿見 （最大辺２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "隙間家具【小】最大２辺の計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "隙間家具【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "隙間家具【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "隙間家具【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "隙間家具【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "スチール棚【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "スチール棚【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "スチール棚【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "スチール棚【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "スチール棚【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "洗面化粧台",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "洗面台 （陶器のみ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "畳 １ 畳 （発泡スチロール製のもの）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "畳 半畳 （発泡スチロール製のもの）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "畳 １ 畳 （発泡スチロール製以外のもの）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "畳 半畳 （発泡スチロール製以外のもの）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "建具 （網戸）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "建具（アルミサッシ、ガラス戸及び雨戸）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "建具 （障子）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "建具 （ラティス・パーテーション・ついたて）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "建具 （ふすま）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "棚・食器棚･戸棚 【小】 最大2辺の計が 140cm以下。",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "棚・食器棚･戸棚 【中】 最大2辺の計が 140cm超 200cm以下。",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "棚・食器棚･戸棚 【大】 最大2辺の計が 200cm超 270cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "棚・食器棚･戸棚【特大】 最大2辺の計が 270cm超 360cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "棚・食器棚･戸棚【極大】 最大2辺の計が 360cm超。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "たんす・チェスト【小】最大２辺の計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "たんす・チェスト【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "たんす・チェスト【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "たんす・チェスト【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "たんす・チェスト【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （片袖机）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （両袖机）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （パソコンデスク）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （ライディングデスク）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （ＯＡデスク：片袖）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （ＯＡデスク：両袖）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "机 （学習机の上棚のみ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テーブル（最大辺１００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テーブル （ガラス製天板を除く） 最大辺又は直径が １００ｃｍ超１５０ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テーブル （ガラス製天板を除く） 最大辺又は直径が １５０ｃｍ超",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テーブル （ガラス製天板） 最大辺又は直径が １００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テーブル （ガラス製天板） 最大辺又は直径が １００ｃｍ超",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テレビ台・コーナーボード【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テレビ台・コーナーボード【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テレビ台・コーナーボード【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テレビ台・コーナーボード【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "テレビ台・コーナーボード【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "天板 （カウンター・テーブル）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "引出し類・書類ｹｰｽ 【小】 最大2辺の計が 140cm以下。",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "引出し類・書類ｹｰｽ 【中】 最大2辺の計が 140cm超 200cm以下。",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "引出し類・書類ｹｰｽ 【大】 最大2辺の計が 200cm超 270cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "引出し類・書類ｹｰｽ【特大】 最大2辺の計が 270cm超 360cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "引出し類・書類ｹｰｽ【極大】 最大2辺の計が 360cm超。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "布団【敷き・掛け問わず２枚まで】",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "電気毛布",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "マットレス（スプリング（無）厚さ１０ｃｍ未満のもの。厚さ１０ｃｍ以上の場合は「ベッドマット」）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "毛布・ベビー布団・夏掛・タオルケット・こたつ布団・ベッドパット・枕・座布団・クッション等５枚まで",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "布団干し",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "仏壇【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "仏壇【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "仏壇【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "仏壇【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "仏壇【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ブラインド・ロールカーテン・ロールスクリーン（２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （シングルベッド：ベッドマットを除く）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （パイプベッド：シングルサイス゛のみ）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （セミダブルベッド：ベッドマットを除く）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （ダブル・キング・クイーンベッド：ベッドマットを除く）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （二段ベッド：ベッドマットは除く、解体済みである事。階段付き、梯子を含む）",
+   "feeJpy": 2600,
+   "ticketA": 1,
+   "ticketB": 8
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （ソファーベッド）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （ベビーベッド：ベッドマットは除く）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッドマット （ベビーベット用）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （サマーベッド・サマーチェア）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッド （ベッド用梯子）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ベッドマット（厚さ１０ｃｍ以上のもの。分割式の厚マットレスを含む）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ラック・ランドリーラック【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ラック・ランドリーラック【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ラック・ランドリーラック【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ラック・ランドリーラック【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ラック・ランドリーラック【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "レンジ台・ガス台・流し台【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "レンジ台・ガス台・流し台【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "レンジ台・ガス台・流し台【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "レンジ台・ガス台・流し台【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "レンジ台・ガス台・流し台【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ロッカー【小】最大２辺計が１４０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ロッカー【中】最大２辺計が１４０ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ロッカー【大】最大２辺計が２００ｃｍ超２７０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ロッカー【特大】最大２辺計が２７０ｃｍ超３６０ｃｍ以下（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ロッカー【極大】最大２辺計が３６０ｃｍ超（一辺２００ｃｍ以上は解体必要）",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "家具・寝具・建具",
+   "item": "ワゴン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "OA機器",
+   "item": "キーボード （パソコン用）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "OA機器",
+   "item": "スキャナ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "OA機器",
+   "item": "タイプライター （英文）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "OA機器",
+   "item": "ファクス・ファクシミリ （家庭用）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "OA機器",
+   "item": "プリンター（高さが20センチメートル以下のもの）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "OA機器",
+   "item": "プリンター（高さが20センチメートルを超え30センチメートル以下のもの）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "OA機器",
+   "item": "プリンター（高さが30センチメートルを超えるもの）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "OA機器",
+   "item": "ワードプロセッサー （ワープロ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "植木棚【小】（最大2辺の計140以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "植木棚【中】（最大2辺の計140超200以下）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "植木鉢",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "園芸用支柱 （２０本まで）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "花瓶",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "カラオケ演奏装置 （本体のみ）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "ギター、ギターケース （楽器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "キーボード （楽器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "楽器ケース",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "額縁・キャンバス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "キャリア （スキーキャリア・バー式キャリア）（車両装備品）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "キャリア （ボックス型・ルーフ型キャリア）（車両装備品）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "キャンプ用品 （バベキューコンロ・テントなど各一式ごと）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "クーラーボックス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （ウエストマッサージ機）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （ウォーキングマシン）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （サイクリングマシン、自転車を除く）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （スカイウォーカー・エアウォーカー）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （ステッパー）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （美容器具・美顔器・フットバス等）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （腹筋マシン）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （ぶら下がり健康器）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （ランニングマシン）",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "健康器具 （ローイングマシン）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "ゴルフバッグ （バッグに入ればクラブ込み）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "ゴルフクラブ （２０本まで）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "サーフボード （２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "スキー板 （ストック含む）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "スケートボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "スノーボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "体重計・計量器 （ヘルスメーター）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "タイヤチェーン （車両装備品）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "チャイルドシート （車両装備品）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "鉄アレイ・ダンベル １０ｋｇ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "鉄アレイ・ダンベル １０ｋｇ超２０ｋｇ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "鉄アレイ・ダンベル ２０ｋｇ超３０ｋｇ以下",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "天体望遠鏡",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "バット（野球用） ５本まで",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "パラソル （ビーチパラソル：台座も含む）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "譜面立て",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "プランター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "ボーリングの玉",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "防具 （剣道、アメリカンフットボール）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "ボディボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "趣味・スポーツ・レジャー用品",
+   "item": "マッサージ機 （最大辺５０ｃｍ以下の小型なもの）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "編み機",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "板一束 （板類）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "おけ （樽、たらい）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "鏡 （最大辺２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "かご",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "傘立て",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "脚立 （２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "木箱",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "クリスマスツリー （高さ２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "化粧箱",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （ブランコ・滑り台・トランポリンを除く）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （一輪車）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （三輪車）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （滑り台）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （乗用玩具）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （ブランコ）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （トランポリン） 直径または、最大辺が１００ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "子供用遊具 （トランポリン） 直径または、最大辺が１００ｃｍ超２００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "コンポスト容器 （ポリ容器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ごみ箱",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ショッピングカート",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "シルバーカー （手押車）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "自転車（１６インチ以下：電動付を除く）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "自転車（１６インチ超：大人用三輪車を含む：電動付を除く）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （ガラス製） 最大辺が ６０ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （ガラス製） 最大辺が ６０ｃｍ超～１００ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （ガラス製） 最大辺が １００ｃｍ超～１３０ｃｍ以下",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （ガラス製） 最大辺が １３０ｃｍ超～１５０ｃｍ以下",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （ガラス製） 最大辺が １５０ｃｍ超～１８０ｃｍ以下",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （アクリル製） 最大辺が １００ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （アクリル製） 最大辺が １００ｃｍ超～１５０ｃｍ以下",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽 （アクリル製） 最大辺が １５０ｃｍ超～１８０ｃｍ以下",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽台 【小】 最大2辺の計が 140cm以下。",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽台 【中】 最大2辺の計が 140cm超 200cm以下。",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽台 【大】 最大2辺の計が 200cm超 270cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽台【特大】 最大2辺の計が 270cm超 360cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "水槽台【極大】 最大2辺の計が 360cm超。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "スコップ （作業用具）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "すだれ （長さ２００cm以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ストーブガード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "すのこ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "高枝きりバサミ （作業用具）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "大工道具 （工具類）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "台車 （作業用具）",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "突っ張り棒 （５本まで） ・突っ張り棚 （１個）、長さ２００ｃｍ以下",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "自転車（電動付：バッテリーを除く）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "鍋 （釜、フライパン）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "人形 （ぬいぐるみ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "人形ケース （最大辺１００cm以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "バッグ （アタッシュケース）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "バッグ （キャスターバッグ）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "バッグ（スーツケース）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "バッグ （トランク）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "バケツ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "パイプ一束 （パイプ類）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "パイプハンガー、ハンガーラック、ポールハンガー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "風呂のふた",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ベビーベッドを除く）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ベビーカー） ※冷却ファンなどでモバイルバッテリーを使用している場合は、必ず取り外してください。",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ベビーチェア）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ベビーバス）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ベビーフェンス）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ベビーラック）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （歩行器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ベビー用品 （ゆりかご）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ペット小屋 【小】 最大2辺の計が 140cm以下。",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ペット小屋 【中】 最大2辺の計が 140cm超 200cm以下。",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ペット小屋 【大】 最大2辺の計が 200cm超 270cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ペット小屋【特大】 最大2辺の計が 270cm超 360cm以下。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ペット小屋【極大】 最大2辺の計が 360cm超。一辺が200cm以上は、解体済みであること。",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ホースリール （ホース含む）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ほうき",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ホワイトボード （最大辺２００㎝以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ポータブルトイレ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ポリタンク",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "ポリ容器 （コンポスト容器）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "モップ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物置･ベランダコンテナ 【小】 最大2辺の計が 140cm以下。",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物置･ベランダコンテナ 【中】 最大2辺の計が 140cm超 200cm以下。",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物置･ﾍﾞﾗﾝﾀﾞｺﾝﾃﾅ【大】最大2辺の計が 200cm超 270cm以下。解体済みであること。",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物置･ﾍﾞﾗﾝﾀﾞｺﾝﾃﾅ【特大】最大2辺の計が 270cm超 360cm以下。解体済みであること。",
+   "feeJpy": 2100,
+   "ticketA": 0,
+   "ticketB": 7
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物置･ベランダコンテナ【極大】 最大2辺の計が 360cm超。解体済みであること。",
+   "feeJpy": 3000,
+   "ticketA": 0,
+   "ticketB": 10
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "室内物干し",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物干し竿",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物干し台 （コンクリート付：１対まで）",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "物干し台 （コンクリート以外：１対まで）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "洋裁用ボディー",
+   "feeJpy": 800,
+   "ticketA": 1,
+   "ticketB": 2
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "浴槽",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "その他・作業用具",
+   "item": "よしず （長さ２００ｃｍ以下）",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  }
+ ]
+}

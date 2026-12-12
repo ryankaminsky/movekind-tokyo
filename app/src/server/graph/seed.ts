@@ -1,5 +1,4 @@
 import { CATEGORIES } from "./categories.ts";
-import { stickerCombination } from "./stickers.ts";
 import type { CypherRunner, LoadedDocument, WardPackage } from "./types.ts";
 
 export const CONSTRAINTS = [
@@ -115,7 +114,7 @@ export async function seedWard(run: CypherRunner, pkg: WardPackage, docs: Loaded
      MATCH (category:ItemCategory {slug: rule.category})
      MATCH (:SourceDocument {id: rule.documentId})-[:HAS_CHUNK]->(chunk:SourceChunk {section: rule.section})
      MERGE (band:SizeBand {id: $ward + ':' + rule.category + ':' + rule.bandId})
-     SET band.label = rule.bandLabel, band.minWidthCm = rule.minWidthCm, band.maxWidthCm = rule.maxWidthCm
+     SET band.label = rule.bandLabel, band.measure = rule.measure, band.minCm = rule.minCm, band.maxCm = rule.maxCm
      MERGE (r:DisposalRule {id: rule.id})
      SET r.ward = $ward, r.kind = rule.kind, r.instructions = rule.instructions, r.feeLabel = rule.feeLabel
      MERGE (w)-[:HAS_DISPOSAL_RULE]->(r)
@@ -140,17 +139,20 @@ export async function seedWard(run: CypherRunner, pkg: WardPackage, docs: Loaded
         instructions: r.instructions,
         feeLabel: r.feeLabel,
         feeJpy: r.feeJpy,
-        stickers: r.feeJpy === null ? null : stickerCombination(r.feeJpy, pkg.stickerDenominationsJpy),
+        stickers: r.stickers,
         bookingChannelId: r.bookingChannelId,
         documentId: r.documentId,
         section: r.section,
         bandId: r.sizeBand.id,
         bandLabel: r.sizeBand.label,
-        minWidthCm: r.sizeBand.minWidthCm,
-        maxWidthCm: r.sizeBand.maxWidthCm,
+        measure: r.sizeBand.measure,
+        minCm: r.sizeBand.minCm,
+        maxCm: r.sizeBand.maxCm,
       })),
     },
   );
+
+  await run(`MATCH (b:SizeBand) WHERE NOT ()-[:USES_SIZE_BAND]->(b) DETACH DELETE b`);
 
   const [counts] = await run(
     `MATCH (w:Ward {slug: $ward})

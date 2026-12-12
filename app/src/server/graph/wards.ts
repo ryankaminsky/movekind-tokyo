@@ -1,50 +1,106 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import type { DisposalRuleDef, SizeBand, WardPackage, WardSlug } from "./types.ts";
 
-const ANY_SIZE: SizeBand = { id: "any", label: "Any size", minWidthCm: 0, maxWidthCm: 100_000 };
+export type ItemListRow = { category: string; item: string; feeJpy: number; ticketA: number; ticketB: number };
+export type ItemListSnapshot = { url: string; retrievedAt: string; counts: Record<string, number>; items: ItemListRow[] };
+
+export const DATA_DIR = path.join(process.cwd(), "data", "neo4j");
+
+/** The ward's own online item list (all 368 items), saved verbatim. Fees are only ever read from here. */
+export const MEGURO_ITEM_LIST: ItemListSnapshot = JSON.parse(
+  readFileSync(path.join(DATA_DIR, "meguro-online-item-list.json"), "utf8"),
+);
 
 const PROCEDURE = "meguro-bulky-waste-procedure";
 const FEES = "meguro-bulky-waste-fees";
 const NOT_ACCEPTED = "meguro-items-not-accepted";
+const ITEM_LIST = "meguro-online-item-list";
 
+const ANY: SizeBand = { id: "any", label: "Any size", measure: "any", minCm: 0, maxCm: 1_000_000 };
 const BULKY_STEPS =
   "Reserve with the Meguro Bulky Waste Reception Center (online or 03-5715-0053), buy Meguro bulky-waste stickers for the confirmed fee, write the collection date and your name or application number on them, and put the item out by 8:00 on collection day.";
 
-function bulky(
+function row(officialName: string): ItemListRow {
+  const found = MEGURO_ITEM_LIST.items.find((r) => r.item === officialName);
+  if (!found) throw new Error(`Meguro item list has no row named "${officialName}"`);
+  return found;
+}
+
+function stickers(r: ItemListRow): string {
+  return [r.ticketA ? `${r.ticketA} × A (¥200)` : "", r.ticketB ? `${r.ticketB} × B (¥300)` : ""]
+    .filter(Boolean)
+    .join(" + ");
+}
+
+/** A rule whose fee and sticker split come straight from one listed row. */
+function listed(
   id: string,
   category: string,
-  feeJpy: number,
-  feeLabel: string,
-  section: string,
-  sizeBand: SizeBand = ANY_SIZE,
+  label: string,
+  officialName: string,
+  band: SizeBand = ANY,
+  extraInstructions = "",
 ): DisposalRuleDef {
+  const r = row(officialName);
   return {
     id,
     category,
     kind: "bulky_fee",
-    sizeBand,
-    feeJpy,
-    feeLabel,
+    sizeBand: band,
+    feeJpy: r.feeJpy,
+    stickers: stickers(r),
+    feeLabel: `${label} — 「${r.item}」`,
     bookingChannelId: "meguro-sodai-reception",
-    instructions: BULKY_STEPS,
-    documentId: FEES,
-    section,
+    instructions: extraInstructions ? `${extraInstructions} ${BULKY_STEPS}` : BULKY_STEPS,
+    documentId: ITEM_LIST,
+    section: r.item,
   };
 }
 
+/** The ward's five storage-furniture bands, defined on the sum of the two longest sides. */
+const TWO_SIDE_BANDS = [
+  { mark: "小", label: "two longest sides ≤ 140 cm", minCm: 0, maxCm: 140 },
+  { mark: "中", label: "two longest sides 140–200 cm", minCm: 140, maxCm: 200 },
+  { mark: "大", label: "two longest sides 200–270 cm", minCm: 200, maxCm: 270 },
+  { mark: "特大", label: "two longest sides 270–360 cm", minCm: 270, maxCm: 360 },
+  { mark: "極大", label: "two longest sides over 360 cm", minCm: 360, maxCm: 1_000_000 },
+];
+
+function twoSideFamily(category: string, label: string, prefix: string): DisposalRuleDef[] {
+  return TWO_SIDE_BANDS.map((b) => {
+    const r = MEGURO_ITEM_LIST.items.find((x) => x.item.startsWith(prefix) && x.item.includes(`【${b.mark}】`));
+    if (!r) throw new Error(`Meguro item list has no ${prefix}【${b.mark}】 row`);
+    return listed(
+      `meguro-${category}-${b.minCm}-${b.maxCm}`,
+      category,
+      label,
+      r.item,
+      { id: `two-sides-${b.mark}`, label: b.label, measure: "twoLongestSum", minCm: b.minCm, maxCm: b.maxCm },
+      b.minCm >= 200 ? "Any piece with a side of 200 cm or more must be disassembled first." : "",
+    );
+  });
+}
+
+function longestSideBand(id: string, label: string, minCm: number, maxCm: number): SizeBand {
+  return { id, label, measure: "longestSide", minCm, maxCm };
+}
+
 /**
- * Meguro data package. Fees are only those printed on the ward's official fee notice
- * (see data/neo4j/meguro-bulky-waste-fees.md); anything not listed is "confirm fee", never guessed.
+ * Meguro data package. Every fee and sticker split is read from the saved official item list;
+ * category → row mappings and the size thresholds below are the only hand-written parts.
  */
 export const MEGURO: WardPackage = {
   ward: { slug: "meguro", name: "Meguro", nameJa: "目黒区" },
-  version: "2026-12-12.1",
+  version: "2026-12-12.2",
   status: "loaded",
   collectionLeadDays: 14,
-  stickerDenominationsJpy: [300, 200],
   documents: [
     {
       id: PROCEDURE,
       file: "meguro-bulky-waste-procedure.md",
+      format: "markdown",
       title: "Meguro bulky-waste procedure",
       sourceType: "official_municipal_guidance",
       url: "https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/tetuzuki.html",
@@ -53,6 +109,7 @@ export const MEGURO: WardPackage = {
     {
       id: FEES,
       file: "meguro-bulky-waste-fees.md",
+      format: "markdown",
       title: "Meguro bulky-waste fees for common furniture",
       sourceType: "official_municipal_fee_notice",
       url: "https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/tesuryokaitei.html",
@@ -61,10 +118,20 @@ export const MEGURO: WardPackage = {
     {
       id: NOT_ACCEPTED,
       file: "meguro-items-not-accepted.md",
+      format: "markdown",
       title: "Meguro items not accepted as bulky waste",
       sourceType: "official_municipal_guidance",
       url: "https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/konnanbutu.html",
       verifiedAt: "2026-12-12",
+    },
+    {
+      id: ITEM_LIST,
+      file: "meguro-online-item-list.json",
+      format: "item-list-json",
+      title: "Meguro Bulky Waste Reception Center online item list (368 items)",
+      sourceType: "official_reception_item_list",
+      url: MEGURO_ITEM_LIST.url,
+      verifiedAt: MEGURO_ITEM_LIST.retrievedAt,
     },
   ],
   bookingChannels: [
@@ -86,56 +153,101 @@ export const MEGURO: WardPackage = {
     },
   ],
   rules: [
-    bulky("meguro-table-400", "table", 400, "Table", "400 yen items"),
-    bulky("meguro-chair-400", "chair", 400, "Chair", "400 yen items"),
-    bulky("meguro-futon-400", "futon", 400, "Futon (up to two pieces)", "400 yen items"),
-    bulky("meguro-clothes-rack-400", "clothes-rack", 400, "Pipe clothes hanger", "400 yen items"),
-    bulky("meguro-sofa-one-800", "sofa", 800, "One-person sofa", "Sofa fees", {
-      id: "sofa-one-person",
-      label: "One-person (under 100 cm wide)",
-      minWidthCm: 0,
-      maxWidthCm: 100,
+    // Seating
+    listed("meguro-sofa-one-seat", "sofa", "One-seat sofa", "椅子 （ソファー。応接用一人掛け）", {
+      id: "sofa-one-seat",
+      label: "width ≤ 100 cm treated as one-seat (assumption)",
+      measure: "width",
+      minCm: 0,
+      maxCm: 100,
     }),
-    bulky("meguro-sofa-two-plus-2100", "sofa", 2100, "Sofa for two or more people", "Sofa fees", {
+    listed("meguro-sofa-two-plus", "sofa", "Sofa for two or more", "椅子 （ソファー。応接用二人以上掛け ２００ｃｍ以下）", {
       id: "sofa-two-plus",
-      label: "Two or more people (100 cm wide or more)",
-      minWidthCm: 100,
-      maxWidthCm: 100_000,
+      label: "width 100–200 cm (two or more seats)",
+      measure: "width",
+      minCm: 100,
+      maxCm: 200,
     }),
-    bulky("meguro-microwave-800", "microwave", 800, "Microwave oven", "800 yen items"),
-    bulky("meguro-bed-mattress-1300", "bed", 1300, "Bed mattress (frame fee not on the list — confirm)", "1,300 yen items"),
-    bulky("meguro-desk-1300", "desk", 1300, "Desk (not double-pedestal)", "1,300 yen items"),
-    {
-      id: "meguro-storage-confirm",
-      category: "storage",
-      kind: "bulky_confirm_fee",
-      sizeBand: ANY_SIZE,
-      feeJpy: null,
-      feeLabel: "Storage furniture — fee set by the sum of the two longest sides",
-      bookingChannelId: "meguro-sodai-reception",
-      instructions: `The fee is confirmed at booking from the sum of the item's two longest sides. ${BULKY_STEPS}`,
-      documentId: PROCEDURE,
-      section: "Storage furniture sizing",
-    },
-    {
-      id: "meguro-heater-confirm",
-      category: "heater",
-      kind: "bulky_confirm_fee",
-      sizeBand: ANY_SIZE,
-      feeJpy: null,
-      feeLabel: "Heater — not on the published fee list",
-      bookingChannelId: "meguro-sodai-reception",
-      instructions: `Empty all kerosene first — the ward does not handle petroleum products. Confirm the fee when booking. ${BULKY_STEPS}`,
-      documentId: NOT_ACCEPTED,
-      section: "Hazardous and difficult items",
-    },
+    listed("meguro-chair", "chair", "Dining chair", "椅子 （テーブル用椅子）"),
+    // Tables (non-glass), by longest side
+    listed("meguro-table-s", "table", "Table", "テーブル（最大辺１００ｃｍ以下）", longestSideBand("table-s", "longest side ≤ 100 cm", 0, 100)),
+    listed(
+      "meguro-table-m",
+      "table",
+      "Table",
+      "テーブル （ガラス製天板を除く） 最大辺又は直径が １００ｃｍ超１５０ｃｍ以下",
+      longestSideBand("table-m", "longest side 100–150 cm", 100, 150),
+    ),
+    listed(
+      "meguro-table-l",
+      "table",
+      "Table",
+      "テーブル （ガラス製天板を除く） 最大辺又は直径が １５０ｃｍ超",
+      longestSideBand("table-l", "longest side over 150 cm", 150, 1_000_000),
+    ),
+    listed("meguro-desk", "desk", "Desk (single pedestal)", "机 （片袖机）"),
+    // Beds and bedding
+    listed("meguro-bed-single", "bed", "Single bed frame (mattress separate)", "ベッド （シングルベッド：ベッドマットを除く）", {
+      id: "bed-single",
+      label: "width ≤ 120 cm treated as single (assumption)",
+      measure: "width",
+      minCm: 0,
+      maxCm: 120,
+    }),
+    listed(
+      "meguro-bed-double",
+      "bed",
+      "Semi-double or larger bed frame (mattress separate)",
+      "ベッド （ダブル・キング・クイーンベッド：ベッドマットを除く）",
+      { id: "bed-double", label: "width over 120 cm (semi-double or larger)", measure: "width", minCm: 120, maxCm: 1_000_000 },
+    ),
+    listed(
+      "meguro-mattress-thin",
+      "mattress",
+      "Thin mattress",
+      "マットレス（スプリング（無）厚さ１０ｃｍ未満のもの。厚さ１０ｃｍ以上の場合は「ベッドマット」）",
+      { id: "mattress-thin", label: "thickness under 10 cm", measure: "height", minCm: 0, maxCm: 9.99 },
+    ),
+    listed("meguro-mattress-thick", "mattress", "Bed mattress", "ベッドマット（厚さ１０ｃｍ以上のもの。分割式の厚マットレスを含む）", {
+      id: "mattress-thick",
+      label: "thickness 10 cm or more",
+      measure: "height",
+      minCm: 9.99,
+      maxCm: 1_000_000,
+    }),
+    listed("meguro-futon", "futon", "Futon (up to two pieces)", "布団【敷き・掛け問わず２枚まで】"),
+    listed("meguro-clothes-rack", "clothes-rack", "Clothes rack", "パイプハンガー、ハンガーラック、ポールハンガー"),
+    // Storage furniture, by the sum of the two longest sides
+    ...twoSideFamily("storage", "Shelf / cupboard / cabinet", "棚・食器棚"),
+    ...twoSideFamily("bookshelf", "Bookshelf", "書棚・本棚"),
+    ...twoSideFamily("tv-stand", "TV stand", "テレビ台・コーナーボード"),
+    ...twoSideFamily("chest", "Chest of drawers", "たんす・チェスト"),
+    ...twoSideFamily("rack", "Rack", "ラック・ランドリーラック"),
+    // Appliances that are bulky waste
+    listed("meguro-fan-heater", "heater", "Fan heater", "暖房器具 【ファンヒーター】", ANY, "Empty all kerosene first — the ward does not handle petroleum products."),
+    listed(
+      "meguro-stove",
+      "stove",
+      "Stove / electric heater",
+      "暖房器具 【ストーブ・電気ストーブ・ハロゲンヒーター】",
+      ANY,
+      "Empty all kerosene first — the ward does not handle petroleum products.",
+    ),
+    listed("meguro-microwave", "microwave", "Microwave", "電子レンジ"),
+    listed("meguro-kotatsu", "kotatsu", "Kotatsu (furniture style)", "こたつ （家具調）"),
+    listed("meguro-vacuum", "vacuum", "Vacuum cleaner", "掃除機"),
+    listed("meguro-fan", "fan", "Electric fan", "扇風機"),
+    listed("meguro-lamp", "lamp", "Lighting fixture", "照明器具"),
+    listed("meguro-bicycle", "bicycle", "Bicycle (over 16 inch, non-electric)", "自転車（１６インチ超：大人用三輪車を含む：電動付を除く）"),
+    // Not collected by the ward
     ...(["tv", "refrigerator", "washing-machine", "air-conditioner"] as const).map(
       (category): DisposalRuleDef => ({
         id: `meguro-${category}-recycling-law`,
         category,
         kind: "not_accepted",
-        sizeBand: ANY_SIZE,
+        sizeBand: ANY,
         feeJpy: null,
+        stickers: null,
         feeLabel: "Home Appliance Recycling Law item — recycling fee set by the manufacturer",
         bookingChannelId: "home-appliance-recycling",
         instructions:
@@ -148,8 +260,9 @@ export const MEGURO: WardPackage = {
       id: "meguro-computer-pc-recycling",
       category: "computer",
       kind: "not_accepted",
-      sizeBand: ANY_SIZE,
+      sizeBand: ANY,
       feeJpy: null,
+      stickers: null,
       feeLabel: "PC recycling route",
       bookingChannelId: "pc-recycling",
       instructions: "Not collected as bulky waste. Use the manufacturer's PC collection or a courier collection service.",
@@ -165,7 +278,6 @@ function notLoaded(slug: WardSlug, name: string, nameJa: string): WardPackage {
     version: "0",
     status: "not_loaded",
     collectionLeadDays: 14,
-    stickerDenominationsJpy: [],
     documents: [],
     bookingChannels: [],
     rules: [],
