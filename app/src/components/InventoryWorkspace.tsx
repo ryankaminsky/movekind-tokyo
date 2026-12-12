@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { InventoryCard } from "@/components/InventoryCard";
 import { MoveDetailsForm } from "@/components/MoveDetailsForm";
 import { RecommendationView } from "@/components/RecommendationView";
-import { analyzePhoto, type AnalyzeResult } from "@/lib/analyze";
+import { analyzeDemoPhoto, analyzePhoto, loadDemoPhoto, type AnalyzeResult } from "@/lib/analyze";
 import { getRecommendation, type Recommendation } from "@/lib/recommend-client";
 import type { DecisionRequest, DetectedInventory } from "@/lib/contracts";
 import {
@@ -55,7 +55,7 @@ export function InventoryWorkspace() {
     setPreviewUrl(URL.createObjectURL(file));
   }
 
-  async function analyze(input: File | null) {
+  async function analyze(input: File | null, demo = false) {
     setPhase("analyzing");
     setError(null);
     setConfirmed(null);
@@ -64,7 +64,7 @@ export function InventoryWorkspace() {
     setPlanError(null);
     setNotice(null);
     try {
-      const result = await analyzePhoto(input);
+      const result = demo && input ? await analyzeDemoPhoto(input) : await analyzePhoto(input);
       setBase(result.inventory);
       setItems(result.inventory.items);
       setSource(result.source);
@@ -87,11 +87,19 @@ export function InventoryWorkspace() {
     setError(null);
   }
 
-  function tryDemo() {
+  async function tryDemo() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPhoto(null);
-    setPreviewUrl(null);
-    void analyze(null);
+    setError(null);
+    try {
+      const file = await loadDemoPhoto();
+      setPhoto(file);
+      setPreviewUrl(URL.createObjectURL(file));
+      void analyze(file, true);
+    } catch {
+      setPhoto(null);
+      setPreviewUrl(null);
+      void analyze(null);
+    }
   }
 
   function startOver() {
@@ -240,7 +248,7 @@ export function InventoryWorkspace() {
                 </button>
                 <button
                   type="button"
-                  onClick={tryDemo}
+                  onClick={() => void tryDemo()}
                   className="rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-stone-400 hover:bg-stone-50"
                 >
                   Try the demo room
@@ -274,12 +282,16 @@ export function InventoryWorkspace() {
                 {phase === "review" && source && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${
-                      source === "nebius"
+                      source === "nebius" || source === "recorded"
                         ? "bg-teal-50 text-teal-800 ring-teal-200"
                         : "bg-stone-100 text-stone-600 ring-stone-200"
                     }`}
                   >
-                    {source === "nebius" ? "AI-detected from your photo" : "Demo data"}
+                    {source === "nebius"
+                    ? "AI-detected from your photo"
+                    : source === "recorded"
+                      ? "Recorded Nebius analysis"
+                      : "Demo data"}
                   </span>
                 )}
               </h2>

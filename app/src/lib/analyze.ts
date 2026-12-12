@@ -1,10 +1,12 @@
 import { demoInventory } from "@/fixtures/demo";
+import { DEMO_PHOTO_RECORDED_AT, DEMO_PHOTO_URL, demoPhotoInventory } from "@/fixtures/demo-photo";
 import type { AnalyzeResponse } from "@/lib/analyze-response";
 import { detectedInventorySchema, type DetectedInventory } from "@/lib/contracts";
 
 export type AnalyzeResult = {
   inventory: DetectedInventory;
-  source: "nebius" | "demo";
+  /** nebius = live call; recorded = saved Nebius result for the demo photo; demo = shared fixture. */
+  source: "nebius" | "recorded" | "demo";
   notice?: string;
 };
 
@@ -49,4 +51,30 @@ export async function analyzePhoto(photo: File | null): Promise<AnalyzeResult> {
     source: data.source,
     notice: data.notice,
   };
+}
+
+/** Fetch the bundled demo photo as a File so it can be previewed and analysed like an upload. */
+export async function loadDemoPhoto(): Promise<File> {
+  const res = await fetch(DEMO_PHOTO_URL);
+  if (!res.ok) throw new Error("The demo photo is missing.");
+  const blob = await res.blob();
+  return new File([blob], "apt1.jpeg", { type: blob.type || "image/jpeg" });
+}
+
+/**
+ * Demo path: analyse the demo photo live through Nebius. If live analysis isn't available, use the
+ * recorded Nebius result for this same photo (labelled as a recording), so the cards still match the image.
+ */
+export async function analyzeDemoPhoto(photo: File): Promise<AnalyzeResult> {
+  const recorded = (reason: string): AnalyzeResult => ({
+    inventory: detectedInventorySchema.parse(structuredClone(demoPhotoInventory)),
+    source: "recorded",
+    notice: `${reason} Showing a recorded Nebius analysis of this demo photo (captured ${DEMO_PHOTO_RECORDED_AT}).`,
+  });
+  try {
+    const live = await analyzePhoto(photo);
+    return live.source === "nebius" ? live : recorded("Live photo analysis isn't available right now.");
+  } catch {
+    return recorded("Live photo analysis failed.");
+  }
 }
