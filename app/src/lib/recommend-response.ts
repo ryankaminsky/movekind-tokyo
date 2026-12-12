@@ -43,6 +43,8 @@ export type PlanMeta = {
   recommended: boolean;
   excludedReason?: string;
   itemsMoved: number;
+  /** Why each item takes its action in this plan (the contract only carries the recommended plan's reasons). */
+  itemReasons: Record<string, string[]>;
 };
 
 export type RecommendMeta = {

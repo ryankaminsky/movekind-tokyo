@@ -154,6 +154,7 @@ export function buildPlan(
               .join("; ")}.`,
           }),
       itemsMoved: moved.length,
+      itemReasons: {},
     },
   };
 }

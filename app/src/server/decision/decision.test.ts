@@ -170,3 +170,16 @@ describe("plans", () => {
     expect(cheap.meta.plans.find((p) => p.recommended)!.score).toBe(Math.min(...scores));
   });
 });
+
+describe("per-plan item reasons", () => {
+  it("explains every item for every plan, matching that plan's action", async () => {
+    const { result, meta } = await recommend(request(), provider, today);
+    for (const plan of meta.plans) {
+      expect(Object.keys(plan.itemReasons).sort()).toEqual(livingRoom.map((i) => i.id).sort());
+      const moveAll = meta.plans.find((p) => p.id === "move-everything")!;
+      expect(moveAll.itemReasons["item-1"][0]).toMatch(/moving cost/);
+    }
+    const recommended = meta.plans.find((p) => p.recommended)!;
+    for (const r of result.itemRecommendations) expect(recommended.itemReasons[r.itemId]).toEqual(r.reasons);
+  });
+});

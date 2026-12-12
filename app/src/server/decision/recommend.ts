@@ -218,6 +218,12 @@ export async function recommend(
 
   const { plans, recommendedId, truckNote } = buildPlans(request, analyses, now);
   const recommended = plans.find((p) => p.plan.id === recommendedId)!;
+  for (const p of plans) {
+    const note = p.plan.id === "best-mix" ? truckNote : null;
+    p.meta.itemReasons = Object.fromEntries(
+      analyses.map((a) => [a.item.id, itemReasons(a, p.meta.actions[a.item.id], request.priority, note)]),
+    );
+  }
 
   const result = recommendationResultSchema.parse({
     schemaVersion: "1.0",

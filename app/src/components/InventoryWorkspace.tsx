@@ -415,7 +415,12 @@ export function InventoryWorkspace() {
           <h2 id="results-heading" className="mb-4 text-base font-semibold text-stone-900">
             <span className="mr-2 text-teal-700">4</span>Your move-out plan
           </h2>
-          <RecommendationView request={request} result={recommendation.result} meta={recommendation.meta} />
+          <RecommendationView
+            key={recommendation.result.generatedAt}
+            request={request}
+            result={recommendation.result}
+            meta={recommendation.meta}
+          />
         </section>
       )}
     </div>
