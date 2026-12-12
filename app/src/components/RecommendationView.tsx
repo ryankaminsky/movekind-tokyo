@@ -125,6 +125,28 @@ function actionSummary(planMeta: PlanMeta): string {
     .join(" · ");
 }
 
+/** Costs (what you pay out), expected sale proceeds, and the net of the two — same terms everywhere. */
+function planMoney(plan: Plan, planMeta: PlanMeta) {
+  const actions = new Set(Object.values(planMeta.actions));
+  const parts = [
+    actions.has("dispose") ? "pickup" : null,
+    actions.has("recycle") ? "recycling" : null,
+    planMeta.itemsMoved > 0 ? "moving" : null,
+    !actions.has("dispose") && (actions.has("sell") || actions.has("give_away")) ? "pickup if unsold" : null,
+  ].filter(Boolean);
+  const costs = plan.totalCost.expected;
+  const proceeds = planMeta.expectedIncomeJpy;
+  return { costs, low: plan.totalCost.low, high: plan.totalCost.high, parts: parts.join(" · "), proceeds, net: proceeds - costs };
+}
+
+function NetLabel({ net, className = "" }: { net: number; className?: string }) {
+  return <span className={className}>{net >= 0 ? "Net proceeds" : "Net cost"}</span>;
+}
+
+function netValue(net: number): string {
+  return net >= 0 ? `+${yen(net)}` : yen(-net);
+}
+
 const linkButton =
   "inline-flex items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition";
 
@@ -163,15 +185,29 @@ function PlanCard({
           <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-800">Excluded</span>
         ) : null}
       </div>
-      <p className="mt-2 text-lg font-semibold tabular-nums text-stone-900">
-        {yen(plan.totalCost.expected)}
-        <span className="ml-1 text-xs font-normal text-stone-500">
-          {yen(plan.totalCost.low)}–{yen(plan.totalCost.high)}
-        </span>
-      </p>
-      {planMeta.expectedIncomeJpy > 0 && (
-        <p className="text-xs text-emerald-700">+ about {yen(planMeta.expectedIncomeJpy)} expected from sales</p>
-      )}
+      {(() => {
+        const m = planMoney(plan, planMeta);
+        return (
+          <>
+            <p className={`mt-2 text-lg font-semibold tabular-nums ${m.net >= 0 ? "text-emerald-700" : "text-stone-900"}`}>
+              <NetLabel net={m.net} className="mr-1.5 text-xs font-medium text-stone-500" />
+              {netValue(m.net)}
+            </p>
+            <dl className="mt-1 space-y-0.5 text-xs text-stone-600">
+              <div className="flex justify-between gap-2">
+                <dt>Costs{m.parts ? ` (${m.parts})` : ""}</dt>
+                <dd className="tabular-nums">{yen(m.costs)}</dd>
+              </div>
+              {m.proceeds > 0 && (
+                <div className="flex justify-between gap-2 text-emerald-700">
+                  <dt>Sale proceeds</dt>
+                  <dd className="tabular-nums">+{yen(m.proceeds)}</dd>
+                </div>
+              )}
+            </dl>
+          </>
+        );
+      })()}
       <div className="mt-2 flex items-center gap-2 text-xs text-stone-500">
         Effort <Effort score={plan.effortScore} />
       </div>
@@ -267,20 +303,36 @@ function PlanSummary({
       <p className="mt-1 text-sm text-stone-300">{plan.title}</p>
 
       <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-        <div>
-          <p className="text-xs text-stone-400">Out of pocket</p>
-          <p className="text-2xl font-semibold tabular-nums">{yen(plan.totalCost.expected)}</p>
-          <p className="text-xs text-stone-400">
-            {yen(plan.totalCost.low)}–{yen(plan.totalCost.high)}
-          </p>
-        </div>
-        {planMeta.expectedIncomeJpy > 0 && (
-          <div>
-            <p className="text-xs text-stone-400">From sales</p>
-            <p className="text-2xl font-semibold tabular-nums text-emerald-300">+{yen(planMeta.expectedIncomeJpy)}</p>
-            <p className="text-xs text-stone-400">expected</p>
-          </div>
-        )}
+        {(() => {
+          const m = planMoney(plan, planMeta);
+          return (
+            <>
+              <div>
+                <p className="text-xs text-stone-400">Costs{m.parts ? ` · ${m.parts}` : ""}</p>
+                <p className="text-2xl font-semibold tabular-nums">{yen(m.costs)}</p>
+                <p className="text-xs text-stone-400">
+                  range {yen(m.low)}–{yen(m.high)}
+                </p>
+              </div>
+              {m.proceeds > 0 && (
+                <div>
+                  <p className="text-xs text-stone-400">Sale proceeds</p>
+                  <p className="text-2xl font-semibold tabular-nums text-emerald-300">+{yen(m.proceeds)}</p>
+                  <p className="text-xs text-stone-400">expected</p>
+                </div>
+              )}
+              <div className="rounded-xl bg-white/10 px-3 py-1.5">
+                <p className="text-xs text-stone-300">
+                  <NetLabel net={m.net} />
+                </p>
+                <p className={`text-2xl font-semibold tabular-nums ${m.net >= 0 ? "text-emerald-300" : "text-white"}`}>
+                  {netValue(m.net)}
+                </p>
+                <p className="text-xs text-stone-400">{m.proceeds > 0 ? "sale proceeds − costs" : "total to pay"}</p>
+              </div>
+            </>
+          );
+        })()}
         <div>
           <p className="text-xs text-stone-400">Effort</p>
           <p className="mt-2">
@@ -609,12 +661,12 @@ function ItemTable({
         <span className="font-medium text-stone-900">Totals for this plan</span>
         {fees > 0 && (
           <span className="inline-flex flex-wrap items-center gap-2 text-stone-700">
-            Meguro pickup {yen(fees)} · buy <Stickers a={a} b={b} compact /> ({a} × A + {b} × B)
+            Pickup costs {yen(fees)} · buy <Stickers a={a} b={b} compact /> ({a} × A + {b} × B)
           </span>
         )}
         {saleHigh > 0 && (
           <span className="text-emerald-800">
-            Sales {yen(saleLow)}–{yen(saleHigh)}
+            Sale proceeds {yen(saleLow)}–{yen(saleHigh)}
           </span>
         )}
         <span className="ml-auto inline-flex items-center gap-2 text-xs text-stone-500">

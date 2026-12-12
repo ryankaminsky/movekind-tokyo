@@ -215,7 +215,13 @@ export function buildPlans(request: DecisionRequest, items: AnalysedItem[], toda
 
   for (const p of plans) {
     p.meta.recommended = p === recommended;
-    const income = p.meta.expectedIncomeJpy ? ` Expected resale income ≈ ${yen(p.meta.expectedIncomeJpy)} is shown separately, not subtracted.` : "";
+    const income = p.meta.expectedIncomeJpy
+      ? ` Costs ≈ ${yen(p.plan.totalCost.expected)}, expected sale proceeds ≈ ${yen(p.meta.expectedIncomeJpy)}, so ${
+          p.meta.expectedIncomeJpy >= p.plan.totalCost.expected
+            ? `net proceeds ≈ ${yen(p.meta.expectedIncomeJpy - p.plan.totalCost.expected)}`
+            : `net cost ≈ ${yen(p.plan.totalCost.expected - p.meta.expectedIncomeJpy)}`
+        }.`
+      : "";
     if (!p.plan.validBeforeDeadline) {
       p.plan.explanation = `Excluded. ${p.meta.excludedReason}`;
     } else if (p === recommended) {
