@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import type { DecisionRequest, RecommendationResult } from "@/lib/contracts";
+import { addDays, isoDate } from "@/lib/decision-request";
 import type { ItemAction, ItemMeta, PlanMeta, RecommendMeta } from "@/lib/recommend-response";
 
 type Props = { request: DecisionRequest; result: RecommendationResult; meta: RecommendMeta };
@@ -18,6 +19,7 @@ const ACTIONS: Record<ItemAction, { label: string; className: string }> = {
   recycle: { label: "Appliance recycling", className: "bg-violet-100 text-violet-800 ring-violet-200" },
   move: { label: "Move", className: "bg-stone-200 text-stone-800 ring-stone-300" },
 };
+const ACTION_ORDER: ItemAction[] = ["sell", "give_away", "dispose", "recycle", "move"];
 
 const PRIORITY_LABEL: Record<DecisionRequest["priority"], string> = {
   save_money: "Save money",
@@ -25,17 +27,69 @@ const PRIORITY_LABEL: Record<DecisionRequest["priority"], string> = {
   minimize_effort: "Minimize effort",
 };
 
+/* ---------- small pieces ---------- */
+
 function ActionChip({ action }: { action: ItemAction }) {
   const a = ACTIONS[action];
-  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${a.className}`}>{a.label}</span>;
+  return (
+    <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${a.className}`}>
+      {a.label}
+    </span>
+  );
 }
 
-function Effort({ score }: { score: number }) {
+function Effort({ score, light = false }: { score: number; light?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1" aria-label={`Effort ${score} of 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={`size-2 rounded-full ${i <= score ? "bg-stone-700" : "bg-stone-200"}`} />
+        <span
+          key={i}
+          className={`size-2 rounded-full ${i <= score ? (light ? "bg-white" : "bg-stone-700") : light ? "bg-white/20" : "bg-stone-200"}`}
+        />
       ))}
+    </span>
+  );
+}
+
+/** Parse "2 × A (¥200) + 3 × B (¥300)" into counts. */
+function stickerCounts(text: string | null): { a: number; b: number } | null {
+  if (!text) return null;
+  const a = Number(text.match(/(\d+)\s*×\s*A/)?.[1] ?? 0);
+  const b = Number(text.match(/(\d+)\s*×\s*B/)?.[1] ?? 0);
+  return a || b ? { a, b } : null;
+}
+
+/** Our own simple ticket badges (not the ward's artwork): A = ¥200, B = ¥300. */
+function Sticker({ kind }: { kind: "A" | "B" }) {
+  return (
+    <span
+      title={kind === "A" ? "A sticker · ¥200" : "B sticker · ¥300"}
+      className={`inline-flex h-5 w-4 items-center justify-center rounded-[3px] border border-dashed text-[10px] font-bold leading-none ${
+        kind === "A" ? "border-amber-500 bg-amber-200 text-amber-900" : "border-sky-500 bg-sky-200 text-sky-900"
+      }`}
+    >
+      {kind}
+    </span>
+  );
+}
+
+function Stickers({ a, b, compact = true }: { a: number; b: number; compact?: boolean }) {
+  const group = (kind: "A" | "B", n: number) =>
+    n === 0 ? null : compact && n > 5 ? (
+      <span className="inline-flex items-center gap-0.5 text-xs text-stone-600">
+        <Sticker kind={kind} />×{n}
+      </span>
+    ) : (
+      <span className="inline-flex gap-0.5">
+        {Array.from({ length: n }, (_, i) => (
+          <Sticker key={i} kind={kind} />
+        ))}
+      </span>
+    );
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1" aria-label={`${a} A stickers and ${b} B stickers`}>
+      {group("A", a)}
+      {group("B", b)}
     </span>
   );
 }
@@ -52,11 +106,22 @@ function SourceBadge({ meta }: { meta: RecommendMeta }) {
   );
 }
 
-function actionSummary(planMeta: PlanMeta): string {
+function countsByAction(planMeta: PlanMeta): [ItemAction, number][] {
   const counts = new Map<ItemAction, number>();
   for (const a of Object.values(planMeta.actions)) counts.set(a, (counts.get(a) ?? 0) + 1);
-  return [...counts.entries()].map(([a, n]) => `${ACTIONS[a].label} ${n}`).join(" · ");
+  return ACTION_ORDER.filter((a) => counts.has(a)).map((a) => [a, counts.get(a)!]);
 }
+
+function actionSummary(planMeta: PlanMeta): string {
+  return countsByAction(planMeta)
+    .map(([a, n]) => `${ACTIONS[a].label} ${n}`)
+    .join(" · ");
+}
+
+const linkButton =
+  "inline-flex items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition";
+
+/* ---------- plan cards ---------- */
 
 function PlanCard({
   plan,
@@ -112,7 +177,253 @@ function PlanCard({
   );
 }
 
-function EvidencePanel({
+/* ---------- plan summary ---------- */
+
+type Step = { when: string; text: string };
+
+function planChecklist(plan: Plan, planMeta: PlanMeta, meta: RecommendMeta, request: DecisionRequest): Step[] {
+  const idsBy = (action: ItemAction) => Object.keys(planMeta.actions).filter((id) => planMeta.actions[id] === action);
+  const plural = (n: number) => `${n} item${n === 1 ? "" : "s"}`;
+  const fallback = isoDate(addDays(new Date(`${request.moveOutDeadline}T00:00:00`), -7));
+  const fallbackLabel = fallback >= isoDate(new Date()) ? `By ${fallback}` : "Soon";
+  const steps: Step[] = [];
+
+  const sell = idsBy("sell").length;
+  const give = idsBy("give_away").length;
+  if (sell) steps.push({ when: "Today", text: `List ${plural(sell)} on Mercari or Jimoty` });
+  if (give) steps.push({ when: "Today", text: `Offer ${plural(give)} for free on Jimoty` });
+
+  const dispose = idsBy("dispose");
+  if (dispose.length) {
+    let a = 0;
+    let b = 0;
+    let fee = 0;
+    for (const id of dispose) {
+      const d = meta.items.find((i) => i.itemId === id)?.disposal;
+      const c = stickerCounts(d?.stickers ?? null);
+      a += c?.a ?? 0;
+      b += c?.b ?? 0;
+      fee += (c?.a ?? 0) * 200 + (c?.b ?? 0) * 300;
+    }
+    steps.push({ when: "Today", text: `Book Meguro pickup for ${plural(dispose.length)} — online or 03-5715-0053` });
+    if (a || b) steps.push({ when: "Before pickup", text: `Buy Meguro stickers: ${a} × A + ${b} × B (${yen(fee)})` });
+    steps.push({ when: "Pickup day", text: "Put items out by 8:00 with stickers showing the date and your name" });
+  }
+  if (sell || give) steps.push({ when: fallbackLabel, text: "Anything still here: switch it to Meguro pickup or recycling" });
+
+  const recycle = idsBy("recycle").length;
+  if (recycle) steps.push({ when: "Before moving", text: `Arrange appliance recycling for ${plural(recycle)} via the retailer or maker` });
+
+  if (planMeta.itemsMoved) {
+    const range = plan.steps.find((s) => s.startsWith("Get mover quotes"))?.match(/\(estimate ([^)]+)\)/)?.[1];
+    steps.push({ when: "This week", text: `Get mover quotes for ${plural(planMeta.itemsMoved)}${range ? ` (est. ${range})` : ""}` });
+  }
+  return steps;
+}
+
+function PlanSummary({
+  plan,
+  planMeta,
+  isRecommended,
+  recommendedTitle,
+  onBack,
+  meta,
+  request,
+}: {
+  plan: Plan;
+  planMeta: PlanMeta;
+  isRecommended: boolean;
+  recommendedTitle: string;
+  onBack: () => void;
+  meta: RecommendMeta;
+  request: DecisionRequest;
+}) {
+  const names = (action: ItemAction) =>
+    Object.keys(planMeta.actions)
+      .filter((id) => planMeta.actions[id] === action)
+      .map((id) => meta.items.find((i) => i.itemId === id)?.name ?? id);
+  const steps = planChecklist(plan, planMeta, meta, request);
+
+  return (
+    <div className="rounded-3xl bg-stone-900 p-5 text-white sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className={`text-xs font-semibold uppercase tracking-wide ${isRecommended ? "text-teal-300" : "text-amber-300"}`}>
+          {isRecommended ? "Recommended plan" : "Alternative plan"}
+        </p>
+        {!isRecommended && (
+          <button type="button" onClick={onBack} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium hover:bg-white/20">
+            Back to recommended: {recommendedTitle}
+          </button>
+        )}
+      </div>
+      <h3 className="mt-1 text-2xl font-semibold tracking-tight">{actionSummary(planMeta)}</h3>
+      <p className="mt-1 text-sm text-stone-300">{plan.title}</p>
+
+      <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+        <div>
+          <p className="text-xs text-stone-400">Out of pocket</p>
+          <p className="text-2xl font-semibold tabular-nums">{yen(plan.totalCost.expected)}</p>
+          <p className="text-xs text-stone-400">
+            {yen(plan.totalCost.low)}–{yen(plan.totalCost.high)}
+          </p>
+        </div>
+        {planMeta.expectedIncomeJpy > 0 && (
+          <div>
+            <p className="text-xs text-stone-400">From sales</p>
+            <p className="text-2xl font-semibold tabular-nums text-emerald-300">+{yen(planMeta.expectedIncomeJpy)}</p>
+            <p className="text-xs text-stone-400">expected</p>
+          </div>
+        )}
+        <div>
+          <p className="text-xs text-stone-400">Effort</p>
+          <p className="mt-2">
+            <Effort score={plan.effortScore} light />
+          </p>
+        </div>
+        <div>
+          <p className="text-xs text-stone-400">Deadline</p>
+          <p className={`mt-1 text-sm font-medium ${plan.validBeforeDeadline ? "text-teal-300" : "text-rose-300"}`}>
+            {plan.validBeforeDeadline ? "Fits before the deadline" : "Misses the deadline"}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {countsByAction(planMeta).map(([action]) => (
+          <div key={action} className="rounded-xl bg-white/5 p-3">
+            <ActionChip action={action} />
+            <ul className="mt-2 space-y-0.5 text-sm text-stone-200">
+              {names(action).map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <ol className="mt-5 divide-y divide-white/10 rounded-xl bg-white/5">
+        {steps.map((s) => (
+          <li key={s.text} className="flex gap-3 px-3 py-2.5 text-sm">
+            <span className="w-28 shrink-0 text-xs font-semibold uppercase tracking-wide text-teal-300">{s.when}</span>
+            <span className="text-stone-100">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+
+      <details className="mt-4 text-sm text-stone-300">
+        <summary className="cursor-pointer font-medium text-stone-200">Why this plan?</summary>
+        <p className="mt-2 leading-relaxed">{plan.explanation}</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-stone-400">
+          {plan.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  );
+}
+
+/* ---------- item table ---------- */
+
+function CostCell({ item, rec, highlighted }: { item: ItemMeta; rec: ItemRec; highlighted: boolean }) {
+  const d = item.disposal;
+  const counts = stickerCounts(d.stickers);
+  return (
+    <div className={`rounded-lg px-2 py-1 ${highlighted ? "bg-amber-50 ring-1 ring-amber-200" : ""}`}>
+      {d.kind === "bulky_fee" && rec.disposalCostJpy != null ? (
+        <>
+          <p className="font-semibold tabular-nums text-stone-900">{yen(rec.disposalCostJpy)}</p>
+          {counts && <Stickers a={counts.a} b={counts.b} />}
+        </>
+      ) : d.kind === "not_accepted" ? (
+        <>
+          <p className="font-medium text-stone-900">Maker&apos;s recycling fee</p>
+          <p className="text-xs text-stone-500">not bulky waste</p>
+        </>
+      ) : (
+        <>
+          <p className="font-medium text-stone-900">Phone to confirm</p>
+          <p className="text-xs text-stone-500">not on the online list</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function ProceedsCell({ rec, action }: { rec: ItemRec; action: ItemAction }) {
+  const highlighted = action === "sell";
+  if (action === "give_away") {
+    return <p className="rounded-lg bg-sky-50 px-2 py-1 text-sm font-medium text-sky-800 ring-1 ring-sky-200">Free to a new home</p>;
+  }
+  return (
+    <div className={`rounded-lg px-2 py-1 ${highlighted ? "bg-emerald-50 ring-1 ring-emerald-200" : ""}`}>
+      {rec.resaleValue.expected > 0 ? (
+        <>
+          <p className={`tabular-nums ${highlighted ? "font-semibold text-emerald-800" : "text-stone-700"}`}>
+            {yen(rec.resaleValue.low)}–{yen(rec.resaleValue.high)}
+          </p>
+          <p className="text-xs text-stone-500">{rec.sellLikelihood} chance to sell</p>
+        </>
+      ) : (
+        <p className="text-stone-400">—</p>
+      )}
+    </div>
+  );
+}
+
+function NextStep({
+  item,
+  rec,
+  action,
+  scanNote,
+}: {
+  item: ItemMeta;
+  rec: ItemRec;
+  action: ItemAction;
+  scanNote: string | undefined;
+}) {
+  const [mercari, jimoty] = rec.marketplaceSearchUrls;
+  const booking = item.disposal.booking;
+  switch (action) {
+    case "sell":
+      return (
+        <div className="flex flex-wrap gap-1.5">
+          {mercari && (
+            <a href={mercari} target="_blank" rel="noreferrer" className={`${linkButton} border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100`}>
+              Mercari ↗
+            </a>
+          )}
+          {jimoty && (
+            <a href={jimoty} target="_blank" rel="noreferrer" className={`${linkButton} border-stone-300 text-stone-700 hover:bg-stone-50`}>
+              Jimoty ↗
+            </a>
+          )}
+        </div>
+      );
+    case "give_away":
+      return jimoty ? (
+        <a href={jimoty} target="_blank" rel="noreferrer" className={`${linkButton} border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100`}>
+          Offer free on Jimoty ↗
+        </a>
+      ) : null;
+    case "dispose":
+    case "recycle":
+      return booking ? (
+        <div>
+          <a href={booking.url} target="_blank" rel="noreferrer" className={`${linkButton} border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100`}>
+            {action === "dispose" ? "Book Meguro pickup ↗" : "Appliance recycling guide ↗"}
+          </a>
+          {booking.phone && <p className="mt-1 text-xs text-stone-500">or call {booking.phone}</p>}
+        </div>
+      ) : (
+        <p className="text-sm text-stone-700">Call 03-5715-0053</p>
+      );
+    case "move":
+      return <p className="text-sm text-stone-700">{scanNote ? `“${scanNote}”` : "Included in the mover quote"}</p>;
+  }
+}
+
+function WhyPanel({
   rec,
   item,
   source,
@@ -127,179 +438,193 @@ function EvidencePanel({
 }) {
   const ev = rec.evidence[0];
   return (
-    <details className="group mt-3 rounded-xl border border-stone-200 bg-stone-50/70 open:bg-white">
-      <summary className="cursor-pointer select-none list-none px-4 py-2.5 text-sm font-medium text-teal-800 hover:text-teal-900">
-        <span className="mr-1 inline-block transition group-open:rotate-90">›</span> Why this recommendation?
-      </summary>
-      <div className="space-y-4 px-4 pb-4 text-sm">
+    <div className="grid gap-4 rounded-xl bg-stone-50 p-4 text-sm lg:grid-cols-2">
+      <div className="space-y-3">
         <ul className="list-disc space-y-1 pl-5 text-stone-700">
           {reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-xs">
-            <thead className="text-stone-500">
-              <tr>
-                <th className="py-1 pr-3 font-medium">Option</th>
-                <th className="py-1 pr-3 font-medium">Expected cost</th>
-                <th className="py-1 pr-3 font-medium">Effort</th>
-                <th className="py-1 font-medium">Before deadline?</th>
+        <table className="w-full text-left text-xs">
+          <thead className="text-stone-500">
+            <tr>
+              <th className="py-1 pr-3 font-medium">Option</th>
+              <th className="py-1 pr-3 font-medium">Expected cost</th>
+              <th className="py-1 pr-3 font-medium">Effort</th>
+              <th className="py-1 font-medium">In time?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {item.options.map((o) => (
+              <tr key={o.action} className={`border-t border-stone-200 ${o.action === action ? "font-semibold text-stone-900" : "text-stone-600"}`}>
+                <td className="py-1.5 pr-3">{ACTIONS[o.action].label}</td>
+                <td className="py-1.5 pr-3 tabular-nums">{o.expectedCostJpy < 0 ? `+${yen(-o.expectedCostJpy)} net` : yen(o.expectedCostJpy)}</td>
+                <td className="py-1.5 pr-3">
+                  <Effort score={o.effort} />
+                </td>
+                <td className="py-1.5">{o.feasible ? "Yes" : "No"}</td>
               </tr>
-            </thead>
-            <tbody>
-              {item.options.map((o) => (
-                <tr key={o.action} className={`border-t border-stone-100 ${o.action === action ? "font-semibold text-stone-900" : "text-stone-600"}`}>
-                  <td className="py-1.5 pr-3">{ACTIONS[o.action].label}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{o.expectedCostJpy < 0 ? `+${yen(-o.expectedCostJpy)} net` : yen(o.expectedCostJpy)}</td>
-                  <td className="py-1.5 pr-3">
-                    <Effort score={o.effort} />
-                  </td>
-                  <td className="py-1.5">{o.feasible ? "Yes" : "No"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-1 text-[11px] text-stone-500">Resale factors: {item.resaleFactors.join(" · ")}</p>
-        </div>
-
-        {ev ? (
-          <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-              Official source · {source === "neo4j" ? "retrieved from Neo4j" : "local data package (Neo4j not connected)"}
-            </p>
-            <p className="mt-1 font-medium text-stone-900">{ev.documentTitle}</p>
-            <blockquote className="mt-1.5 border-l-2 border-teal-400 pl-3 text-stone-700">{ev.excerpt}</blockquote>
-            {item.disposal.instructions && <p className="mt-2 text-stone-700">{item.disposal.instructions}</p>}
-            <p className="mt-2 text-xs text-stone-500">
-              <a href={ev.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-teal-800 underline underline-offset-2">
-                Official page
-              </a>{" "}
-              · verified {ev.verifiedAt} · chunk <code>{ev.chunkId}</code>
-              {item.disposal.ruleId && (
-                <>
-                  {" "}
-                  · rule <code>{item.disposal.ruleId}</code>
-                </>
-              )}
-            </p>
-          </div>
-        ) : (
-          <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
-            No Meguro rule matched this item, so no fee is shown. {item.disposal.instructions}
+            ))}
+          </tbody>
+        </table>
+        <p className="text-[11px] text-stone-500">Resale factors: {item.resaleFactors.join(" · ")}</p>
+      </div>
+      {ev ? (
+        <div className="rounded-lg border border-teal-200 bg-white p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
+            Official source · {source === "neo4j" ? "retrieved from Neo4j" : "local data package (Neo4j not connected)"}
           </p>
-        )}
-      </div>
-    </details>
+          <p className="mt-1 font-medium text-stone-900">{ev.documentTitle}</p>
+          <blockquote className="mt-1.5 border-l-2 border-teal-400 pl-3 text-stone-700">{ev.excerpt}</blockquote>
+          {item.disposal.measuredCm != null && (
+            <p className="mt-2 text-xs text-stone-600">
+              Size band: {item.disposal.sizeBandLabel} ({item.disposal.measureLabel} {item.disposal.measuredCm} cm)
+            </p>
+          )}
+          <p className="mt-2 text-stone-700">{item.disposal.instructions}</p>
+          <p className="mt-2 text-xs text-stone-500">
+            <a href={ev.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-teal-800 underline underline-offset-2">
+              Official page
+            </a>{" "}
+            · verified {ev.verifiedAt} · chunk <code>{ev.chunkId}</code>
+            {item.disposal.ruleId && (
+              <>
+                {" "}
+                · rule <code>{item.disposal.ruleId}</code>
+              </>
+            )}
+          </p>
+        </div>
+      ) : (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
+          No Meguro rule matched this item, so no fee is shown. {item.disposal.instructions}
+        </p>
+      )}
+    </div>
   );
 }
 
-function ItemCard({
-  index,
-  rec,
-  item,
-  source,
-  action,
-  reasons,
+function ItemTable({
+  result,
+  meta,
+  planMeta,
+  request,
 }: {
-  index: number;
-  rec: ItemRec;
-  item: ItemMeta;
-  source: RecommendMeta["evidenceSource"];
-  action: ItemAction;
-  reasons: string[];
+  result: RecommendationResult;
+  meta: RecommendMeta;
+  planMeta: PlanMeta;
+  request: DecisionRequest;
 }) {
-  const d = item.disposal;
-  const [mercari, jimoty] = rec.marketplaceSearchUrls;
+  const [open, setOpen] = useState<string | null>(null);
+  const cols = "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-3";
+
+  let fees = 0;
+  let a = 0;
+  let b = 0;
+  let saleLow = 0;
+  let saleHigh = 0;
+  for (const rec of result.itemRecommendations) {
+    const action = planMeta.actions[rec.itemId];
+    if (action === "dispose" && rec.disposalCostJpy != null) {
+      fees += rec.disposalCostJpy;
+      const item = meta.items.find((i) => i.itemId === rec.itemId);
+      const c = stickerCounts(item?.disposal.stickers ?? null);
+      a += c?.a ?? 0;
+      b += c?.b ?? 0;
+    }
+    if (action === "sell") {
+      saleLow += rec.resaleValue.low;
+      saleHigh += rec.resaleValue.high;
+    }
+  }
+
   return (
-    <li className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
-      <div className="flex flex-wrap items-start gap-3">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">
-          {index + 1}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-semibold text-stone-900">{item.name}</h4>
-            <ActionChip action={action} />
-          </div>
-          <p className="mt-1 text-sm text-stone-600">{reasons[0]}</p>
-        </div>
+    <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+      <div className={`hidden border-b border-stone-200 bg-stone-50 px-4 py-2.5 text-xs font-medium text-stone-500 ${cols}`}>
+        <span>Item</span>
+        <span>Action</span>
+        <span>Pickup / recycle cost</span>
+        <span>Est. sale proceeds</span>
+        <span>Next step</span>
+        <span className="sr-only">Details</span>
       </div>
-
-      <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-        <div className="rounded-lg bg-stone-50 p-3">
-          <dt className="text-xs font-medium text-stone-500">Meguro route</dt>
-          <dd className="mt-0.5 text-stone-900">
-            {d.kind === "bulky_fee" && rec.disposalCostJpy != null ? (
-              <>
-                Bulky-waste pickup <span className="font-semibold">{yen(rec.disposalCostJpy)}</span>
-                {d.stickers && <span className="block text-xs text-stone-500">Stickers: {d.stickers}</span>}
-                {d.measuredCm != null && (
-                  <span className="block text-xs text-stone-500">
-                    {d.sizeBandLabel} ({d.measureLabel} {d.measuredCm} cm)
+      <ol className="divide-y divide-stone-100">
+        {result.itemRecommendations.map((rec, i) => {
+          const item = meta.items.find((m) => m.itemId === rec.itemId)!;
+          const action = planMeta.actions[rec.itemId] ?? rec.recommendedAction;
+          const reasons = planMeta.itemReasons[rec.itemId] ?? rec.reasons;
+          const scanNote = request.inventory.items.find((x) => x.id === rec.itemId)?.notes;
+          const isOpen = open === rec.itemId;
+          return (
+            <Fragment key={rec.itemId}>
+              <li className={`space-y-2 px-4 py-3 md:space-y-0 ${cols}`}>
+                <div className="flex items-center gap-3">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">
+                    {i + 1}
                   </span>
-                )}
-              </>
-            ) : d.kind === "not_accepted" ? (
-              <>Not bulky waste — appliance recycling</>
-            ) : (
-              <>Not on the online list — phone to confirm</>
-            )}
-          </dd>
-        </div>
-        <div className="rounded-lg bg-stone-50 p-3">
-          <dt className="text-xs font-medium text-stone-500">Resale estimate</dt>
-          <dd className="mt-0.5 text-stone-900">
-            {rec.resaleValue.expected > 0 ? (
-              <>
-                <span className="font-semibold">
-                  {yen(rec.resaleValue.low)}–{yen(rec.resaleValue.high)}
-                </span>
-                <span className="block text-xs text-stone-500">
-                  Sell: {rec.sellLikelihood} · Give away: {rec.giveawayLikelihood}
-                </span>
-              </>
-            ) : (
-              <>
-                Little resale value
-                <span className="block text-xs text-stone-500">Give away: {rec.giveawayLikelihood}</span>
-              </>
-            )}
-          </dd>
-        </div>
-      </dl>
-
-      <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        {mercari && (
-          <a href={mercari} target="_blank" rel="noreferrer" className="rounded-lg border border-stone-300 px-2.5 py-1.5 font-medium text-stone-700 hover:bg-stone-50">
-            Check prices on Mercari ↗
-          </a>
+                  <span className="font-medium text-stone-900">{item.name}</span>
+                </div>
+                <div>
+                  <ActionChip action={action} />
+                </div>
+                <div className="flex items-start gap-2 md:block">
+                  <span className="w-28 shrink-0 pt-1 text-xs text-stone-500 md:hidden">Pickup / recycle</span>
+                  <CostCell item={item} rec={rec} highlighted={action === "dispose" || action === "recycle"} />
+                </div>
+                <div className="flex items-start gap-2 md:block">
+                  <span className="w-28 shrink-0 pt-1 text-xs text-stone-500 md:hidden">Sale proceeds</span>
+                  <ProceedsCell rec={rec} action={action} />
+                </div>
+                <div>
+                  <NextStep item={item} rec={rec} action={action} scanNote={scanNote} />
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? null : rec.itemId)}
+                    aria-expanded={isOpen}
+                    className="text-xs font-semibold text-teal-800 hover:text-teal-900"
+                  >
+                    {isOpen ? "Hide" : "Why?"}
+                  </button>
+                </div>
+              </li>
+              {isOpen && (
+                <li className="px-4 pb-4">
+                  <WhyPanel rec={rec} item={item} source={meta.evidenceSource} action={action} reasons={reasons} />
+                </li>
+              )}
+            </Fragment>
+          );
+        })}
+      </ol>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-stone-200 bg-stone-50 px-4 py-3 text-sm">
+        <span className="font-medium text-stone-900">Totals for this plan</span>
+        {fees > 0 && (
+          <span className="inline-flex flex-wrap items-center gap-2 text-stone-700">
+            Meguro pickup {yen(fees)} · buy <Stickers a={a} b={b} compact /> ({a} × A + {b} × B)
+          </span>
         )}
-        {jimoty && (
-          <a href={jimoty} target="_blank" rel="noreferrer" className="rounded-lg border border-stone-300 px-2.5 py-1.5 font-medium text-stone-700 hover:bg-stone-50">
-            Jimoty listings ↗
-          </a>
+        {saleHigh > 0 && (
+          <span className="text-emerald-800">
+            Sales {yen(saleLow)}–{yen(saleHigh)}
+          </span>
         )}
-        {d.booking && (
-          <a href={d.booking.url} target="_blank" rel="noreferrer" className="rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1.5 font-medium text-teal-800 hover:bg-teal-100">
-            {d.booking.label}
-            {d.booking.phone ? ` · ${d.booking.phone}` : ""} ↗
-          </a>
-        )}
+        <span className="ml-auto inline-flex items-center gap-2 text-xs text-stone-500">
+          <Sticker kind="A" /> ¥200 <Sticker kind="B" /> ¥300
+        </span>
       </div>
-
-      <EvidencePanel rec={rec} item={item} source={source} action={action} reasons={reasons} />
-    </li>
+    </div>
   );
 }
+
+/* ---------- page ---------- */
 
 export function RecommendationView({ request, result, meta }: Props) {
   const [selectedId, setSelectedId] = useState(result.recommendedPlanId);
   const recommendedPlan = result.plans.find((p) => p.id === result.recommendedPlanId)!;
   const selected = result.plans.find((p) => p.id === selectedId) ?? recommendedPlan;
   const selectedMeta = meta.plans.find((p) => p.id === selected.id)!;
-  const isRecommended = selected.id === recommendedPlan.id;
   const orderedPlans = [...result.plans].sort((a, b) => {
     const ma = meta.plans.find((p) => p.id === a.id)!;
     const mb = meta.plans.find((p) => p.id === b.id)!;
@@ -321,80 +646,23 @@ export function RecommendationView({ request, result, meta }: Props) {
       </div>
       {meta.notice && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{meta.notice}</p>}
       {meta.warnings.length > 0 && (
-        <ul className="space-y-1 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          {meta.warnings.map((w) => (
-            <li key={w}>{w}</li>
-          ))}
-        </ul>
+        <details className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <summary className="cursor-pointer font-medium">
+            {meta.warnings.length} thing{meta.warnings.length === 1 ? "" : "s"} to double-check
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {meta.warnings.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </details>
       )}
 
-      {/* Recommended plan */}
-      <div className="rounded-3xl bg-stone-900 p-5 text-white sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className={`text-xs font-semibold uppercase tracking-wide ${isRecommended ? "text-teal-300" : "text-amber-300"}`}>
-            {isRecommended ? "Recommended plan" : "Alternative plan"}
-          </p>
-          {!isRecommended && (
-            <button
-              type="button"
-              onClick={() => setSelectedId(recommendedPlan.id)}
-              className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white hover:bg-white/20"
-            >
-              Back to recommended: {recommendedPlan.title}
-            </button>
-          )}
-        </div>
-        <h3 className="mt-1 text-2xl font-semibold tracking-tight">{selected.title}</h3>
-        <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
-          <div>
-            <p className="text-xs text-stone-400">Expected cost</p>
-            <p className="text-3xl font-semibold tabular-nums">{yen(selected.totalCost.expected)}</p>
-            <p className="text-xs text-stone-400">
-              range {yen(selected.totalCost.low)}–{yen(selected.totalCost.high)}
-            </p>
-          </div>
-          {selectedMeta.expectedIncomeJpy > 0 && (
-            <div>
-              <p className="text-xs text-stone-400">Expected from sales</p>
-              <p className="text-xl font-semibold tabular-nums text-emerald-300">+{yen(selectedMeta.expectedIncomeJpy)}</p>
-            </div>
-          )}
-          <div>
-            <p className="text-xs text-stone-400">Effort</p>
-            <p className="mt-1">
-              <span className="inline-flex gap-1">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <span key={i} className={`size-2.5 rounded-full ${i <= selected.effortScore ? "bg-white" : "bg-white/20"}`} />
-                ))}
-              </span>
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-stone-400">Deadline</p>
-            <p className={`text-sm font-medium ${selected.validBeforeDeadline ? "text-teal-300" : "text-rose-300"}`}>
-              {selected.validBeforeDeadline ? "Fits before the deadline" : "Misses the deadline"}
-            </p>
-          </div>
-        </div>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-stone-300">{selected.explanation}</p>
-        <ol className="mt-5 space-y-2">
-          {selected.steps.map((step, i) => (
-            <li key={step} className="flex gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-sm text-stone-100">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-teal-500 text-xs font-semibold text-stone-900">
-                {i + 1}
-              </span>
-              {step}
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* Comparison */}
       <section aria-labelledby="compare-heading">
-        <h3 id="compare-heading" className="mb-3 text-sm font-semibold text-stone-900">
+        <h3 id="compare-heading" className="text-sm font-semibold text-stone-900">
           Compare plans
         </h3>
-        <p className="-mt-2 mb-3 text-xs text-stone-500">Select a plan to see what it means for each item.</p>
+        <p className="mb-3 text-xs text-stone-500">Select a plan to see what it means for each item.</p>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {orderedPlans.map((plan) => (
             <PlanCard
@@ -406,44 +674,37 @@ export function RecommendationView({ request, result, meta }: Props) {
             />
           ))}
         </div>
-        <details className="mt-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm">
-          <summary className="cursor-pointer font-medium text-stone-800">
-            Moving everything: {yen(result.moveEstimate.low)}–{yen(result.moveEstimate.high)} (expected {yen(result.moveEstimate.expected)}) — assumptions
-          </summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-stone-600">
-            {meta.moveAssumptions.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </details>
       </section>
 
-      {/* Items */}
+      <PlanSummary
+        plan={selected}
+        planMeta={selectedMeta}
+        isRecommended={selected.id === recommendedPlan.id}
+        recommendedTitle={recommendedPlan.title}
+        onBack={() => setSelectedId(recommendedPlan.id)}
+        meta={meta}
+        request={request}
+      />
+
       <section aria-labelledby="items-heading">
         <h3 id="items-heading" className="mb-3 text-sm font-semibold text-stone-900">
           What to do with each item
           <span className="ml-2 font-normal text-stone-500">in “{selected.title}”</span>
         </h3>
-        <ol className="space-y-3">
-          {result.itemRecommendations.map((rec, i) => {
-            const item = meta.items.find((m) => m.itemId === rec.itemId)!;
-            return (
-              <ItemCard
-                key={rec.itemId}
-                index={i}
-                rec={rec}
-                item={item}
-                source={meta.evidenceSource}
-                action={selectedMeta.actions[rec.itemId] ?? rec.recommendedAction}
-                reasons={selectedMeta.itemReasons[rec.itemId] ?? rec.reasons}
-              />
-            );
-          })}
-        </ol>
+        <ItemTable result={result} meta={meta} planMeta={selectedMeta} request={request} />
+        <details className="mt-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm">
+          <summary className="cursor-pointer font-medium text-stone-800">
+            Moving everything would cost {yen(result.moveEstimate.low)}–{yen(result.moveEstimate.high)} — see assumptions
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-stone-600">
+            {meta.moveAssumptions.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </details>
         <p className="mt-4 text-xs leading-relaxed text-stone-500">
-          Fees and booking steps come from Meguro&apos;s official sources shown in each panel. Resale ranges, giveaway chances
-          and moving costs are transparent estimates — use the marketplace links and mover quotes to confirm. Nothing is
-          booked, listed or paid for you.
+          Fees and booking steps come from Meguro&apos;s official sources (open “Why?” on any row). Resale ranges and moving
+          costs are estimates — check the marketplace links and get mover quotes. Nothing is booked, listed or paid for you.
         </p>
       </section>
     </div>
