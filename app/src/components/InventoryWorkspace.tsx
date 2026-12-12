@@ -175,7 +175,7 @@ export function InventoryWorkspace() {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-stone-900/55 text-white backdrop-blur-[2px]">
                 <span className="size-8 animate-spin rounded-full border-[3px] border-white/30 border-t-white" aria-hidden />
                 <p className="text-sm font-medium" role="status">
-                  {photo ? "Looking at your photo — this can take up to 30 seconds…" : "Finding furniture and estimating sizes…"}
+                  {photo ? "Looking at your photo — this usually takes 10–20 seconds…" : "Finding furniture and estimating sizes…"}
                 </p>
               </div>
             )}
