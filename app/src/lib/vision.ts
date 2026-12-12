@@ -1,0 +1,117 @@
+import { z } from "zod";
+
+import { detectedInventorySchema, type DetectedInventory } from "@/lib/contracts";
+
+/**
+ * Pure helpers for turning a vision model's JSON reply into the shared contract.
+ * No network or secrets here, so this file is safe to unit test and import anywhere.
+ */
+
+export const VISION_SYSTEM_PROMPT = `You catalogue furniture and large household items for someone moving out of an apartment in Tokyo.
+Look at the photo and list every distinct piece of furniture or large appliance that would need to be moved, sold, given away or disposed of.
+Skip small loose objects (books, cups, clothes, decor) and fixed fittings (built-in closets, air conditioners, lights).
+Estimate real-world size in centimetres from visual cues; use typical sizes for the item type when unsure.
+
+Reply with JSON only, no prose, in exactly this shape:
+{
+  "items": [
+    {
+      "name": "short descriptive name, e.g. Two-seat fabric sofa",
+      "category": "one lowercase word or short phrase, e.g. sofa, table, chair, bed, desk, wardrobe, shelf, refrigerator, washing machine, microwave, tv, other",
+      "confidence": 0.0-1.0,
+      "widthCm": number,
+      "depthCm": number,
+      "heightCm": number,
+      "condition": "excellent" | "good" | "fair" | "poor" | "unknown",
+      "brand": "only if clearly visible, else omit",
+      "notes": "one short sentence on material or anything that affects moving, e.g. legs look removable"
+    }
+  ],
+  "warnings": ["anything the user should double-check, e.g. item partly out of frame"]
+}
+If there is no furniture, return {"items": [], "warnings": ["No furniture found in this photo."]}.`;
+
+export const VISION_USER_PROMPT = "List the furniture in this photo as JSON.";
+
+const CONDITIONS = ["excellent", "good", "fair", "poor", "unknown"] as const;
+
+const looseNumber = z.preprocess((v) => (typeof v === "string" ? Number.parseFloat(v) : v), z.number());
+
+const rawItemSchema = z.object({
+  name: z.string().optional(),
+  category: z.string().optional(),
+  confidence: looseNumber.optional().catch(undefined),
+  widthCm: looseNumber.optional().catch(undefined),
+  depthCm: looseNumber.optional().catch(undefined),
+  heightCm: looseNumber.optional().catch(undefined),
+  condition: z.string().optional(),
+  brand: z.string().optional().nullable(),
+  notes: z.string().optional().nullable(),
+});
+
+const rawReplySchema = z.object({
+  items: z.array(z.unknown()).default([]),
+  warnings: z.array(z.string()).default([]),
+});
+
+/** Models sometimes wrap JSON in prose or code fences; pull out the outermost object. */
+export function extractJson(text: string): unknown {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1] : text;
+  const start = candidate.indexOf("{");
+  const end = candidate.lastIndexOf("}");
+  if (start === -1 || end <= start) throw new Error("Vision model did not return JSON.");
+  return JSON.parse(candidate.slice(start, end + 1));
+}
+
+function positiveCm(value: number | undefined, fallback: number): number {
+  return value !== undefined && Number.isFinite(value) && value > 0 ? Math.round(value) : fallback;
+}
+
+export class NoFurnitureError extends Error {
+  constructor(public readonly warnings: string[]) {
+    super("No furniture found in this photo.");
+  }
+}
+
+export function normalizeVisionReply(
+  reply: unknown,
+  meta: { imageId: string; model: string },
+): DetectedInventory {
+  const parsed = rawReplySchema.parse(reply);
+  const items = parsed.items
+    .map((entry) => rawItemSchema.safeParse(entry))
+    .filter((r) => r.success)
+    .map((r) => r.data)
+    .filter((item) => item.name?.trim())
+    .map((item, index) => {
+      const condition = CONDITIONS.find((c) => c === item.condition?.toLowerCase()) ?? "unknown";
+      const confidence = Math.min(1, Math.max(0, item.confidence ?? 0.5));
+      return {
+        id: `item-${index + 1}`,
+        name: item.name!.trim(),
+        category: item.category?.trim().toLowerCase() || "other",
+        confidence,
+        dimensions: {
+          widthCm: positiveCm(item.widthCm, 60),
+          depthCm: positiveCm(item.depthCm, 60),
+          heightCm: positiveCm(item.heightCm, 60),
+          // Anything measured from a photo is an estimate until the user edits it.
+          assumed: true,
+        },
+        condition,
+        ...(item.brand?.trim() ? { brand: item.brand.trim() } : {}),
+        ...(item.notes?.trim() ? { notes: item.notes.trim() } : {}),
+      };
+    });
+
+  if (items.length === 0) throw new NoFurnitureError(parsed.warnings);
+
+  return detectedInventorySchema.parse({
+    schemaVersion: "1.0",
+    imageId: meta.imageId,
+    model: meta.model,
+    items,
+    warnings: ["Dimensions are estimated from the photo — please measure before booking.", ...parsed.warnings],
+  });
+}

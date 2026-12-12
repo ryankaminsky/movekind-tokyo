@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { InventoryCard } from "@/components/InventoryCard";
-import { analyzePhoto } from "@/lib/analyze";
+import { analyzePhoto, type AnalyzeResult } from "@/lib/analyze";
 import type { DetectedInventory } from "@/lib/contracts";
 import {
   addItem,
@@ -29,6 +29,8 @@ export function InventoryWorkspace() {
   const [base, setBase] = useState<DetectedInventory | null>(null);
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [confirmed, setConfirmed] = useState<DetectedInventory | null>(null);
+  const [source, setSource] = useState<AnalyzeResult["source"] | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const listEnd = useRef<HTMLDivElement>(null);
 
@@ -44,17 +46,22 @@ export function InventoryWorkspace() {
     setPreviewUrl(URL.createObjectURL(file));
   }
 
-  async function analyze(source: File | null) {
+  async function analyze(input: File | null) {
     setPhase("analyzing");
     setError(null);
     setConfirmed(null);
+    setNotice(null);
     try {
-      const inventory = await analyzePhoto(source);
-      setBase(inventory);
-      setItems(inventory.items);
+      const result = await analyzePhoto(input);
+      setBase(result.inventory);
+      setItems(result.inventory.items);
+      setSource(result.source);
+      setNotice(result.notice ?? null);
       setPhase("review");
-    } catch {
-      setError("We couldn't analyze that photo. Please try again.");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message ? err.message : "We couldn't analyze that photo. Please try again.",
+      );
       setPhase("idle");
     }
   }
@@ -80,6 +87,8 @@ export function InventoryWorkspace() {
     setItems([]);
     setConfirmed(null);
     setError(null);
+    setSource(null);
+    setNotice(null);
     setPhase("idle");
   }
 
@@ -166,7 +175,7 @@ export function InventoryWorkspace() {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-stone-900/55 text-white backdrop-blur-[2px]">
                 <span className="size-8 animate-spin rounded-full border-[3px] border-white/30 border-t-white" aria-hidden />
                 <p className="text-sm font-medium" role="status">
-                  Finding furniture and estimating sizes…
+                  {photo ? "Looking at your photo — this can take up to 30 seconds…" : "Finding furniture and estimating sizes…"}
                 </p>
               </div>
             )}
@@ -225,8 +234,19 @@ export function InventoryWorkspace() {
       <section aria-labelledby="inventory-heading">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="inventory-heading" className="text-base font-semibold text-stone-900">
-              <span className="mr-2 text-teal-700">2</span>Review your inventory
+            <h2 id="inventory-heading" className="flex items-center gap-2 text-base font-semibold text-stone-900">
+              <span><span className="mr-2 text-teal-700">2</span>Review your inventory</span>
+              {phase === "review" && source && (
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${
+                    source === "nebius"
+                      ? "bg-teal-50 text-teal-800 ring-teal-200"
+                      : "bg-stone-100 text-stone-600 ring-stone-200"
+                  }`}
+                >
+                  {source === "nebius" ? "AI-detected from your photo" : "Demo data"}
+                </span>
+              )}
             </h2>
             <p className="mt-1 text-sm text-stone-500">
               {phase === "review"
@@ -258,6 +278,11 @@ export function InventoryWorkspace() {
           </div>
         ) : (
           <>
+            {notice && (
+              <div role="status" className="mb-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+                {notice}
+              </div>
+            )}
             {base && base.warnings.length > 0 && (
               <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                 {base.warnings.map((w) => (
