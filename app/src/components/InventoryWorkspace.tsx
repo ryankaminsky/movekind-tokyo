@@ -7,6 +7,7 @@ import { InventoryCard } from "@/components/InventoryCard";
 import { MoveDetailsForm } from "@/components/MoveDetailsForm";
 import { RecommendationView } from "@/components/RecommendationView";
 import { analyzeDemoPhoto, analyzePhoto, loadDemoPhoto, type AnalyzeResult } from "@/lib/analyze";
+import { cropThumbnails } from "@/lib/thumbnails";
 import { getRecommendation, type Recommendation } from "@/lib/recommend-client";
 import type { DecisionRequest, DetectedInventory } from "@/lib/contracts";
 import {
@@ -40,6 +41,7 @@ export function InventoryWorkspace() {
   const [planError, setPlanError] = useState<string | null>(null);
   const [source, setSource] = useState<AnalyzeResult["source"] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [thumbnails, setThumbnails] = useState<Record<string, string>>({});
   const fileInput = useRef<HTMLInputElement>(null);
   const listEnd = useRef<HTMLDivElement>(null);
 
@@ -68,6 +70,12 @@ export function InventoryWorkspace() {
       setBase(result.inventory);
       setItems(result.inventory.items);
       setSource(result.source);
+      setThumbnails({});
+      if (input && result.boxes) {
+        cropThumbnails(input, result.boxes)
+          .then(setThumbnails)
+          .catch(() => setThumbnails({}));
+      }
       setNotice(result.notice ?? null);
       setPhase("review");
     } catch (err) {
@@ -115,6 +123,7 @@ export function InventoryWorkspace() {
     setError(null);
     setSource(null);
     setNotice(null);
+    setThumbnails({});
     setPhase("idle");
   }
 
@@ -344,6 +353,7 @@ export function InventoryWorkspace() {
                     key={item.id}
                     item={item}
                     index={index}
+                    thumbnail={thumbnails[item.id]}
                     canRemove={items.length > 1}
                     onFieldChange={(id, field: EditableField, value) => edit(updateItemField(items, id, field, value))}
                     onDimensionChange={(id, key: DimensionKey, value) => edit(updateDimension(items, id, key, value))}
@@ -420,6 +430,7 @@ export function InventoryWorkspace() {
             request={request}
             result={recommendation.result}
             meta={recommendation.meta}
+            thumbnails={thumbnails}
           />
         </section>
       )}

@@ -91,3 +91,12 @@ export const demoPhotoInventory = {
     "Kerosene heater may still contain fuel; check before transport."
   ]
 } satisfies DetectedInventory;
+
+/** Bounding boxes Nebius returned for the same photo (same item order), recorded for the offline fallback. */
+export const demoPhotoBoxes: Record<string, [number, number, number, number]> = {
+  "item-1": [0.01, 0.14, 0.34, 0.66],
+  "item-2": [0.19, 0.48, 0.3, 0.66],
+  "item-3": [0.47, 0.45, 0.66, 0.64],
+  "item-4": [0.67, 0.15, 0.77, 0.55],
+  "item-5": [0.57, 0.55, 1, 0.99],
+};

@@ -1,5 +1,6 @@
 "use client";
 
+import { ItemThumb } from "@/components/ItemThumb";
 import {
   CATEGORY_SUGGESTIONS,
   CONDITIONS,
@@ -13,6 +14,7 @@ import {
 type Props = {
   item: InventoryItem;
   index: number;
+  thumbnail?: string;
   canRemove: boolean;
   onFieldChange: (id: string, field: EditableField, value: string) => void;
   onDimensionChange: (id: string, key: DimensionKey, value: number) => void;
@@ -25,6 +27,7 @@ const inputClass =
 export function InventoryCard({
   item,
   index,
+  thumbnail,
   canRemove,
   onFieldChange,
   onDimensionChange,
@@ -37,12 +40,7 @@ export function InventoryCard({
   return (
     <li className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6">
       <div className="mb-5 flex items-start gap-4">
-        <span
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-700 text-sm font-semibold text-white"
-          aria-hidden
-        >
-          {index + 1}
-        </span>
+        <ItemThumb src={thumbnail} index={index} />
         <div className="min-w-0 flex-1">
           <label htmlFor={fieldId("name")} className="sr-only">
             Item {index + 1} name

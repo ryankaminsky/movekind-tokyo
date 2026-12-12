@@ -57,3 +57,22 @@ describe("vision reply parsing", () => {
     expect(() => normalizeVisionReply({ items: [] }, meta)).toThrow(NoFurnitureError);
   });
 });
+
+describe("vision boxes", () => {
+  it("keeps valid fractional boxes, keyed by the same ids as the inventory", async () => {
+    const { visionBoxes } = await import("@/lib/vision");
+    const reply = {
+      items: [
+        { name: "Sofa", box: [0.1, 0.4, 0.6, 0.9] },
+        { name: "", box: [0, 0, 1, 1] }, // dropped item: no name
+        { name: "Lamp", box: [0.7, 0.1, 0.71, 0.5] }, // too thin
+        { name: "Table", box: [120, 40, 300, 200] }, // pixels, not fractions
+        { name: "Chair", box: ["0.2", "0.5", "0.3", "0.8"] },
+        { name: "Shelf" }, // no box
+      ],
+    };
+    expect(visionBoxes(reply)).toEqual({ "item-1": [0.1, 0.4, 0.6, 0.9], "item-4": [0.2, 0.5, 0.3, 0.8] });
+    const inventory = normalizeVisionReply(reply, meta);
+    expect(inventory.items.map((i) => [i.id, i.name])).toContainEqual(["item-4", "Chair"]);
+  });
+});

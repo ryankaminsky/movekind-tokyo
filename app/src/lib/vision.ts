@@ -24,7 +24,8 @@ Reply with JSON only, no prose, in exactly this shape:
       "depthCm": number,
       "heightCm": number,
       "condition": "excellent" | "good" | "fair" | "poor" | "unknown",
-      "notes": "one short sentence on material or anything that affects moving, e.g. legs look removable"
+      "notes": "one short sentence on material or anything that affects moving, e.g. legs look removable",
+      "box": [x0, y0, x1, y1] — the item's bounding box as fractions of the image width and height (0 to 1), origin top-left, tight around the item
     }
   ],
   "warnings": ["anything the user should double-check, e.g. item partly out of frame"]
@@ -50,7 +51,7 @@ export const VISION_JSON_SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["name", "category", "confidence", "widthCm", "depthCm", "heightCm", "condition", "notes"],
+        required: ["name", "category", "confidence", "widthCm", "depthCm", "heightCm", "condition", "notes", "box"],
         properties: {
           name: { type: "string", maxLength: 60 },
           category: { type: "string", maxLength: 30 },
@@ -60,6 +61,7 @@ export const VISION_JSON_SCHEMA = {
           heightCm: { type: "number" },
           condition: { type: "string", enum: [...CONDITIONS] },
           notes: { type: "string", maxLength: 140 },
+          box: { type: "array", items: { type: "number" }, minItems: 4, maxItems: 4 },
         },
       },
     },
@@ -79,6 +81,7 @@ const rawItemSchema = z.object({
   condition: z.string().optional(),
   brand: z.string().optional().nullable(),
   notes: z.string().optional().nullable(),
+  box: z.array(looseNumber).optional().catch(undefined),
 });
 
 const rawReplySchema = z.object({
@@ -106,16 +109,42 @@ export class NoFurnitureError extends Error {
   }
 }
 
-export function normalizeVisionReply(
-  reply: unknown,
-  meta: { imageId: string; model: string },
-): DetectedInventory {
+/** The usable items in a reply, in order; their index decides the item id (item-1, item-2, …). */
+function usableItems(reply: unknown) {
   const parsed = rawReplySchema.parse(reply);
   const items = parsed.items
     .map((entry) => rawItemSchema.safeParse(entry))
     .filter((r) => r.success)
     .map((r) => r.data)
-    .filter((item) => item.name?.trim())
+    .filter((item) => item.name?.trim());
+  return { parsed, items };
+}
+
+/** [x0, y0, x1, y1] as fractions of the image, top-left origin. */
+export type ItemBox = [number, number, number, number];
+
+/**
+ * Bounding boxes keyed by item id, for thumbnails only. Boxes outside 0–1 or too small are dropped;
+ * the shared contract has no box field, so these travel alongside the inventory.
+ */
+export function visionBoxes(reply: unknown): Record<string, ItemBox> {
+  const boxes: Record<string, ItemBox> = {};
+  usableItems(reply).items.forEach((item, index) => {
+    const b = item.box;
+    if (!b || b.length !== 4 || b.some((v) => !Number.isFinite(v) || v < 0 || v > 1)) return;
+    const [x0, y0, x1, y1] = b;
+    if (x1 - x0 < 0.02 || y1 - y0 < 0.02) return;
+    boxes[`item-${index + 1}`] = [x0, y0, x1, y1];
+  });
+  return boxes;
+}
+
+export function normalizeVisionReply(
+  reply: unknown,
+  meta: { imageId: string; model: string },
+): DetectedInventory {
+  const { parsed, items: usable } = usableItems(reply);
+  const items = usable
     .map((item, index) => {
       const condition = CONDITIONS.find((c) => c === item.condition?.toLowerCase()) ?? "unknown";
       const confidence = Math.min(1, Math.max(0, item.confidence ?? 0.5));

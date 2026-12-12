@@ -1,5 +1,5 @@
 import { demoInventory } from "@/fixtures/demo";
-import { DEMO_PHOTO_RECORDED_AT, DEMO_PHOTO_URL, demoPhotoInventory } from "@/fixtures/demo-photo";
+import { DEMO_PHOTO_RECORDED_AT, DEMO_PHOTO_URL, demoPhotoBoxes, demoPhotoInventory } from "@/fixtures/demo-photo";
 import type { AnalyzeResponse } from "@/lib/analyze-response";
 import { detectedInventorySchema, type DetectedInventory } from "@/lib/contracts";
 
@@ -8,6 +8,8 @@ export type AnalyzeResult = {
   /** nebius = live call; recorded = saved Nebius result for the demo photo; demo = shared fixture. */
   source: "nebius" | "recorded" | "demo";
   notice?: string;
+  /** Item bounding boxes for thumbnails, when the analysis provided them. */
+  boxes?: Record<string, [number, number, number, number]>;
 };
 
 const MAX_EDGE_PX = 1600;
@@ -50,6 +52,7 @@ export async function analyzePhoto(photo: File | null): Promise<AnalyzeResult> {
     inventory: detectedInventorySchema.parse(data.inventory),
     source: data.source,
     notice: data.notice,
+    ...(data.boxes ? { boxes: data.boxes } : {}),
   };
 }
 
@@ -69,6 +72,7 @@ export async function analyzeDemoPhoto(photo: File): Promise<AnalyzeResult> {
   const recorded = (reason: string): AnalyzeResult => ({
     inventory: detectedInventorySchema.parse(structuredClone(demoPhotoInventory)),
     source: "recorded",
+    boxes: demoPhotoBoxes,
     notice: `${reason} Showing a recorded Nebius analysis of this demo photo (captured ${DEMO_PHOTO_RECORDED_AT}).`,
   });
   try {

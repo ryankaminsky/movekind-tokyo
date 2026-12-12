@@ -4,6 +4,8 @@ import type { DetectedInventory } from "@/lib/contracts";
 import {
   extractJson,
   normalizeVisionReply,
+  visionBoxes,
+  type ItemBox,
   VISION_JSON_SCHEMA,
   VISION_SYSTEM_PROMPT,
   VISION_USER_PROMPT,
@@ -23,7 +25,7 @@ type Config = NonNullable<ReturnType<typeof nebiusConfig>>;
 export async function analyzeWithNebius(
   image: { dataUrl: string; imageId: string },
   config: Config,
-): Promise<DetectedInventory> {
+): Promise<{ inventory: DetectedInventory; boxes: Record<string, ItemBox> }> {
   const client = new OpenAI({ apiKey: config.apiKey, baseURL: config.baseURL, maxRetries: 0 });
 
   // Thinking gives richer names/notes but can use 1.5k-3k+ tokens on a busy room,
@@ -79,5 +81,8 @@ export async function analyzeWithNebius(
     console.warn("[analyze] thinking pass failed, retrying fast:", error instanceof Error ? error.message : error);
     reply = await attempt(false);
   }
-  return normalizeVisionReply(reply, { imageId: image.imageId, model: config.model });
+  return {
+    inventory: normalizeVisionReply(reply, { imageId: image.imageId, model: config.model }),
+    boxes: visionBoxes(reply),
+  };
 }

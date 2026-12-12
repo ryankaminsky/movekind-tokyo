@@ -32,6 +32,7 @@ describe("demo photo analysis", () => {
     expect(result.source).toBe("recorded");
     expect(result.inventory.imageId).toBe("demo-apt1");
     expect(result.notice).toMatch(/recorded Nebius analysis/);
+    expect(Object.keys(result.boxes ?? {})).toEqual(result.inventory.items.map((i) => i.id));
   });
 
   it("falls back to the recording when the request fails outright", async () => {

@@ -38,8 +38,8 @@ export async function POST(request: Request) {
   const dataUrl = `data:${photo.type};base64,${bytes.toString("base64")}`;
 
   try {
-    const inventory = await analyzeWithNebius({ dataUrl, imageId: crypto.randomUUID() }, config);
-    return reply({ ok: true, source: "nebius", inventory });
+    const { inventory, boxes } = await analyzeWithNebius({ dataUrl, imageId: crypto.randomUUID() }, config);
+    return reply({ ok: true, source: "nebius", inventory, boxes });
   } catch (error) {
     if (error instanceof NoFurnitureError) {
       return reply(

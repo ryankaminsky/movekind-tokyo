@@ -5,8 +5,15 @@ import { Fragment, useState } from "react";
 import type { DecisionRequest, RecommendationResult } from "@/lib/contracts";
 import { addDays, isoDate } from "@/lib/decision-request";
 import type { ItemAction, ItemMeta, PlanMeta, RecommendMeta } from "@/lib/recommend-response";
+import { ItemThumb } from "@/components/ItemThumb";
 
-type Props = { request: DecisionRequest; result: RecommendationResult; meta: RecommendMeta };
+type Props = {
+  request: DecisionRequest;
+  result: RecommendationResult;
+  meta: RecommendMeta;
+  /** Cropped item photos keyed by item id (optional). */
+  thumbnails?: Record<string, string>;
+};
 type Plan = RecommendationResult["plans"][number];
 type ItemRec = RecommendationResult["itemRecommendations"][number];
 
@@ -509,11 +516,13 @@ function ItemTable({
   meta,
   planMeta,
   request,
+  thumbnails,
 }: {
   result: RecommendationResult;
   meta: RecommendMeta;
   planMeta: PlanMeta;
   request: DecisionRequest;
+  thumbnails: Record<string, string>;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const cols = "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-3";
@@ -559,9 +568,7 @@ function ItemTable({
             <Fragment key={rec.itemId}>
               <li className={`space-y-2 px-4 py-3 md:space-y-0 ${cols}`}>
                 <div className="flex items-center gap-3">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">
-                    {i + 1}
-                  </span>
+                  <ItemThumb src={thumbnails[rec.itemId]} index={i} size="sm" />
                   <span className="font-medium text-stone-900">{item.name}</span>
                 </div>
                 <div>
@@ -620,7 +627,7 @@ function ItemTable({
 
 /* ---------- page ---------- */
 
-export function RecommendationView({ request, result, meta }: Props) {
+export function RecommendationView({ request, result, meta, thumbnails = {} }: Props) {
   const [selectedId, setSelectedId] = useState(result.recommendedPlanId);
   const recommendedPlan = result.plans.find((p) => p.id === result.recommendedPlanId)!;
   const selected = result.plans.find((p) => p.id === selectedId) ?? recommendedPlan;
@@ -691,7 +698,7 @@ export function RecommendationView({ request, result, meta }: Props) {
           What to do with each item
           <span className="ml-2 font-normal text-stone-500">in “{selected.title}”</span>
         </h3>
-        <ItemTable result={result} meta={meta} planMeta={selectedMeta} request={request} />
+        <ItemTable result={result} meta={meta} planMeta={selectedMeta} request={request} thumbnails={thumbnails} />
         <details className="mt-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm">
           <summary className="cursor-pointer font-medium text-stone-800">
             Moving everything would cost {yen(result.moveEstimate.low)}–{yen(result.moveEstimate.high)} — see assumptions
