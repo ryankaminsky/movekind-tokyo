@@ -22,6 +22,34 @@ Nothing is booked, listed or paid on the user's behalf.
 
 ---
 
+## Screenshots
+
+**1 · Photo → editable inventory.** Nebius lists each item with a cropped thumbnail, category, condition, handling note and *assumed* sizes to confirm.
+
+![Photo upload and inventory review](docs/screenshots/1-review.jpg)
+
+**2 · Move details.** Origin ward, destination, deadline, access at both ends and priority become a validated `DecisionRequest`.
+
+![Move details form](docs/screenshots/2-move-details.jpg)
+
+**3 · Plans compared.** Costs, sale proceeds and the net for each plan; the recommended plan's dated checklist with sticker counts. Click any plan to switch the item view.
+
+![Plan comparison and recommended plan](docs/screenshots/3-plans.jpg)
+
+**4 · What to do with each item.** Action, ward pickup cost with A/B sticker badges, sale range and the next step (Mercari / Jimoty or the ward booking).
+
+![Item table](docs/screenshots/4-items.jpg)
+
+**5 · Why? — evidence from Neo4j.** The official row, instructions, option comparison and the graph path the lookup walked, with copy-ready Cypher for Neo4j Browser.
+
+![Why panel with Neo4j graph path](docs/screenshots/5-why-graph-path.jpg)
+
+**6 · Graph activity.** Every rule lookup for the request with its measured time, path and cited source row.
+
+![Graph activity panel](docs/screenshots/6-graph-activity.jpg)
+
+---
+
 ## How it works
 
 ```
