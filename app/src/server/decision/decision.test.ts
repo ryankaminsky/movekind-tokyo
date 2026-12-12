@@ -131,3 +131,42 @@ describe("recommend", () => {
     expect(action("item-table")).toBe("dispose");
   });
 });
+
+describe("plans", () => {
+  it("offers complete and hybrid plans and recommends a valid one", async () => {
+    const { result, meta } = await recommend(request(), provider, today);
+    const ids = result.plans.map((p) => p.id);
+    expect(ids).toEqual(expect.arrayContaining(["move-everything", "ward-route", "resell-first"]));
+    const recommended = result.plans.find((p) => p.id === result.recommendedPlanId)!;
+    expect(recommended.validBeforeDeadline).toBe(true);
+    expect(meta.plans.filter((p) => p.recommended)).toHaveLength(1);
+    // Item actions follow the recommended plan.
+    const actions = meta.plans.find((p) => p.recommended)!.actions;
+    for (const r of result.itemRecommendations) expect(r.recommendedAction).toBe(actions[r.itemId]);
+  });
+
+  it("excludes plans that miss the deadline, with the reason", async () => {
+    const { result, meta } = await recommend(request({ moveOutDeadline: "2026-12-16", moveDate: "2026-12-15" }), provider, today);
+    const ward = result.plans.find((p) => p.id === "ward-route")!;
+    expect(ward.validBeforeDeadline).toBe(false);
+    expect(meta.plans.find((p) => p.id === "ward-route")!.excludedReason).toMatch(/only 4 left/);
+    expect(result.recommendedPlanId).not.toBe("ward-route");
+  });
+
+  it("doesn't send a truck for a handful of small items", async () => {
+    const { result, meta } = await recommend(request(), provider, today);
+    const mix = meta.plans.find((p) => p.id === "best-mix");
+    if (mix) expect(mix.itemsMoved === 0 || mix.itemsMoved >= 3).toBe(true);
+    const moved = result.itemRecommendations.filter((r) => r.recommendedAction === "move");
+    if (result.recommendedPlanId !== "move-everything") expect(moved.length).toBe(0);
+  });
+
+  it("ranks by priority: effort-minded users move everything, money-minded users don't", async () => {
+    const easy = await recommend(request({ priority: "minimize_effort" }), provider, today);
+    expect(easy.result.recommendedPlanId).toBe("move-everything");
+    const cheap = await recommend(request({ priority: "save_money" }), provider, today);
+    expect(cheap.result.recommendedPlanId).not.toBe("move-everything");
+    const scores = cheap.meta.plans.filter((p) => !p.excludedReason).map((p) => p.score);
+    expect(cheap.meta.plans.find((p) => p.recommended)!.score).toBe(Math.min(...scores));
+  });
+});

@@ -3,7 +3,7 @@ import {
   type DecisionRequest,
   type RecommendationResult,
 } from "@/lib/contracts";
-import { addDays, daysUntil, isoDate } from "@/lib/decision-request";
+import { daysUntil } from "@/lib/decision-request";
 import type { ActionOption, DisposalInfo, ItemAction, ItemMeta, RecommendMeta } from "@/lib/recommend-response";
 import { resolveCategory } from "@/server/graph/categories";
 import { MEASURE_LABELS } from "@/server/graph/measures";
@@ -11,20 +11,15 @@ import type { EvidenceProvider, RuleEvidence } from "@/server/graph/types";
 import { WARD_PACKAGES } from "@/server/graph/wards";
 
 import { estimateResale, LIKELIHOOD_PROBABILITY, marketplaceSearchUrls, type ResaleEstimate } from "./heuristics";
-import { estimateMove, type MoveEstimate } from "./moving";
+import { estimateMove } from "./moving";
+import { buildPlans, option, optionScore, type AnalysedItem } from "./plans";
+
+export { PRIORITY_WEIGHTS } from "./plans";
 
 type Item = DecisionRequest["inventory"]["items"][number];
 type Priority = DecisionRequest["priority"];
 type ItemRecommendation = RecommendationResult["itemRecommendations"][number];
 
-/** How much each priority weighs cost vs effort when picking an item's action. */
-export const PRIORITY_WEIGHTS: Record<Priority, { cost: number; effort: number }> = {
-  save_money: { cost: 0.85, effort: 0.15 },
-  balanced: { cost: 0.5, effort: 0.5 },
-  minimize_effort: { cost: 0.15, effort: 0.85 },
-};
-/** ¥10,000 of cost counts the same as one full point of effort (on a 0–1 scale). */
-const COST_SCALE_JPY = 10_000;
 /** Allowance when the ward list has no fee for the item (labelled as an assumption). */
 export const UNLISTED_FEE_ALLOWANCE_JPY = 2_000;
 /** Allowance for Home Appliance Recycling Law fees + collection, which vary by manufacturer. */
@@ -36,15 +31,7 @@ const EFFORT: Record<ItemAction, number> = { move: 1, dispose: 2, give_away: 3, 
 
 const yen = (n: number) => `¥${Math.round(n).toLocaleString("en-US")}`;
 
-export type ItemAnalysis = {
-  item: Item;
-  category: string | null;
-  rule: RuleEvidence | null;
-  resale: ResaleEstimate;
-  options: ActionOption[];
-  chosen: ActionOption;
-  runnerUp: ActionOption | null;
-};
+export type ItemAnalysis = AnalysedItem & { category: string | null; rule: RuleEvidence | null };
 
 function disposalInfo(rule: RuleEvidence | null): DisposalInfo {
   if (!rule) {
@@ -73,13 +60,7 @@ function disposalInfo(rule: RuleEvidence | null): DisposalInfo {
   };
 }
 
-function buildOptions(
-  item: Item,
-  rule: RuleEvidence | null,
-  resale: ResaleEstimate,
-  moveShareJpy: number,
-  daysLeft: number,
-): ActionOption[] {
+function buildOptions(rule: RuleEvidence | null, resale: ResaleEstimate, moveShareJpy: number, daysLeft: number): ActionOption[] {
   const feasible = (action: ItemAction) => daysLeft >= MIN_DAYS[action];
 
   const wardRoute: ActionOption =
@@ -113,7 +94,7 @@ function buildOptions(
 
   const pSell = LIKELIHOOD_PROBABILITY[resale.sellLikelihood];
   const pGive = LIKELIHOOD_PROBABILITY[resale.giveawayLikelihood];
-  const options: ActionOption[] = [
+  return [
     wardRoute,
     {
       action: "sell",
@@ -140,35 +121,30 @@ function buildOptions(
       note: `Adds about ${yen(moveShareJpy)} to the moving cost (its share of truck space and carrying).`,
     },
   ];
-  return options;
-}
-
-export function score(option: ActionOption, priority: Priority): number {
-  const w = PRIORITY_WEIGHTS[priority];
-  return w.cost * (option.expectedCostJpy / COST_SCALE_JPY) + w.effort * (option.effort / 5);
-}
-
-function rank(options: ActionOption[], priority: Priority): ActionOption[] {
-  return options.filter((o) => o.feasible).sort((a, b) => score(a, priority) - score(b, priority));
 }
 
 const ACTION_LABEL: Record<ItemAction, string> = {
   move: "move it",
-  dispose: "use Meguro bulky-waste pickup",
+  dispose: "Meguro bulky-waste pickup",
   sell: "sell it",
   give_away: "give it away",
-  recycle: "use the appliance recycling route",
+  recycle: "appliance recycling",
 };
 
-function itemReasons(a: ItemAnalysis, priority: Priority): string[] {
-  const reasons = [
-    `${a.chosen.note}`,
-    a.runnerUp
-      ? `With a ${priority.replace("_", " ")} priority this beats the next option (${ACTION_LABEL[a.runnerUp.action]}).`
-      : `This is the only option that works before the deadline.`,
-  ];
-  if (a.rule?.kind === "bulky_fee" && a.chosen.action !== "dispose" && a.rule.feeJpy != null) {
-    reasons.push(`Fallback: Meguro bulky-waste pickup costs ${yen(a.rule.feeJpy)} (${a.rule.feeLabel}).`);
+function itemReasons(a: ItemAnalysis, action: ItemAction, priority: Priority, truckNote: string | null): string[] {
+  const chosen = option(a, action);
+  const alternatives = a.options
+    .filter((o) => o.feasible && o.action !== action)
+    .sort((x, y) => optionScore(x, priority) - optionScore(y, priority));
+  const reasons = [chosen.note];
+  if (alternatives[0]) {
+    reasons.push(`Next best for a ${priority.replace("_", " ")} priority: ${ACTION_LABEL[alternatives[0].action]} — ${alternatives[0].note}`);
+  }
+  if (truckNote && a.options.find((o) => o.action === "move") && action !== "move" && truckNote.includes(a.item.name)) {
+    reasons.push(truckNote);
+  }
+  if (a.rule?.kind === "bulky_fee" && action !== "dispose" && a.rule.feeJpy != null && alternatives[0]?.action !== "dispose") {
+    reasons.push(`Fallback: Meguro bulky-waste pickup costs ${yen(a.rule.feeJpy)}.`);
   }
   if (a.rule?.sizeBandLabel && a.rule.measuredCm != null) {
     reasons.push(`Size band: ${a.rule.sizeBandLabel} (${MEASURE_LABELS[a.rule.measure]} = ${a.rule.measuredCm} cm).`);
@@ -177,7 +153,12 @@ function itemReasons(a: ItemAnalysis, priority: Priority): string[] {
   return reasons;
 }
 
-function toItemRecommendation(a: ItemAnalysis, priority: Priority): ItemRecommendation {
+function toItemRecommendation(
+  a: ItemAnalysis,
+  action: ItemAction,
+  priority: Priority,
+  truckNote: string | null,
+): ItemRecommendation {
   return {
     itemId: a.item.id,
     disposalCostJpy: a.rule?.feeJpy ?? null,
@@ -185,8 +166,8 @@ function toItemRecommendation(a: ItemAnalysis, priority: Priority): ItemRecommen
     sellLikelihood: a.resale.sellLikelihood,
     giveawayLikelihood: a.resale.giveawayLikelihood,
     marketplaceSearchUrls: marketplaceSearchUrls(a.item, a.category),
-    recommendedAction: a.chosen.action,
-    reasons: itemReasons(a, priority),
+    recommendedAction: action,
+    reasons: itemReasons(a, action, priority, truckNote),
     evidence: a.rule
       ? [
           {
@@ -199,84 +180,6 @@ function toItemRecommendation(a: ItemAnalysis, priority: Priority): ItemRecommen
           },
         ]
       : [],
-  };
-}
-
-function fallbackRoutes(list: ItemAnalysis[]): string {
-  const routes = new Set(list.map((a) => (a.options[0].action === "recycle" ? "appliance recycling" : "Meguro bulky-waste pickup")));
-  return [...routes].join(" or ");
-}
-
-function names(list: ItemAnalysis[]): string {
-  return list.map((a) => a.item.name).join(", ");
-}
-
-/** The per-item best choices combined into one plan (M5 adds the complete alternatives). */
-function mixPlan(request: DecisionRequest, analyses: ItemAnalysis[], today: Date): RecommendationResult["plans"][number] {
-  const by = (action: ItemAction) => analyses.filter((a) => a.chosen.action === action);
-  const moved = by("move");
-  const move: MoveEstimate = estimateMove(request, moved.map((a) => a.item));
-
-  let low = move.low;
-  let expected = move.expected;
-  let high = move.high;
-  let income = 0;
-  for (const a of analyses) {
-    const fallback = a.options[0].expectedCostJpy;
-    switch (a.chosen.action) {
-      case "dispose":
-      case "recycle":
-        low += a.chosen.action === "recycle" ? fallback / 2 : fallback;
-        expected += fallback;
-        high += a.chosen.action === "recycle" ? fallback * 1.5 : fallback;
-        break;
-      case "sell":
-      case "give_away": {
-        const p = LIKELIHOOD_PROBABILITY[a.chosen.action === "sell" ? a.resale.sellLikelihood : a.resale.giveawayLikelihood];
-        expected += (1 - p) * fallback;
-        high += fallback;
-        if (a.chosen.action === "sell") income += p * a.resale.expected;
-        break;
-      }
-    }
-  }
-
-  const fallbackDate = isoDate(addDays(new Date(`${request.moveOutDeadline}T00:00:00`), -7));
-  const fallbackBy = fallbackDate >= isoDate(today) ? fallbackDate : "today";
-  const steps: string[] = [];
-  if (by("sell").length) {
-    steps.push(`List on Mercari or Jimoty today: ${names(by("sell"))}. If unsold by ${fallbackBy}, switch to each item's disposal route (${fallbackRoutes(by("sell"))}).`);
-  }
-  if (by("give_away").length) {
-    steps.push(`Offer for free on Jimoty: ${names(by("give_away"))}. If nobody collects by ${fallbackBy}, switch to ${fallbackRoutes(by("give_away"))}.`);
-  }
-  if (by("dispose").length) {
-    const fees = by("dispose").reduce((s, a) => s + (a.rule?.feeJpy ?? 0), 0);
-    steps.push(
-      `Book Meguro bulky-waste pickup (online or 03-5715-0053) for ${names(by("dispose"))}; buy ${yen(fees)} of Meguro stickers and put items out by 8:00 on collection day.`,
-    );
-  }
-  if (by("recycle").length) {
-    steps.push(`Arrange Home Appliance Recycling through the retailer or manufacturer for ${names(by("recycle"))}.`);
-  }
-  if (moved.length) {
-    steps.push(`Get mover quotes for ${names(moved)} (estimate ${yen(move.low)}–${yen(move.high)}).`);
-  }
-
-  const effort = analyses.reduce((s, a) => s + a.chosen.effort, 0) / Math.max(1, analyses.length);
-  return {
-    id: "recommended-mix",
-    title: "Best option for each item",
-    totalCost: {
-      currency: "JPY",
-      low: Math.round(low),
-      expected: Math.round(Math.max(low, expected)),
-      high: Math.round(Math.max(high, expected)),
-    },
-    effortScore: Math.min(5, Math.max(1, Math.round(effort))),
-    validBeforeDeadline: analyses.every((a) => a.chosen.feasible),
-    steps: steps.length ? steps : ["Nothing to do."],
-    explanation: `Each item takes the option that scores best for a ${request.priority.replace("_", " ")} priority, weighing expected cost against effort. Expected resale income ≈ ${yen(income)} is not subtracted from the cost range.`,
   };
 }
 
@@ -303,25 +206,27 @@ export async function recommend(
   }
 
   const analyses: ItemAnalysis[] = [];
-  for (const item of request.inventory.items) {
+  for (const item of request.inventory.items as Item[]) {
     const category = resolveCategory(item.category, item.name);
     const rule = category
       ? await provider.lookup({ ward: request.originWard, category, dimensions: item.dimensions })
       : null;
     const resale = estimateResale(item, category, daysLeft);
-    const options = buildOptions(item, rule, resale, fullMove.perItemJpy[item.id] ?? 0, daysLeft);
-    const ranked = rank(options, request.priority);
-    const chosen = ranked[0] ?? options.find((o) => o.action === "move")!;
-    analyses.push({ item, category, rule, resale, options, chosen, runnerUp: ranked[1] ?? null });
+    const options = buildOptions(rule, resale, fullMove.perItemJpy[item.id] ?? 0, daysLeft);
+    analyses.push({ item, category, rule, resale, options, wardFeeJpy: rule?.feeJpy ?? null });
   }
 
-  const plan = mixPlan(request, analyses, now);
+  const { plans, recommendedId, truckNote } = buildPlans(request, analyses, now);
+  const recommended = plans.find((p) => p.plan.id === recommendedId)!;
+
   const result = recommendationResultSchema.parse({
     schemaVersion: "1.0",
-    itemRecommendations: analyses.map((a) => toItemRecommendation(a, request.priority)),
+    itemRecommendations: analyses.map((a) =>
+      toItemRecommendation(a, recommended.meta.actions[a.item.id], request.priority, recommendedId === "best-mix" ? truckNote : null),
+    ),
     moveEstimate: { currency: "JPY", low: fullMove.low, expected: fullMove.expected, high: fullMove.high },
-    plans: [plan],
-    recommendedPlanId: plan.id,
+    plans: plans.map((p) => p.plan),
+    recommendedPlanId: recommendedId,
     generatedAt: now.toISOString(),
   });
 
@@ -343,6 +248,7 @@ export async function recommend(
       daysUntilDeadline: daysLeft,
       moveAssumptions: fullMove.assumptions,
       items,
+      plans: plans.map((p) => p.meta),
       warnings,
     },
   };

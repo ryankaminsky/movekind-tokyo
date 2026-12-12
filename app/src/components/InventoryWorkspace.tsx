@@ -5,7 +5,9 @@ import { useRef, useState } from "react";
 
 import { InventoryCard } from "@/components/InventoryCard";
 import { MoveDetailsForm } from "@/components/MoveDetailsForm";
+import { RecommendationView } from "@/components/RecommendationView";
 import { analyzePhoto, type AnalyzeResult } from "@/lib/analyze";
+import { getRecommendation, type Recommendation } from "@/lib/recommend-client";
 import type { DecisionRequest, DetectedInventory } from "@/lib/contracts";
 import {
   addItem,
@@ -32,6 +34,10 @@ export function InventoryWorkspace() {
   const [confirmed, setConfirmed] = useState<DetectedInventory | null>(null);
   const [request, setRequest] = useState<DecisionRequest | null>(null);
   const detailsSection = useRef<HTMLElement>(null);
+  const resultsSection = useRef<HTMLElement>(null);
+  const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
+  const [planning, setPlanning] = useState(false);
+  const [planError, setPlanError] = useState<string | null>(null);
   const [source, setSource] = useState<AnalyzeResult["source"] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -54,6 +60,8 @@ export function InventoryWorkspace() {
     setError(null);
     setConfirmed(null);
     setRequest(null);
+    setRecommendation(null);
+    setPlanError(null);
     setNotice(null);
     try {
       const result = await analyzePhoto(input);
@@ -74,6 +82,8 @@ export function InventoryWorkspace() {
     setItems(next);
     setConfirmed(null);
     setRequest(null);
+    setRecommendation(null);
+    setPlanError(null);
     setError(null);
   }
 
@@ -92,10 +102,27 @@ export function InventoryWorkspace() {
     setItems([]);
     setConfirmed(null);
     setRequest(null);
+    setRecommendation(null);
+    setPlanError(null);
     setError(null);
     setSource(null);
     setNotice(null);
     setPhase("idle");
+  }
+
+  async function requestPlan(next: DecisionRequest) {
+    setRequest(next);
+    setRecommendation(null);
+    setPlanError(null);
+    setPlanning(true);
+    try {
+      setRecommendation(await getRecommendation(next));
+      requestAnimationFrame(() => resultsSection.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } catch (err) {
+      setPlanError(err instanceof Error ? err.message : "We couldn't build a plan. Please try again.");
+    } finally {
+      setPlanning(false);
+    }
   }
 
   function confirmInventory() {
@@ -362,15 +389,21 @@ export function InventoryWorkspace() {
           <p className="mb-4 mt-1 text-sm text-stone-500">
             Where you&apos;re going, when you need to be out, and how easy it is to carry things at each end.
           </p>
-          <MoveDetailsForm inventory={confirmed} onSubmit={setRequest} />
-
-          {request && (
-            <div role="status" className="mt-4 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900">
-              <span className="font-semibold">Request ready.</span> {request.inventory.items.length} items · {request.originWard[0].toUpperCase() + request.originWard.slice(1)} →{" "}
-              {request.destination} · out by {request.moveOutDeadline} · priority {request.priority.replace("_", " ")}.
-              Recommendations come next.
-            </div>
+          <MoveDetailsForm inventory={confirmed} busy={planning} onSubmit={(next) => void requestPlan(next)} />
+          {planError && (
+            <p role="alert" className="mt-4 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
+              {planError}
+            </p>
           )}
+        </section>
+      )}
+
+      {confirmed && request && recommendation && (
+        <section ref={resultsSection} aria-labelledby="results-heading" className="scroll-mt-8">
+          <h2 id="results-heading" className="mb-4 text-base font-semibold text-stone-900">
+            <span className="mr-2 text-teal-700">4</span>Your move-out plan
+          </h2>
+          <RecommendationView request={request} result={recommendation.result} meta={recommendation.meta} />
         </section>
       )}
     </div>

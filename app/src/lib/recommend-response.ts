@@ -33,6 +33,18 @@ export type ItemMeta = {
   options: ActionOption[];
 };
 
+export type PlanMeta = {
+  id: string;
+  /** Which action each item takes in this plan. */
+  actions: Record<string, ItemAction>;
+  expectedIncomeJpy: number;
+  /** Lower is better for the chosen priority. */
+  score: number;
+  recommended: boolean;
+  excludedReason?: string;
+  itemsMoved: number;
+};
+
 export type RecommendMeta = {
   /** Where disposal rules came from: the live graph, or the labelled local fallback. */
   evidenceSource: "neo4j" | "local-package";
@@ -40,6 +52,7 @@ export type RecommendMeta = {
   daysUntilDeadline: number;
   moveAssumptions: string[];
   items: ItemMeta[];
+  plans: PlanMeta[];
   warnings: string[];
 };
 
