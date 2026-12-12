@@ -35,6 +35,38 @@ export const VISION_USER_PROMPT = "List the furniture in this photo as JSON.";
 
 const CONDITIONS = ["excellent", "good", "fair", "poor", "unknown"] as const;
 
+/**
+ * Strict output schema for providers that support guided JSON. The length caps matter:
+ * without them the model can loop inside a string until it hits max_tokens.
+ */
+export const VISION_JSON_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["items", "warnings"],
+  properties: {
+    items: {
+      type: "array",
+      maxItems: 15,
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["name", "category", "confidence", "widthCm", "depthCm", "heightCm", "condition", "notes"],
+        properties: {
+          name: { type: "string", maxLength: 60 },
+          category: { type: "string", maxLength: 30 },
+          confidence: { type: "number" },
+          widthCm: { type: "number" },
+          depthCm: { type: "number" },
+          heightCm: { type: "number" },
+          condition: { type: "string", enum: [...CONDITIONS] },
+          notes: { type: "string", maxLength: 140 },
+        },
+      },
+    },
+    warnings: { type: "array", maxItems: 5, items: { type: "string", maxLength: 140 } },
+  },
+} as const;
+
 const looseNumber = z.preprocess((v) => (typeof v === "string" ? Number.parseFloat(v) : v), z.number());
 
 const rawItemSchema = z.object({

@@ -48,6 +48,6 @@ export async function POST(request: Request) {
       );
     }
     console.error("[analyze] Nebius vision call failed:", error);
-    return demo("Live analysis didn't respond in time, so this is the demo room. Try again in a moment.");
+    return demo("Live analysis hit a problem, so this is the demo room. Try again in a moment.");
   }
 }
