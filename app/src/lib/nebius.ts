@@ -35,7 +35,10 @@ export async function analyzeWithNebius(
     client.chat.completions.create({
       model: config.model,
       temperature: 0.2,
-      max_tokens: 2000,
+      // Thinking eats the output budget on busy rooms (1.4k-2k+ tokens) and adds ~5s,
+      // with no gain in detection quality for this task, so turn it off.
+      reasoning_effort: "none",
+      max_tokens: 3000,
       ...(strict
         ? {
             response_format: {

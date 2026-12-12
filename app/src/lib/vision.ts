@@ -9,7 +9,8 @@ import { detectedInventorySchema, type DetectedInventory } from "@/lib/contracts
 
 export const VISION_SYSTEM_PROMPT = `You catalogue furniture and large household items for someone moving out of an apartment in Tokyo.
 Look at the photo and list every distinct piece of furniture or large appliance that would need to be moved, sold, given away or disposed of.
-Skip small loose objects (books, cups, clothes, decor) and fixed fittings (built-in closets, air conditioners, lights).
+Include items visible through doorways or partly out of frame. List identical items (e.g. two matching chairs) as separate entries.
+Skip small loose objects (books, cups, clothes, decor, remotes) and fixed fittings (built-in closets, sinks, air conditioners, lights, curtains).
 Estimate real-world size in centimetres from visual cues; use typical sizes for the item type when unsure.
 
 Reply with JSON only, no prose, in exactly this shape:
@@ -23,7 +24,6 @@ Reply with JSON only, no prose, in exactly this shape:
       "depthCm": number,
       "heightCm": number,
       "condition": "excellent" | "good" | "fair" | "poor" | "unknown",
-      "brand": "only if clearly visible, else omit",
       "notes": "one short sentence on material or anything that affects moving, e.g. legs look removable"
     }
   ],
