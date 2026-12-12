@@ -1,0 +1,48 @@
+import type { RecommendationResult } from "@/lib/contracts";
+
+/** UI-facing extras returned alongside the frozen RecommendationResult. Not part of the shared contracts. */
+export type ItemAction = RecommendationResult["itemRecommendations"][number]["recommendedAction"];
+
+export type ActionOption = {
+  action: ItemAction;
+  /** Expected out-of-pocket cost in yen; negative means expected income. */
+  expectedCostJpy: number;
+  effort: number;
+  feasible: boolean;
+  note: string;
+};
+
+export type DisposalInfo = {
+  kind: "bulky_fee" | "not_accepted" | "no_rule";
+  feeLabel: string;
+  sizeBandLabel: string;
+  measuredCm: number | null;
+  measureLabel: string;
+  stickers: string | null;
+  instructions: string;
+  booking: { label: string; url: string; phone?: string } | null;
+  ruleId: string | null;
+};
+
+export type ItemMeta = {
+  itemId: string;
+  name: string;
+  category: string | null;
+  disposal: DisposalInfo;
+  resaleFactors: string[];
+  options: ActionOption[];
+};
+
+export type RecommendMeta = {
+  /** Where disposal rules came from: the live graph, or the labelled local fallback. */
+  evidenceSource: "neo4j" | "local-package";
+  notice?: string;
+  daysUntilDeadline: number;
+  moveAssumptions: string[];
+  items: ItemMeta[];
+  warnings: string[];
+};
+
+export type RecommendResponse =
+  | { ok: true; result: RecommendationResult; meta: RecommendMeta }
+  | { ok: false; error: string };

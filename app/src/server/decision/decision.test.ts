@@ -1,0 +1,133 @@
+import { beforeAll, describe, expect, it } from "vitest";
+
+import { recommendationResultSchema, type DecisionRequest } from "@/lib/contracts";
+import { demoDecisionRequest } from "@/fixtures/demo";
+import { loadDocuments } from "@/server/graph/documents";
+import { packageEvidenceProvider } from "@/server/graph/evidence";
+import type { EvidenceProvider } from "@/server/graph/types";
+import { MEGURO, WARD_PACKAGES } from "@/server/graph/wards";
+
+import { estimateResale, marketplaceSearchUrls } from "./heuristics";
+import { estimateMove } from "./moving";
+import { recommend } from "./recommend";
+
+const today = new Date(2026, 11, 12);
+let provider: EvidenceProvider;
+
+beforeAll(async () => {
+  provider = packageEvidenceProvider(WARD_PACKAGES, { meguro: await loadDocuments(MEGURO) });
+});
+
+type Item = DecisionRequest["inventory"]["items"][number];
+function item(id: string, name: string, category: string, w: number, d: number, h: number, condition: Item["condition"] = "good"): Item {
+  return { id, name, category, confidence: 0.9, condition, dimensions: { widthCm: w, depthCm: d, heightCm: h, assumed: true } };
+}
+
+/** The living-room photo, roughly as Nebius returned it. */
+const livingRoom: Item[] = [
+  item("item-1", "Two-seat brown fabric sofa", "sofa", 160, 85, 80),
+  item("item-2", "Low wooden coffee table", "table", 100, 50, 40),
+  item("item-3", "TV stand with low shelf", "tv stand", 120, 40, 45),
+  item("item-4", "Flat-screen television", "tv", 110, 10, 65),
+  item("item-5", "White kerosene fan heater", "heater", 45, 30, 60),
+  item("item-6", "Single bed with blue duvet", "bed", 100, 200, 45),
+  item("item-7", "Upright piano", "piano", 150, 60, 120),
+];
+
+function request(overrides: Partial<DecisionRequest> = {}, items: Item[] = livingRoom): DecisionRequest {
+  return {
+    ...demoDecisionRequest,
+    inventory: { ...demoDecisionRequest.inventory, items },
+    moveOutDeadline: "2026-12-30",
+    moveDate: "2026-12-28",
+    ...overrides,
+  };
+}
+
+describe("heuristics", () => {
+  it("prices resale from category, condition and size, and explains it", () => {
+    const sofa = estimateResale(livingRoom[0], "sofa", 18);
+    expect(sofa.expected).toBe(9800); // 60,000 × 25% × 0.65 (bulky)
+    expect(sofa.low).toBeLessThan(sofa.expected);
+    expect(sofa.high).toBeGreaterThan(sofa.expected);
+    expect(sofa.factors.join(" ")).toMatch(/bulky/);
+  });
+
+  it("treats bedding as unsellable and lowers chances when time is short", () => {
+    const mattress = estimateResale(item("m", "Mattress", "mattress", 97, 195, 20), "mattress", 20);
+    expect(mattress).toMatchObject({ expected: 0, sellLikelihood: "low", giveawayLikelihood: "low" });
+    expect(estimateResale(livingRoom[0], "sofa", 4).sellLikelihood).toBe("medium");
+  });
+
+  it("builds Japanese marketplace searches", () => {
+    const [mercari, jimoty] = marketplaceSearchUrls(livingRoom[0], "sofa");
+    expect(mercari).toContain(encodeURIComponent("ソファ"));
+    expect(jimoty).toContain("jmty.jp");
+  });
+});
+
+describe("moving estimate", () => {
+  it("shows assumptions and scales with stairs and season", () => {
+    const base = estimateMove(request());
+    expect(base.low).toBeLessThan(base.expected);
+    expect(base.high).toBeGreaterThan(base.expected);
+    expect(base.assumptions.join("\n")).toMatch(/Meguro → Setagaya/);
+    const noElevator = estimateMove(
+      request({ originAccess: { floor: 5, hasElevator: false, carryDistanceMeters: 10 } }),
+    );
+    expect(noElevator.expected).toBeGreaterThan(base.expected);
+    const march = estimateMove(request({ moveOutDeadline: "2027-03-31", moveDate: "2027-03-28" }));
+    expect(march.expected).toBeGreaterThan(base.expected);
+  });
+});
+
+describe("recommend", () => {
+  it("returns a contract-valid result with graph evidence for listed items", async () => {
+    const { result, meta } = await recommend(request(), provider, today);
+    expect(recommendationResultSchema.safeParse(result).success).toBe(true);
+    expect(meta.evidenceSource).toBe("local-package");
+
+    const sofa = result.itemRecommendations.find((r) => r.itemId === "item-1")!;
+    expect(sofa.disposalCostJpy).toBe(2100);
+    expect(sofa.evidence[0]).toMatchObject({ documentId: "meguro-online-item-list", verifiedAt: "2026-12-12" });
+
+    const tvStand = meta.items.find((i) => i.itemId === "item-3")!;
+    expect(tvStand.disposal).toMatchObject({ measuredCm: 165, measureLabel: "sum of the two longest sides" });
+  });
+
+  it("routes the TV to appliance recycling or another non-pickup action", async () => {
+    const { result, meta } = await recommend(request(), provider, today);
+    const tv = result.itemRecommendations.find((r) => r.itemId === "item-4")!;
+    expect(tv.disposalCostJpy).toBeNull();
+    expect(meta.items.find((i) => i.itemId === "item-4")!.disposal.kind).toBe("not_accepted");
+    expect(tv.recommendedAction).not.toBe("dispose");
+  });
+
+  it("never invents a fee for items with no rule", async () => {
+    const { result, meta } = await recommend(request(), provider, today);
+    const piano = result.itemRecommendations.find((r) => r.itemId === "item-7")!;
+    expect(piano.disposalCostJpy).toBeNull();
+    expect(piano.evidence).toEqual([]);
+    expect(meta.items.find((i) => i.itemId === "item-7")!.disposal.kind).toBe("no_rule");
+  });
+
+  it("rules out ward pickup when the deadline is too close", async () => {
+    const { result, meta } = await recommend(request({ moveOutDeadline: "2026-12-16", moveDate: "2026-12-15" }), provider, today);
+    expect(result.itemRecommendations.every((r) => r.recommendedAction !== "dispose")).toBe(true);
+    expect(meta.warnings.join(" ")).toMatch(/two weeks/);
+  });
+
+  it("lets the priority change the choice", async () => {
+    const cheap = await recommend(request({ priority: "save_money" }), provider, today);
+    const easy = await recommend(request({ priority: "minimize_effort" }), provider, today);
+    const actions = (r: typeof cheap) => r.result.itemRecommendations.map((i) => i.recommendedAction);
+    expect(actions(easy).filter((a) => a === "move").length).toBeGreaterThan(actions(cheap).filter((a) => a === "move").length);
+  });
+
+  it("reproduces the fixture's sell-the-sofa, dispose-the-table outcome", async () => {
+    const { result } = await recommend(demoDecisionRequest, provider, today);
+    const action = (id: string) => result.itemRecommendations.find((r) => r.itemId === id)?.recommendedAction;
+    expect(action("item-sofa")).toBe("sell");
+    expect(action("item-table")).toBe("dispose");
+  });
+});
