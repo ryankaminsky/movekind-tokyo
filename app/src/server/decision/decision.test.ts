@@ -196,3 +196,18 @@ describe("graph trace", () => {
     expect(meta.items.find((i) => i.itemId === "item-1")!.categoryName).toBe("Sofa");
   });
 });
+
+describe("Shibuya recommendations", () => {
+  it("names the ward, its phone and its fees throughout", async () => {
+    const shibuyaProvider = packageEvidenceProvider(WARD_PACKAGES, {
+      meguro: await loadDocuments(MEGURO),
+      shibuya: await loadDocuments(WARD_PACKAGES.shibuya),
+    });
+    const { result, meta } = await recommend(request({ originWard: "shibuya" }), shibuyaProvider, today);
+    expect(meta.ward).toMatchObject({ name: "Shibuya", phone: "03-6834-4777", leadDaysStated: false });
+    expect(result.plans.find((p) => p.id === "ward-route")?.title).toBe("Shibuya pickup / recycling for everything");
+    expect(result.itemRecommendations.find((r) => r.itemId === "item-1")?.disposalCostJpy).toBe(2300);
+    const text = JSON.stringify({ result, meta });
+    expect(text).not.toMatch(/Meguro|5715-0053/);
+  });
+});

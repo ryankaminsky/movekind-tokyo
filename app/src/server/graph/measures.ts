@@ -11,6 +11,7 @@ export function measurements({ widthCm, depthCm, heightCm }: Dimensions): Measur
     height: heightCm,
     longestSide: sides[0],
     twoLongestSum: sides[0] + sides[1],
+    widthPlusHeight: (Number.isFinite(widthCm) ? widthCm : 0) + (Number.isFinite(heightCm) ? heightCm : 0),
   };
 }
 
@@ -20,4 +21,5 @@ export const MEASURE_LABELS: Record<Measure, string> = {
   height: "height / thickness",
   longestSide: "longest side",
   twoLongestSum: "sum of the two longest sides",
+  widthPlusHeight: "width + height",
 };

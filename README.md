@@ -2,7 +2,7 @@
 
 **Snap a photo of your room, and get a move-out plan for Tokyo:** what to move, sell, give away, put out for ward bulky-waste pickup, or send to appliance recycling — with official fees, sticker counts, deadlines and links, and the source of every rule shown on screen.
 
-Built for a 3.5-hour hackathon. The Meguro path is complete end to end; the data model is ready for more wards.
+Built for a 3.5-hour hackathon. **Meguro** and **Shibuya** are loaded end to end; Minato shares the schema and is next.
 
 ---
 
@@ -43,7 +43,7 @@ Nothing is booked, listed or paid on the user's behalf.
 
 - **Shared contracts** (`app/src/lib/contracts.ts`, Zod): `DetectedInventory`, `DecisionRequest`, `RecommendationResult`. Both routes validate input and output against them. UI-only extras (notices, boxes, per-plan reasons, graph trace) travel alongside the contract, never inside it.
 - **Nebius vision** (`app/src/lib/nebius.ts`, `vision.ts`): `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast` with a strict JSON schema (length caps stop runaway output). A detailed "thinking" pass runs first with an 8k-token budget; if it is cut off or fails, a fast no-thinking pass answers. Replies are normalised into the contract (ids, clamped confidence, sizes marked assumed).
-- **Neo4j graph** (`app/src/server/graph/`): ward data packages are seeded idempotently and queried by deterministic traversal — no embeddings. Fees are never typed by hand: every fee and sticker split is read from Meguro's own online item list (all 368 items saved verbatim).
+- **Neo4j graph** (`app/src/server/graph/`): ward data packages are seeded idempotently and queried by deterministic traversal — no embeddings. Fees are never typed by hand: every fee and ticket split is read from the ward's own published item list (Meguro: all 368 items; Shibuya: all 433), saved verbatim. Rows whose own numbers don't add up are flagged at seed time and never used.
 - **Decision engine** (`app/src/server/decision/`): transparent heuristics with every assumption listed; deterministic, so the language model identifies items but never invents fees or chooses costs.
 
 ### Graph model
@@ -58,9 +58,17 @@ Nothing is booked, listed or paid on the user's behalf.
 (:DisposalRule)-[:BOOKED_VIA]->(:BookingChannel)
 ```
 
-Size bands carry the measurement the ward itself uses — width (sofas, beds), longest side (tables), sum of the two longest sides (storage furniture), thickness (mattresses) — and the lookup picks the measured value per band.
+Size bands carry the measurement the ward itself uses — width (sofas, beds, Shibuya TV stands), longest side (tables), sum of the two longest sides (Meguro storage), **width + height** (Shibuya storage), thickness (mattresses) — and the lookup picks the measured value per band. `ItemCategory` nodes are shared, so one category (e.g. *Sofa*) carries each ward's rules side by side.
 
-Current Meguro package: **4 documents · 381 chunks · 51 rules · 51 provenance links**, covering sofas, chairs, tables, desks, beds, mattresses, futons, clothes racks, five storage families (shelves, bookshelves, TV stands, chests, racks), heaters, stoves, microwaves and more. TVs, refrigerators, washing machines and air conditioners route to Home Appliance Recycling; PCs to PC recycling. Shibuya and Minato share the schema but are not populated yet.
+| Ward | Documents | Chunks | Rules | Notes |
+|---|---|---|---|---|
+| Meguro | 4 | 381 | 51 | Reception 03-5715-0053; collection "about two weeks" after booking |
+| Shibuya | 3 | 439 | 48 | Reception 03-6834-4777 (web / LINE / phone); 2 official rows flagged as inconsistent and skipped |
+| Minato | — | — | — | Schema ready, not loaded |
+
+Rules cover sofas, chairs, tables, desks, beds, mattresses, futons, clothes racks, storage families (shelves, bookshelves, TV stands, chests, racks), heaters, stoves, microwaves, kotatsu and more. TVs, refrigerators, washing machines and air conditioners route to Home Appliance Recycling; PCs to PC recycling.
+
+Adding a ward = a data package in `app/src/server/graph/wards.ts` (documents, booking channels, category → official-row mappings and band thresholds) plus its source files in `app/data/neo4j/`; the lookup Cypher, engine and UI take the ward's name, phone and lead time from the package.
 
 ---
 
@@ -114,7 +122,10 @@ Expected seed output:
 
 ```
 Neo4j seed (meguro): documents 0 added, 0 updated, 4 unchanged · 381 chunks · 51 rules · 51 provenance links
-Skipping Shibuya: data package not loaded yet.
+Data check (shibuya): 2 listed rows flagged and not used:
+  ⚠ 「鏡台（高さ40cm以上70cm未満） （注）いすは別受付」: ¥900 but tickets A×3 + B×0 = ¥600
+  ⚠ 「タンス」: サイズE ¥400 is cheaper than サイズD ¥2300
+Neo4j seed (shibuya): documents 0 added, 0 updated, 3 unchanged · 439 chunks · 48 rules · 48 provenance links
 Skipping Minato: data package not loaded yet.
 ```
 
@@ -138,14 +149,16 @@ Skipping Minato: data package not loaded yet.
 
 ## Data sources
 
-All Meguro facts are snapshots of official pages, verified 2026-12-12, stored in `app/data/neo4j/` with their URLs:
+All ward facts are snapshots of official pages, verified 2026-12-12, stored in `app/data/neo4j/` with their URLs:
 
 | Document | Source |
 |---|---|
 | Meguro bulky-waste procedure | https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/tetuzuki.html |
 | Meguro bulky-waste fee notice | https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/tesuryokaitei.html |
 | Items not accepted as bulky waste | https://www.city.meguro.tokyo.jp/recycle/kurashi/gomi/konnanbutu.html |
-| Online reception item list (368 items) | https://www2.sodai-web.jp/sodai/itemSelect.na?id=10&ptype=4 |
+| Meguro online reception item list (368 items) | https://www2.sodai-web.jp/sodai/itemSelect.na?id=10&ptype=4 |
+| Shibuya bulky-waste procedure / items not accepted | https://www.city.shibuya.tokyo.jp/kurashi/gomi/kateigomi/gomi_sodai.html |
+| Shibuya item fee list (433 items; HTML version of `sibuyaku_Sodaitesuuryou202512.pdf`, page updated 2025-12-10) | https://www.city.shibuya.tokyo.jp/kurashi/gomi/kateigomi/sibuyaku_sodaitesuuryou.html |
 
 Resale ranges, giveaway chances and moving costs are **estimates** from transparent heuristics (`app/src/server/decision/heuristics.ts`, `moving.ts`); the UI lists every assumption and links to live Mercari / Jimoty searches for checking.
 
@@ -153,9 +166,11 @@ Resale ranges, giveaway chances and moving costs are **estimates** from transpar
 
 ## Limitations
 
-- Only **Meguro** rules are loaded; Shibuya and Minato are schema-ready but empty.
+- **Meguro** and **Shibuya** are loaded; Minato is schema-ready but empty.
+- Shibuya doesn't publish a waiting time for collection, so the app assumes up to two weeks and says so.
+- Two rows on Shibuya's own fee list are internally inconsistent (鏡台 40–70 cm, タンス size E); they are flagged and not used.
 - One photo per analysis; no cross-photo de-duplication yet.
-- Assumptions shown in the UI: sofas up to 100 cm wide count as one-seat, beds up to 120 cm wide as single; glass-top tables aren't detected, so non-glass table fees are used.
+- Assumptions shown in the UI: sofas up to 100 cm wide count as one-seat (Shibuya: 100–180 cm as two-seat), beds up to 120 cm wide as single (Shibuya: 120–140 cm as semi-double); glass-top tables aren't detected, so non-glass table fees are used.
 - A round kerosene heater labelled "heater" maps to the fan-heater row (¥800) rather than the stove row (¥400) unless its category is edited to "stove".
 - Items not on the ward's online list show "phone to confirm" instead of a fee.
 - Resale, giveaway and moving figures are heuristics, not quotes.

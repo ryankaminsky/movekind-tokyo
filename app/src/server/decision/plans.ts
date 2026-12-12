@@ -3,6 +3,8 @@ import { addDays, isoDate } from "@/lib/decision-request";
 import type { ActionOption, ItemAction, PlanMeta } from "@/lib/recommend-response";
 
 import { LIKELIHOOD_PROBABILITY, type ResaleEstimate } from "./heuristics";
+import { WARD_PACKAGES } from "@/server/graph/wards";
+
 import { estimateMove, MOVING_ASSUMPTIONS } from "./moving";
 
 type Item = DecisionRequest["inventory"]["items"][number];
@@ -46,8 +48,10 @@ function names(list: AnalysedItem[]): string {
   return list.map((a) => a.item.name).join(", ");
 }
 
-function fallbackRoutes(list: AnalysedItem[]): string {
-  const routes = new Set(list.map((a) => (wardRoute(a).action === "recycle" ? "appliance recycling" : "Meguro bulky-waste pickup")));
+function fallbackRoutes(list: AnalysedItem[], wardName: string): string {
+  const routes = new Set(
+    list.map((a) => (wardRoute(a).action === "recycle" ? "appliance recycling" : `${wardName} bulky-waste pickup`)),
+  );
   return [...routes].join(" or ");
 }
 
@@ -90,6 +94,7 @@ export function buildPlan(
     }
   }
 
+  const ward = WARD_PACKAGES[request.originWard];
   const infeasible = items.filter((a) => !chosen(a).feasible);
   const valid = infeasible.length === 0;
 
@@ -98,18 +103,18 @@ export function buildPlan(
   const steps: string[] = [];
   if (by("sell").length) {
     steps.push(
-      `List on Mercari or Jimoty today: ${names(by("sell"))}. If unsold by ${fallbackBy}, switch to ${fallbackRoutes(by("sell"))}.`,
+      `List on Mercari or Jimoty today: ${names(by("sell"))}. If unsold by ${fallbackBy}, switch to ${fallbackRoutes(by("sell"), ward.ward.name)}.`,
     );
   }
   if (by("give_away").length) {
     steps.push(
-      `Offer for free on Jimoty: ${names(by("give_away"))}. If nobody collects by ${fallbackBy}, switch to ${fallbackRoutes(by("give_away"))}.`,
+      `Offer for free on Jimoty: ${names(by("give_away"))}. If nobody collects by ${fallbackBy}, switch to ${fallbackRoutes(by("give_away"), ward.ward.name)}.`,
     );
   }
   if (by("dispose").length) {
     const fees = by("dispose").reduce((s, a) => s + (a.wardFeeJpy ?? 0), 0);
     steps.push(
-      `Book Meguro bulky-waste pickup (online or 03-5715-0053) for ${names(by("dispose"))}; buy ${yen(fees)} of Meguro stickers and put items out by 8:00 on collection day.`,
+      `Book ${ward.ward.name} bulky-waste pickup (online or ${ward.reception.phone || "the ward office"}) for ${names(by("dispose"))}; buy ${yen(fees)} of ${ward.ward.name} stickers and put items out by 8:00 on collection day.`,
     );
   }
   if (by("recycle").length) {
@@ -203,7 +208,14 @@ export function buildPlans(request: DecisionRequest, items: AnalysedItem[], toda
 
   const candidates: BuiltPlan[] = [
     buildPlan("move-everything", "Move everything", request, items, assign(() => "move"), today),
-    buildPlan("ward-route", "Meguro pickup / recycling for everything", request, items, assign((a) => wardRoute(a).action), today),
+    buildPlan(
+      "ward-route",
+      `${WARD_PACKAGES[request.originWard].ward.name} pickup / recycling for everything`,
+      request,
+      items,
+      assign((a) => wardRoute(a).action),
+      today,
+    ),
     buildPlan("resell-first", "Sell or give away first", request, items, assign(resellFirstAction), today),
   ];
   const signature = (p: BuiltPlan) => JSON.stringify(p.meta.actions);

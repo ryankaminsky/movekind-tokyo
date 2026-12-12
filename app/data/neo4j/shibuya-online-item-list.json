@@ -1,0 +1,3488 @@
+{
+ "source": "Shibuya City — 粗大ごみ品目手数料一覧 (bulky-waste item fee list, HTML version of sibuyaku_Sodaitesuuryou202512.pdf)",
+ "ward": "shibuya",
+ "url": "https://www.city.shibuya.tokyo.jp/kurashi/gomi/kateigomi/sibuyaku_sodaitesuuryou.html",
+ "pdfUrl": "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/d8c9c9e1737f49c8b9d3c3629f671057/sibuyaku_Sodaitesuuryou202512.pdf",
+ "pageUpdatedAt": "2025-12-10",
+ "retrievedAt": "2026-12-12",
+ "note": "Every row of the fee table, saved verbatim. category = kana index row on the page; synonyms = 類似品/類義語 text. ticketA = ¥200 tickets, ticketB = ¥300 tickets, as listed.",
+ "counts": {
+  "あ行": 40,
+  "か行": 95,
+  "さ行": 70,
+  "た行": 76,
+  "な行": 15,
+  "は行": 84,
+  "ま行": 23,
+  "や行": 3,
+  "ら行": 24,
+  "わ行": 3,
+  "total": 433
+ },
+ "items": [
+  {
+   "category": "あ行",
+   "item": "アイスボックス",
+   "synonyms": "クーラーボックス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アイロン",
+   "synonyms": "アイロン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アイロン台",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アコーディオンドア（幅120cm以下の物)）",
+   "synonyms": "扉",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アコーディオンカーテン（幅120cmを超える物）",
+   "synonyms": "アコーディオンカーテン",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "アタッシュケース",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "編み機",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "網戸",
+   "synonyms": "雨戸」、障子、ふすま、建具",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アルミパイプ洋服かけ・ハンガーラック（高さ1m未満）",
+   "synonyms": "アルミパイプ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アルミパイプ洋服かけ・ハンガーラック（回転式または高さ1m以上）",
+   "synonyms": "アルミパイプ",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "アンテナ（室内用・BS・CS用）",
+   "synonyms": "BSアンテナ、CS アンテナ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "アンプ",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "池 （家庭庭園用）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "衣桁",
+   "synonyms": "着物掛け",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "衣装ケース（一段ものに限る）",
+   "synonyms": "衣装箱",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "いす（ソファーを除く）",
+   "synonyms": "オットマン、スツール、ベビーチェア、サマーチェア、シャワーチェア、椅子、イス、風呂いす",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "板 （注）一束10kgまで",
+   "synonyms": "板、木の板",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "板ガラス （注）一束10kgまで",
+   "synonyms": "ガラス、硝子",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "一輪車(乗り物)",
+   "synonyms": "１輪車",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "井戸用ポンプ・井戸用モーター（家庭使用）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "ウインドサーフィンボード",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "ウインドサーフィンボード一式",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "ウインドファン（フロン使用のものは除く）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "植木・植木鉢（土を取り除いたもの）",
+   "synonyms": "観葉植物、プランター、造花",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "ウエストマッサージ器",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "ウォーターサーバー",
+   "synonyms": "冷水器",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "ウォーターベッド（水・空気を抜いたもの）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "ウォシュレット（温水洗浄便座）",
+   "synonyms": "洗浄便座",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "ウクレレ",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "ウッドカーペット（6畳未満）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "ウッドカーペット（6畳以上）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "エアーベッド（空気を抜いた物）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "MDプレーヤー",
+   "synonyms": "MD、ｍｄ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "延長コード（ドラムコード）（ドラムの直径が30cm以上の物）",
+   "synonyms": "電源コード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "オイルヒーター",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "OA機器（ワープロを除く）",
+   "synonyms": "OA、oa",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "あ行",
+   "item": "オーブンレンジ",
+   "synonyms": "オーブン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "置物（花器・花瓶除く）",
+   "synonyms": "置きもの",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "桶",
+   "synonyms": "おけ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "あ行",
+   "item": "オルガン",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "か行",
+   "item": "カーテンレール （注）180㎝以下に切断してください。",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "鏡",
+   "synonyms": "ミラー、全身鏡、全身ミラー、姿見",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "額縁",
+   "synonyms": "額",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "かご",
+   "synonyms": "水切りかご、自転車かご、洗濯かご、鳥かごなど、カゴ、籠",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "傘立て",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "加湿器",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ガスオーブン",
+   "synonyms": "ガスオーブンレンジ",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ガス給湯器・湯沸器",
+   "synonyms": "給湯器、湯沸かし器",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ガスコンロ・IHコンロ",
+   "synonyms": "コンロ、ガステーブル、ガス台",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "カセットコンロ",
+   "synonyms": "卓上コンロ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "カセットデッキ （注）電池は必ず抜いて、電池の種類に応じて適正に廃棄してください。",
+   "synonyms": "ラジカセ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "楽器類（オルガン、シンセサイザーおよびギターを除く）",
+   "synonyms": "ドラム（単体）、バイオリンなど",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "金網（最大辺100cm未満）",
+   "synonyms": "フェンス、ラティス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "鞄",
+   "synonyms": "リュックサック",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "かばん（旅行かばん、リュックサック）",
+   "synonyms": "ボストンバッグ、リュック、カバン、ランドセル",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "画板",
+   "synonyms": "ガバン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "花瓶",
+   "synonyms": "花器",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "鎌 （注）危険のないようガムテープなどで刃の部分を保護してください。",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "カラーコーン",
+   "synonyms": "コーン、パイロン、三角コーン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "カラオケ演奏装置",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ガラス",
+   "synonyms": "硝子",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ガラス製テーブル(最大辺100cm未満)",
+   "synonyms": "ガラステーブル;ガラス天板テーブル;ガラス製テーブル",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ガラス製テーブル(最大辺100cm以上)",
+   "synonyms": "ガラステーブル;ガラス天板テーブル;ガラス製テーブル",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ガラス天板(最大辺100cm未満)",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ガラス天板(最大辺100cm以上)",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "革製品",
+   "synonyms": "革製品、革物、皮革製品、鞄",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "缶（ドラム缶を除く） （注）中身は空にしてください。",
+   "synonyms": "灯油缶、一斗缶など",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "簡易・携帯便器",
+   "synonyms": "簡易便座、携帯便座",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "換気扇",
+   "synonyms": "換気扇フード、レンジフード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "看板 （注）業務用はお申し込みできません",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "看板（電飾） （注）業務用はお申し込みできません",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "キーボード（楽器）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キーボード（パソコン）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キーボックス",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ギター",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ギターのハードケース （注）ギター入り可",
+   "synonyms": "ギター、ギターケース",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キックボード（電動式はバッテリーを除いたもの）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "木箱",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "脚立",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キャビネット サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "たんす、タンス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キャビネット サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "たんす、タンス",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "キャビネット サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "たんす、タンス",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "キャビネット サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "たんす、タンス",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "か行",
+   "item": "キャビネット サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "たんす、タンス",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "か行",
+   "item": "キャリア （注）箱型のものは、「箱物家具」の品物を選択してください。",
+   "synonyms": "ルーフキャリア",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キャンバス",
+   "synonyms": "キャンパス・イーゼル",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キャンプ用品（テント・タープ・寝袋）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キャンプ用品（いす・テーブル）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "キャンプ用品（いす付きテーブル）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "キャンプ用品（野外調理器）",
+   "synonyms": "バーべキュー鉄板、コンロなど",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "鏡台（高さ40cm未満） （注）いすは別受付",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "鏡台（高さ40cm以上70cm未満） （注）いすは別受付",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 3,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "鏡台（高さ70cm以上） （注）いすは別受付",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "業務用ゲーム機（家庭使用） （注）業務用はお申し込みできません。",
+   "synonyms": "スロットマシン、電動麻雀台など",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "か行",
+   "item": "空気入れ（長さ30cm以上のもの）",
+   "synonyms": "空気入",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "空気清浄機",
+   "synonyms": "清浄機、エアークリーナー、プラズマクラスター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "クーラーボックス",
+   "synonyms": "アイスボックス、クーラーバッグ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "草刈り鎌",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "クッション",
+   "synonyms": "クッション",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "クッション（ビーズクッション）",
+   "synonyms": "発泡",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "クリスマスツリー",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "車いす（20kgまで） （注）電動車椅子はバッテリーをはずしてください",
+   "synonyms": "車椅子",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "クローゼット サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "クローゼット、洋服タンス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "クローゼット サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "クローゼット、洋服タンス",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "クローゼット サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "クローゼット、洋服タンス",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "クローゼット サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "クローゼット、洋服タンス",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "か行",
+   "item": "クローゼット サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "クローゼット、洋服タンス",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "か行",
+   "item": "化粧箱",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "げた箱 サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "下駄箱、シューズボックス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "げた箱 サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "下駄箱、シューズボックス",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "げた箱 サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "下駄箱、シューズボックス",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "げた箱 サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "下駄箱、シューズボックス",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "か行",
+   "item": "げた箱 サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "下駄箱、シューズボックス",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "か行",
+   "item": "健康いす",
+   "synonyms": "健康椅子",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "健康器具(小型)",
+   "synonyms": "ステッパー、振動マシーン、小型健康器具",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "剣道防具",
+   "synonyms": "剣道用具、剣道用品",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "高圧洗浄機",
+   "synonyms": "洗浄機、コンプレッサー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "工具類（工具箱・大工道具など、家庭使用）",
+   "synonyms": "電気ドリル、チェーンソー、ジャッキ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "行李",
+   "synonyms": "柳行李、竹行李、はんがい、つづら",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "コーヒーメーカー",
+   "synonyms": "エスプレッソマシーン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "小型調理器",
+   "synonyms": "ロースター、炭酸水製造機、ノンフライヤー、低温調理器",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ござ",
+   "synonyms": "ゴザ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "こたつ・家具調こたつ（天板は含まず。最大辺100cm未満）",
+   "synonyms": "コタツ、こたつテーブル",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "こたつ・家具調こたつ（天板は含まず。最大辺100cm以上）",
+   "synonyms": "コタツ、こたつテーブル",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "こたつ天板",
+   "synonyms": "てんばん",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "こたつ布団",
+   "synonyms": "こたつ用布団、こたつぶとん",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "子供用遊具(150cm未満)",
+   "synonyms": "玩具;遊具;おもちゃ;オモチャ;子供遊具,すべり台,ブランコ,ジャングルジム",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "子供用遊具(150cm未満)",
+   "synonyms": "すべり台,ブランコ,ジャングルジム",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "碁盤・将棋盤",
+   "synonyms": "囲碁、碁盤、将棋、将棋盤",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "コピー機",
+   "synonyms": "複写機、複合機",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "か行",
+   "item": "ごみ箱",
+   "synonyms": "ゴミ箱、ダストボックス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ゴムボート",
+   "synonyms": "ボート",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "米びつ",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ゴルフクラブ（14本まで）",
+   "synonyms": "ゴルフ、クラブ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "か行",
+   "item": "ゴルフバッグ",
+   "synonyms": "ゴルフ、キャディーバッグ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "サーフボード",
+   "synonyms": "ボディーボード、ブギーボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "サイクリングマシーン（健康器具）",
+   "synonyms": "サイクリング、エアロバイク、ロデオマシーン",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "座いす",
+   "synonyms": "座椅子",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "座いす（二人掛け以上）",
+   "synonyms": "座椅子",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "座布団（5枚まで）",
+   "synonyms": "座ぶとん、座ブトン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "三脚",
+   "synonyms": "一脚",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "三輪車（子供用）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "三輪車（大人用）",
+   "synonyms": "三輪自転車",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "敷物・ホットカーペット（一畳以下）",
+   "synonyms": "カーペット;絨毯;じゅうたん;玄関マット;電気カーペット;敷き物",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "敷物・ホットカーペット（一畳を超える）",
+   "synonyms": "カーペット;絨毯;じゅうたん;玄関マット;電気カーペット;敷き物",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "自転車（16インチ未満のもの）",
+   "synonyms": "チャリンコ、二輪車、マウンテンバイク、ママチャリ、ストライダー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "自転車（16インチ以上のもの）",
+   "synonyms": "チャリンコ、二輪車、マウンテンバイク、ママチャリ",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "自転車の車輪",
+   "synonyms": "自転車のタイヤ、タイヤ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "芝刈り機（エンジン式を除く）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "写真引き伸ばし器 （注）業務用はお申し込みできません。",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "シュレッダー（高さ60cm未満）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "シュレッダー（高さ60cm以上）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "浄水機",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "照明器具 （注）蛍光灯は外して資源としてお出しください。",
+   "synonyms": "シーリングライト、LED照明、電気スタンド",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "除湿機",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "食器洗い乾燥機",
+   "synonyms": "食洗器",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "食器乾燥機",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "ショッピングカート",
+   "synonyms": "キャリーカート、シルバーカー、カート",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "シルバーカー",
+   "synonyms": "シルバーカート、手押し車、歩行器、歩行車",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "寝具用すのこ",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "シングルベッド（ベッドマットを除く）",
+   "synonyms": "ベッド",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "シンセサイザー",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "水槽（最大辺50cm未満）",
+   "synonyms": "金魚鉢",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "水槽（最大辺50cm以上）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "炊飯器",
+   "synonyms": "炊飯ジャー、ジャー、電気釜",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スーツケース",
+   "synonyms": "トランク、ジュラルミンケース",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スキー板・ストック",
+   "synonyms": "スキー、ストック、スキー板",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スキー用品（板・ストック除く）",
+   "synonyms": "スキーバッグ、スキー靴",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スキャナ",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スケートボード",
+   "synonyms": "スケボー、スケート用品",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スコップ・シャベル",
+   "synonyms": "鍬、鋤",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "すだれ",
+   "synonyms": "よしず",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スタンド式灰皿",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スチーム暖房機",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "ステッパー",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "ステレオセット（ミニコンポ以外/幅80cm以上）",
+   "synonyms": "コンポ;オーディオ",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "さ行",
+   "item": "ストーブ（ファンヒーター）",
+   "synonyms": "ヒーター",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "ストーブ（ファンヒーターを除く）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "ストーブガード",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スノーボード",
+   "synonyms": "スノボ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "すのこ",
+   "synonyms": "簀の子",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スピーカー（最大辺50cm未満／1セット）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "スピーカー（最大辺50cm以上／1セット）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "すべり台",
+   "synonyms": "滑り台",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "ズボンプレス機",
+   "synonyms": "ズボンプレッサー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "製図机",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "製図板",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "製図用ドラフター",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "精米機（家庭使用）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "整理ダンス サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "タンス、箪笥、引出し、チェスト",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "整理ダンス サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "タンス、箪笥、引出し、チェスト",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "整理ダンス サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "タンス、箪笥、引出し、チェスト",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "整理ダンス サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "タンス、箪笥、引出し、チェスト",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "さ行",
+   "item": "整理ダンス サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "タンス、箪笥、引出し、チェスト",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "さ行",
+   "item": "セミダブルベッド（ベッドマットを除く）",
+   "synonyms": "ベッド",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "さ行",
+   "item": "扇風機",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "洗面化粧台",
+   "synonyms": "洗面台",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "掃除機",
+   "synonyms": "ダイソン、ロボット掃除機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "掃除用具",
+   "synonyms": "デッキブラシ、ほうき、竹ぼうき、モップなど",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "足温機・フットバス",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "さ行",
+   "item": "ソファー（1人掛け）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "さ行",
+   "item": "ソファー（3人掛け以上のもの・L型）",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "さ行",
+   "item": "ソファー（2人掛け）",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "さ行",
+   "item": "ソファーベッド",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "さ行",
+   "item": "そり",
+   "synonyms": "ソリ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "台 （最大辺1m未満）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "台 （最大辺1m以上）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "台車",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "体操用マット",
+   "synonyms": "体操マット;体育マット",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "ダイビング用品(ボンベを除く)",
+   "synonyms": "フィン,ゴーグル,シュノーケル,ウエットスーツ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "タイヤチェーン",
+   "synonyms": "チェーン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "タイルカーペット（1束5枚まで）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "高枝切りばさみ",
+   "synonyms": "高枝ばさみ、ハサミ、鋏",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "畳（半畳）",
+   "synonyms": "たたみ",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "畳（1畳）",
+   "synonyms": "たたみ",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "畳（軽量・ウレタンのみ）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "卓球台",
+   "synonyms": "ビリヤード台",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "た行",
+   "item": "脱水機",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "建具（アルミサッシおよびガラス戸）",
+   "synonyms": "サッシ、窓",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "建具（アルミサッシおよびガラス戸を除く）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "棚 サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "食器棚、チェスト、簡易棚、スチール棚、収納棚、収納ケース、飾り棚、CDラック、戸棚、サイドボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "棚 サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "食器棚、チェスト、簡易棚、スチール棚、収納棚、収納ケース、飾り棚、CDラック、戸棚、サイドボード",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "棚 サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "食器棚、チェスト、簡易棚、スチール棚、収納棚、収納ケース、飾り棚、CDラック、戸棚、サイドボード",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "棚 サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "食器棚、チェスト、簡易棚、スチール棚、収納棚、収納ケース、飾り棚、CDラック、戸棚、サイドボード",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "た行",
+   "item": "棚 サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "食器棚、チェスト、簡易棚、スチール棚、収納棚、収納ケース、飾り棚、CDラック、戸棚、サイドボード",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "た行",
+   "item": "ダブルベッド（ベッドマットを除く）",
+   "synonyms": "ベッド、キング、クィーン、Wベッド",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "た行",
+   "item": "たらい",
+   "synonyms": "タライ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "樽",
+   "synonyms": "漬物樽、酒樽など",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "タンス サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "たんす、箪笥、整理だんす、茶だんす、押入だんす、引き出し、引出し、チェスト",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "タンス サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "たんす、箪笥、整理だんす、茶だんす、押入だんす、引き出し、引出し、チェスト",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "タンス サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "たんす、箪笥、整理だんす、茶だんす、押入だんす、引き出し、引出し、チェスト",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "タンス サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "たんす、箪笥、整理だんす、茶だんす、押入だんす、引き出し、引出し、チェスト",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "た行",
+   "item": "タンス サイズE（幅および高さの合計が 360cm以上のもの）",
+   "synonyms": "たんす、箪笥、整理だんす、茶だんす、押入だんす、引き出し、引出し、チェスト",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "ダンベルプレート（10kg単位）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "チャイルドシート",
+   "synonyms": "ジュニアシート、ブースターシート",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "茶箱",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "超音波風呂",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "ついたて(屏風)",
+   "synonyms": "びょうぶ、パーテーション",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "机",
+   "synonyms": "勉強机、学習机、ライティングデスク、パソコンデスク、PCデスク",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "突っ張り棚（棚板が一段のものに限る）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "突っ張り棒（10本まで）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "壺",
+   "synonyms": "瓶、かめ、つぼ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "釣り竿（10本まで）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "DVDプレーヤー",
+   "synonyms": "DVD、DVD Recorder",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "DVDレコーダー",
+   "synonyms": "DVD、DVD Recorder、ブルーレイレコーダー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "テーブル・座卓（最大辺が100cm未満のもの。ガラス製天板のものを除く。）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "テーブル・座卓（最大辺が100cm以上150cm未満のもの。ガラス製天板のものを除く。）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "テーブル・座卓（最大辺が150cm以上のもの。ガラス製天板のものを除く。）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "テーブルの脚（4本単位）",
+   "synonyms": "脚、足",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "手提金庫（耐火金庫除く）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "デジタルチューナー",
+   "synonyms": "チューナー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "鉄アレイ・ダンベル（10kg単位）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "鉄製の棒（180cm・10kgまで）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "鉄板類",
+   "synonyms": "アングル、アルミ板、スチール板、ステンレス板、段差板など",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "テニスラケット",
+   "synonyms": "テニス、ラケット",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "テレビ台（幅1m未満）",
+   "synonyms": "TV台",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "テレビ台（幅1m以上で天板がガラス製以外のもの）",
+   "synonyms": "TV台",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "テレビ台（幅1m以上で天板がガラス製のもの）",
+   "synonyms": "TV台",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "電子書籍端末",
+   "synonyms": "電子書籍端末",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "電子ピアノ",
+   "synonyms": "エレクトーン",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "た行",
+   "item": "電子レンジ",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "天体望遠鏡（本体のみ）",
+   "synonyms": "望遠鏡",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "テント（キャンプ用）",
+   "synonyms": "テント、ターブ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "電動自転車（16インチ未満のもの） （注）バッテリーを取り外してお出しください",
+   "synonyms": "電動自転車",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "電動自転車（16インチ以上のもの） （注）バッテリーを取り外してお出しください",
+   "synonyms": "電動自転車",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "天板（最大辺が100cm未満のもの。ガラス天板を除く。）",
+   "synonyms": "テーブル天板、こたつ天板、こたつ板;カウンター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "天板（最大辺が100cm以上150cm未満のもの。ガラス天板を除く。）",
+   "synonyms": "テーブル天板、こたつ天板、こたつ板;カウンター",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "天板（最大辺が150cm以上のもの。ガラス天板を除く。）",
+   "synonyms": "テーブル天板、こたつ天板、こたつ板;カウンター",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "電話機",
+   "synonyms": "電話、FAX",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "電話台",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "トイレ便座",
+   "synonyms": "トイレ、便座",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "謄写版",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "トースター",
+   "synonyms": "オーブントースター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "時計",
+   "synonyms": "掛け時計、置き時計",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "トタン板",
+   "synonyms": "波板、ブリキ板など",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "扉",
+   "synonyms": "ドア、引き戸",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "ドライヤー（家庭使用）",
+   "synonyms": "ヘアアイロン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "ドラムセット一式",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "ドレッサー（高さ40cm未満） （注）いすは別受付",
+   "synonyms": "化粧台、鏡台",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "た行",
+   "item": "ドレッサー（高さ40cm以上70cm未満） （注）いすは別受付",
+   "synonyms": "化粧台、鏡台",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "た行",
+   "item": "ドレッサー（高さ70cm以上） （注）いすは別受付",
+   "synonyms": "化粧台、鏡台",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "な行",
+   "item": "長いす",
+   "synonyms": "長椅子",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "な行",
+   "item": "流し台・シンク",
+   "synonyms": "流し",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "鍋",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "生ごみ処理機(10㎏未満)",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "生ごみ処理機(10㎏以上)",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "24時間風呂",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "な行",
+   "item": "二段ベッド",
+   "synonyms": "2段ベッド",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "な行",
+   "item": "乳児用具(ベビーベッドを除く)",
+   "synonyms": "ベビーガード、ベビーゲート、ベビーサークル、歩行器、おまる、ゆりかごなど",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "人形",
+   "synonyms": "五月人形、ひな人形など、雛人形",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "人形ケース （注）人形入り可",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "ぬいぐるみ（30cm以上の物）",
+   "synonyms": "ぬいぐるみ、大きなぬいぐるみ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "ネコ車（運搬用一輪車）",
+   "synonyms": "ねこ車",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "寝袋",
+   "synonyms": "シュラフ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "乗物玩具（150㎝未満）",
+   "synonyms": "自動車、木馬など、乗用玩具、スイングカー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "な行",
+   "item": "乗物玩具（150㎝以上）",
+   "synonyms": "自動車、木馬など、乗用玩具、スイングカー",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "バーベルの重り（10kg単位）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "バーベルの棒",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パイプいす",
+   "synonyms": "パイプ椅子",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パイプベッド",
+   "synonyms": "ベッド",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "パイプ類 （注）180㎝以下に切断してください。",
+   "synonyms": "物干しパイプ、塩ビパイプ、筒",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パイプワゴン",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "蝿帳",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "バケツ",
+   "synonyms": "たらい",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "箱物家具 サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "押し入れタンス、すきま家具、キャビネット、げた箱、サイドボード、書棚、食器棚、茶だんす、棚、スチール棚、タンス、チェスト、戸棚、本棚、ロッカー、脇机、ガス台、流し台、仏壇、ペット小屋、物置（解体したもの）、レンジ台、パイプ棚、ライディングディスク、クローゼット、ラック、収納棚、TVボード、整理タンス",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "箱物家具 サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "押し入れタンス、すきま家具、キャビネット、げた箱、サイドボード、書棚、食器棚、茶だんす、棚、スチール棚、タンス、チェスト、戸棚、本棚、ロッカー、脇机、ガス台、流し台、仏壇、ペット小屋、物置（解体したもの）、レンジ台、パイプ棚、ライディングディスク、クローゼット、ラック、収納棚、TVボード、整理タンス",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "箱物家具 サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "押し入れタンス、すきま家具、キャビネット、げた箱、サイドボード、書棚、食器棚、茶だんす、棚、スチール棚、タンス、チェスト、戸棚、本棚、ロッカー、脇机、ガス台、流し台、仏壇、ペット小屋、物置（解体したもの）、レンジ台、パイプ棚、ライディングディスク、クローゼット、ラック、収納棚、TVボード、整理タンス",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "箱物家具 サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "押し入れタンス、すきま家具、キャビネット、げた箱、サイドボード、書棚、食器棚、茶だんす、棚、スチール棚、タンス、チェスト、戸棚、本棚、ロッカー、脇机、ガス台、流し台、仏壇、ペット小屋、物置（解体したもの）、レンジ台、パイプ棚、ライディングディスク、クローゼット、ラック、収納棚、TVボード、整理タンス",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "は行",
+   "item": "箱物家具 サイズE (幅および高さの合計が360cm以上のもの)",
+   "synonyms": "押し入れタンス、すきま家具、キャビネット、げた箱、サイドボード、書棚、食器棚、茶だんす、棚、スチール棚、タンス、チェスト、戸棚、本棚、ロッカー、脇机、ガス台、流し台、仏壇、ペット小屋、物置（解体したもの）、レンジ台、パイプ棚、ライディングディスク、クローゼット、ラック、収納棚、TVボード、整理タンス",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "は行",
+   "item": "はしご （注）180cm以下に切断してください。",
+   "synonyms": "梯子",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パソコンケース （注）パソコン入りは不可",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "肌かけ・夏掛け・タオルケット",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パチンコ台（手動式） （注）業務用はお申し込みできません。",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パチンコ台（電動式） （注）業務用はお申し込みできません。",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "バット（野球・ソフトボール用） （注）一束5本まで",
+   "synonyms": "金属バット、木製バット",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "バドミントンラケット",
+   "synonyms": "バドミントン、ラケット",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パネル",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "パネルヒーター",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "パラソル",
+   "synonyms": "ビーチパラソル",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ハロゲンヒーター",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ビールケース・酒ケース",
+   "synonyms": "ビール、酒",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "美顔器",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ビデオカメラ",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ビデオデッキ",
+   "synonyms": "ビデオ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "雛壇",
+   "synonyms": "ひな壇",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "火鉢・七輪 （注）灰や炭は取り除いてください。",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ファックス機器（30cm角以上の物）",
+   "synonyms": "ファックス、FAX",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ファンヒーター・温風ヒーター",
+   "synonyms": "温風器",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "仏壇 サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "仏壇 サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "仏壇 サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "仏壇 サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "は行",
+   "item": "仏壇 サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "は行",
+   "item": "布団",
+   "synonyms": "ふとん;フトン、毛布、羽毛布団、敷パット、布団カバー、ベッドパッド、ベッドカバー、夏掛け;タオルケット",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ふとん乾燥機",
+   "synonyms": "布団乾燥機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "布団乾燥機",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "踏み台",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "譜面立て",
+   "synonyms": "譜面台",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ブラインド",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ぶら下がり健康器",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "プラスチックケース",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ブランコ",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "プリンター（高さ20cm以下の物）",
+   "synonyms": "プリンター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "プリンター（高さ20cm超30cm以下の物）",
+   "synonyms": "プリンター",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "プリンター（高さ30cm超の物）",
+   "synonyms": "プリンター",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "風呂ガマ",
+   "synonyms": "風呂釜",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "プロジェクター",
+   "synonyms": "映写機",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "風呂ふた",
+   "synonyms": "風呂フタ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "噴霧器",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ペット小屋 サイズA（解体済、幅および高さの合計が135cm以下のもの）",
+   "synonyms": "ペット小屋、犬小屋、鳥小屋",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ペット小屋 サイズB（解体済、幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "ペット小屋、犬小屋、鳥小屋",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "ペット小屋 サイズC（解体済、幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "ペット小屋、犬小屋、鳥小屋",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "ペット小屋 サイズD（解体済、幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "ペット小屋、犬小屋、鳥小屋",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "は行",
+   "item": "ペット小屋 サイズE（解体済、幅および高さの合計が360cm以上のもの）",
+   "synonyms": "ペット小屋、犬小屋、鳥小屋",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "は行",
+   "item": "ベッドヘッド",
+   "synonyms": "ベッドボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ベッドマット",
+   "synonyms": "脚付きベットマット",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "ペット用品（ペット小屋を除く）",
+   "synonyms": "ペットサークル、ペットゲージ、ペットトイレ、ペットキャリーなど",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ベニヤ板（30cm角以上の物） （注）一束10kgまで",
+   "synonyms": "ベニヤ板、ベニヤ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ベビーカー（乳母車）",
+   "synonyms": "ベビーカー、乳母車",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ベビーベッド（ベッドマットを除く）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "ベビーベッドマット",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ベビーバス",
+   "synonyms": "ベビー浴槽",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ヘルスメーター・体重計",
+   "synonyms": "計量器、体組成計",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ヘルメット",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "便器",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "ベンチプレス",
+   "synonyms": "ベンチプレス台",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "は行",
+   "item": "ボウリングの球",
+   "synonyms": "ボウリング",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ホースリール(ホース含む)",
+   "synonyms": "ホース、リール",
+   "feeJpy": 0,
+   "ticketA": 0,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ホームベーカリー",
+   "synonyms": "ホームベーカリー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ポット",
+   "synonyms": "電気ポット",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ホットプレート",
+   "synonyms": "たこ焼き器、ワッフル",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ボディーボード",
+   "synonyms": "ブギーボード",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ポリタンク （注）中身は事前に処分してください",
+   "synonyms": "ポリ容器、タンク、水タンク",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "ホワイトボード",
+   "synonyms": "黒板、白板",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "本立て",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "本棚 サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "書棚",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "は行",
+   "item": "本棚 サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "書棚",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "本棚 サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "書棚",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "は行",
+   "item": "本棚 サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "書棚",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "は行",
+   "item": "本棚 サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "書棚",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "ま行",
+   "item": "枕",
+   "synonyms": "ピロー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "マッサージ器（手持ち式）",
+   "synonyms": "フットマッサージ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "マッサージチェア・電動リクライニングチェア（重さ25kg未満）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ま行",
+   "item": "マッサージチェア・電動リクライニングチェア（重さ25kg以上50㎏以下）（注）重さ50kgを超えるものは回収できません。",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ま行",
+   "item": "マットレス(軽量・薄手のもの、折り畳めるもの ） （注）これ以外はベッドマット",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "松葉杖（1セット）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "マネキン（カットマネキン・頭部）",
+   "synonyms": "カットウィッグ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "ミキサー",
+   "synonyms": "ジューサー、フードプロセッサー",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "ミシン",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "ま行",
+   "item": "ミシン（卓上式のものを除く）",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ま行",
+   "item": "ミニステレオコンポ（幅80cm未満）",
+   "synonyms": "オーディオ機器、ミニコンポ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "無線機（小型・家庭使用）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "毛布",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "餅つき機（家庭使用）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "モニターアーム",
+   "synonyms": "ディスプレイスタンド;モニタースタンド",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "物置 サイズA (幅および高さの合計が135cm以下で、解体したもの)",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "物置 サイズB (幅および高さの合計が135cmを超え180cm以下で、解体したもの)",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "ま行",
+   "item": "物置 サイズC (幅および高さの合計が180cmを超え270cm以下で、解体したもの)",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ま行",
+   "item": "物置 サイズD (幅および高さの合計が270cmを超え360cm未満で、解体したもの)",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ま行",
+   "item": "物置 サイズE (幅および高さの合計が360cm以上で、解体したもの)",
+   "synonyms": "",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "ま行",
+   "item": "物干し竿 （注）長さが180㎝を超える場合は、事前に渋谷区清掃事務所（03-5467-4300）にご相談ください。",
+   "synonyms": "竿、さお",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "物干し台（プラスチック製） （注）水を入れて使用するもの",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ま行",
+   "item": "物干し台（コンクリート製）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "や行",
+   "item": "郵便受け",
+   "synonyms": "ポスト",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "や行",
+   "item": "ヨガマット",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "や行",
+   "item": "浴槽",
+   "synonyms": "湯船、湯舟",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "ライティングデスク",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "ラジオ",
+   "synonyms": "ラジカセ",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "ラック",
+   "synonyms": "オーディオラック、シューズラック、スリッパラック、ベビーラック、マガジンラックなど",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "ラミネーター",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "ランニングマシーン",
+   "synonyms": "ウォーキングマシーン",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ら行",
+   "item": "リヤカー",
+   "synonyms": "",
+   "feeJpy": 1800,
+   "ticketA": 0,
+   "ticketB": 6
+  },
+  {
+   "category": "ら行",
+   "item": "両そで机",
+   "synonyms": "両袖デスク、両袖机",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "ら行",
+   "item": "ルームランナー",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ら行",
+   "item": "冷水器（フロン使用のものは除く）",
+   "synonyms": "冷水機、ウォーターサーバー",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "冷風機",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "レーザーディスクプレーヤー",
+   "synonyms": "レーザーディスク",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "レンジ台 サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "レンジボード;キッチンボード;キッチンラック",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "レンジ台 サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "レンジボード;キッチンボード;キッチンラック",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "レンジ台 サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "レンジボード;キッチンボード;キッチンラック",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "レンジ台 サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "レンジボード;キッチンボード;キッチンラック",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ら行",
+   "item": "レンジ台 サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "レンジボード;キッチンボード;キッチンラック",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "ら行",
+   "item": "ローイングマシン",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "ローラーブレード（スケート）",
+   "synonyms": "ローラーブレード、ローラースケート",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "ロールカーテン",
+   "synonyms": "映写用スクリーン",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "ロッカー サイズA（幅および高さの合計が135cm以下のもの）",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "ら行",
+   "item": "ロッカー サイズB（幅および高さの合計が135cmを超え180cm以下のもの）",
+   "synonyms": "",
+   "feeJpy": 900,
+   "ticketA": 0,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "ロッカー サイズC（幅および高さの合計が180cmを超え270cm以下のもの）",
+   "synonyms": "",
+   "feeJpy": 1300,
+   "ticketA": 2,
+   "ticketB": 3
+  },
+  {
+   "category": "ら行",
+   "item": "ロッカー サイズD（幅および高さの合計が270cmを超え360cm未満のもの）",
+   "synonyms": "",
+   "feeJpy": 2300,
+   "ticketA": 1,
+   "ticketB": 7
+  },
+  {
+   "category": "ら行",
+   "item": "ロッカー サイズE（幅および高さの合計が360cm以上のもの）",
+   "synonyms": "",
+   "feeJpy": 3200,
+   "ticketA": 1,
+   "ticketB": 10
+  },
+  {
+   "category": "わ行",
+   "item": "ワープロ",
+   "synonyms": "タイプライター",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "わ行",
+   "item": "脇机",
+   "synonyms": "袖机、サイドデスク、サイドテーブル",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  },
+  {
+   "category": "わ行",
+   "item": "ワゴン",
+   "synonyms": "",
+   "feeJpy": 400,
+   "ticketA": 2,
+   "ticketB": 0
+  }
+ ]
+}

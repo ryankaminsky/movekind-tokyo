@@ -23,7 +23,7 @@ export type RuleKind =
   | "not_accepted";
 
 /** Which measurement a size band is defined on, matching how the ward words its bands. */
-export type Measure = "any" | "width" | "height" | "longestSide" | "twoLongestSum";
+export type Measure = "any" | "width" | "height" | "longestSide" | "twoLongestSum" | "widthPlusHeight";
 
 export type SizeBand = {
   id: string;
@@ -62,8 +62,11 @@ export type WardPackage = {
   ward: { slug: WardSlug; name: string; nameJa: string };
   version: string;
   status: "loaded" | "not_loaded";
-  /** Days the ward says collection can take after booking. */
+  /** Days collection can take after booking (stated by the ward, or an assumption — see leadDaysStated). */
   collectionLeadDays: number;
+  leadDaysStated: boolean;
+  /** Main reception for bulky-waste bookings (also a BookingChannel). */
+  reception: { label: string; phone: string; hours: string; url: string };
   documents: SourceDocumentMeta[];
   bookingChannels: BookingChannel[];
   rules: DisposalRuleDef[];

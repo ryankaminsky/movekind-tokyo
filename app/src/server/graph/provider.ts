@@ -29,7 +29,7 @@ export async function getEvidenceProvider(): Promise<ProviderResult> {
   if (!config) {
     return {
       provider: await localProvider(),
-      notice: "Neo4j isn't configured, so rules come from the local Meguro data package (same sources, not the graph).",
+      notice: "Neo4j isn't configured, so rules come from the local ward data packages (same sources, not the graph).",
     };
   }
   const driver = createDriver(config);
@@ -41,7 +41,7 @@ export async function getEvidenceProvider(): Promise<ProviderResult> {
     console.error("[graph] Neo4j unreachable, using local package:", error instanceof Error ? error.message : error);
     return {
       provider: await localProvider(),
-      notice: "Neo4j couldn't be reached, so rules come from the local Meguro data package (same sources, not the graph).",
+      notice: "Neo4j couldn't be reached, so rules come from the local ward data packages (same sources, not the graph).",
     };
   }
 }

@@ -33,7 +33,9 @@ const yen = (n: number) => `¥${Math.round(n).toLocaleString("en-US")}`;
 
 export type ItemAnalysis = AnalysedItem & { category: string | null; rule: RuleEvidence | null };
 
-function disposalInfo(rule: RuleEvidence | null): DisposalInfo {
+type Ward = (typeof WARD_PACKAGES)[keyof typeof WARD_PACKAGES];
+
+function disposalInfo(rule: RuleEvidence | null, ward: Ward): DisposalInfo {
   if (!rule) {
     return {
       kind: "no_rule",
@@ -42,7 +44,9 @@ function disposalInfo(rule: RuleEvidence | null): DisposalInfo {
       measuredCm: null,
       measureLabel: "",
       stickers: null,
-      instructions: "Call the Meguro Bulky Waste Reception Center (03-5715-0053) to confirm whether and how it can be collected.",
+      instructions: ward.reception.phone
+        ? `Call the ${ward.reception.label} (${ward.reception.phone}) to confirm whether and how it can be collected.`
+        : `${ward.ward.name} disposal rules aren't loaded yet — check with the ward office.`,
       booking: null,
       ruleId: null,
     };
@@ -60,7 +64,13 @@ function disposalInfo(rule: RuleEvidence | null): DisposalInfo {
   };
 }
 
-function buildOptions(rule: RuleEvidence | null, resale: ResaleEstimate, moveShareJpy: number, daysLeft: number): ActionOption[] {
+function buildOptions(
+  rule: RuleEvidence | null,
+  resale: ResaleEstimate,
+  moveShareJpy: number,
+  daysLeft: number,
+  ward: Ward,
+): ActionOption[] {
   const feasible = (action: ItemAction) => daysLeft >= MIN_DAYS[action];
 
   const wardRoute: ActionOption =
@@ -78,8 +88,12 @@ function buildOptions(rule: RuleEvidence | null, resale: ResaleEstimate, moveSha
             expectedCostJpy: rule.feeJpy,
             effort: EFFORT.dispose,
             feasible: feasible("dispose"),
-            note: `Meguro bulky-waste pickup ${yen(rule.feeJpy)}${rule.stickerCombination ? ` (${rule.stickerCombination})` : ""}${
-              daysLeft < 14 && feasible("dispose") ? " — book today, collection can take ~2 weeks" : ""
+            note: `${ward.ward.name} bulky-waste pickup ${yen(rule.feeJpy)}${rule.stickerCombination ? ` (${rule.stickerCombination})` : ""}${
+              daysLeft < ward.collectionLeadDays && feasible("dispose")
+                ? ward.leadDaysStated
+                  ? " — book today, collection can take ~2 weeks"
+                  : " — book today; the ward doesn't publish a waiting time"
+                : ""
             }.`,
           }
         : {
@@ -125,7 +139,7 @@ function buildOptions(rule: RuleEvidence | null, resale: ResaleEstimate, moveSha
 
 const ACTION_LABEL: Record<ItemAction, string> = {
   move: "move it",
-  dispose: "Meguro bulky-waste pickup",
+  dispose: "ward bulky-waste pickup",
   sell: "sell it",
   give_away: "give it away",
   recycle: "appliance recycling",
@@ -144,7 +158,7 @@ function itemReasons(a: ItemAnalysis, action: ItemAction, priority: Priority, tr
     reasons.push(truckNote);
   }
   if (a.rule?.kind === "bulky_fee" && action !== "dispose" && a.rule.feeJpy != null && alternatives[0]?.action !== "dispose") {
-    reasons.push(`Fallback: Meguro bulky-waste pickup costs ${yen(a.rule.feeJpy)}.`);
+    reasons.push(`Fallback: ward bulky-waste pickup costs ${yen(a.rule.feeJpy)}.`);
   }
   if (a.rule?.sizeBandLabel && a.rule.measuredCm != null) {
     reasons.push(`Size band: ${a.rule.sizeBandLabel} (${MEASURE_LABELS[a.rule.measure]} = ${a.rule.measuredCm} cm).`);
@@ -199,9 +213,11 @@ export async function recommend(
   if (pkg.status !== "loaded") {
     warnings.push(`${pkg.ward.name} disposal rules are not loaded yet, so ward pickup fees are unknown.`);
   }
-  if (daysLeft < 14) {
+  if (pkg.status === "loaded" && daysLeft < pkg.collectionLeadDays) {
     warnings.push(
-      `Only ${daysLeft} day${daysLeft === 1 ? "" : "s"} until the deadline: Meguro says bulky-waste collection can take about two weeks after booking.`,
+      pkg.leadDaysStated
+        ? `Only ${daysLeft} day${daysLeft === 1 ? "" : "s"} until the deadline: ${pkg.ward.name} says bulky-waste collection can take about two weeks after booking.`
+        : `Only ${daysLeft} day${daysLeft === 1 ? "" : "s"} until the deadline: ${pkg.ward.name} doesn't publish a waiting time for bulky-waste collection, so this plan assumes up to two weeks.`,
     );
   }
 
@@ -220,7 +236,7 @@ export async function recommend(
       ms: category ? Math.round((performance.now() - started) * 10) / 10 : 0,
     });
     const resale = estimateResale(item, category, daysLeft);
-    const options = buildOptions(rule, resale, fullMove.perItemJpy[item.id] ?? 0, daysLeft);
+    const options = buildOptions(rule, resale, fullMove.perItemJpy[item.id] ?? 0, daysLeft, pkg);
     analyses.push({ item, category, rule, resale, options, wardFeeJpy: rule?.feeJpy ?? null });
   }
 
@@ -249,7 +265,7 @@ export async function recommend(
     name: a.item.name,
     category: a.category,
     categoryName: CATEGORIES.find((c) => c.slug === a.category)?.name ?? null,
-    disposal: disposalInfo(a.rule),
+    disposal: disposalInfo(a.rule, pkg),
     resaleFactors: a.resale.factors,
     options: a.options,
   }));
@@ -258,6 +274,17 @@ export async function recommend(
     result,
     analyses,
     meta: {
+      ward: {
+        slug: pkg.ward.slug,
+        name: pkg.ward.name,
+        nameJa: pkg.ward.nameJa,
+        receptionLabel: pkg.reception.label,
+        phone: pkg.reception.phone,
+        hours: pkg.reception.hours,
+        receptionUrl: pkg.reception.url,
+        leadDays: pkg.collectionLeadDays,
+        leadDaysStated: pkg.leadDaysStated,
+      },
       evidenceSource: provider.source,
       ...(notice ? { notice } : {}),
       daysUntilDeadline: daysLeft,

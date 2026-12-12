@@ -19,7 +19,7 @@ export type MoveDetailsForm = {
 
 export const ORIGIN_WARDS: { slug: OriginWard; name: string; ready: boolean }[] = [
   { slug: "meguro", name: "Meguro", ready: true },
-  { slug: "shibuya", name: "Shibuya", ready: false },
+  { slug: "shibuya", name: "Shibuya", ready: true },
   { slug: "minato", name: "Minato", ready: false },
 ];
 

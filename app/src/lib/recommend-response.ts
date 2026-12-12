@@ -63,7 +63,21 @@ export type GraphTrace = {
   lookups: GraphLookup[];
 };
 
+export type WardInfo = {
+  slug: string;
+  name: string;
+  nameJa: string;
+  receptionLabel: string;
+  phone: string;
+  hours: string;
+  receptionUrl: string;
+  leadDays: number;
+  /** False when the ward doesn't publish a waiting time and leadDays is an assumption. */
+  leadDaysStated: boolean;
+};
+
 export type RecommendMeta = {
+  ward: WardInfo;
   /** Where disposal rules came from: the live graph, or the labelled local fallback. */
   evidenceSource: "neo4j" | "local-package";
   notice?: string;

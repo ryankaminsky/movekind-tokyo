@@ -6,7 +6,7 @@ import { neo4jEvidenceProvider, packageEvidenceProvider, RULE_LOOKUP_QUERY } fro
 import { measurements } from "./measures.ts";
 import { formatSummary, seedWard } from "./seed.ts";
 import type { CypherRunner, Dimensions, LoadedDocument } from "./types.ts";
-import { MEGURO, MEGURO_ITEM_LIST, WARD_PACKAGES } from "./wards.ts";
+import { itemListAnomalies, MEGURO, MEGURO_ITEM_LIST, SHIBUYA, SHIBUYA_ITEM_LIST, WARD_PACKAGES } from "./wards.ts";
 
 let docs: LoadedDocument[];
 beforeAll(async () => {
@@ -106,7 +106,7 @@ describe("local-package evidence (labelled fallback)", () => {
   });
 
   it("returns nothing for wards that are not loaded, unknown categories or off-list sizes", async () => {
-    expect(await provider().lookup({ ward: "shibuya", category: "sofa", dimensions: dims(160, 80, 80) })).toBeNull();
+    expect(await provider().lookup({ ward: "minato", category: "sofa", dimensions: dims(160, 80, 80) })).toBeNull();
     expect(await look("piano", dims(150, 60, 120))).toBeNull();
     expect(await look("sofa", dims(240, 90, 80))).toBeNull();
   });
@@ -184,5 +184,47 @@ describe("seedWard (mocked driver boundary)", () => {
     hashes["meguro-online-item-list"] = "old";
     const summary = await seedWard(recorder(hashes).run, MEGURO, docs);
     expect(summary.documents).toEqual({ added: 0, updated: 1, unchanged: 3 });
+  });
+});
+
+describe("Shibuya package", () => {
+  let shibuyaDocs: LoadedDocument[];
+  beforeAll(async () => {
+    shibuyaDocs = await loadDocuments(SHIBUYA);
+  });
+  const look = (ward: "meguro" | "shibuya", category: string, d: Dimensions) =>
+    packageEvidenceProvider(WARD_PACKAGES, { meguro: docs, shibuya: shibuyaDocs }).lookup({ ward, category, dimensions: d });
+
+  it("keeps all 433 official rows and every rule cites a real chunk", () => {
+    expect(SHIBUYA_ITEM_LIST.items).toHaveLength(433);
+    expect(validatePackage(SHIBUYA, shibuyaDocs)).toEqual([]);
+  });
+
+  it("flags rows whose own numbers don't add up, and never uses them", () => {
+    const flagged = itemListAnomalies(SHIBUYA_ITEM_LIST);
+    expect(flagged).toHaveLength(2);
+    expect(flagged.join("\n")).toMatch(/鏡台/);
+    expect(flagged.join("\n")).toMatch(/タンス」: サイズE ¥400/);
+    expect(SHIBUYA.rules.some((r) => r.section.startsWith("鏡台") || r.section.startsWith("タンス "))).toBe(false);
+    expect(itemListAnomalies(MEGURO_ITEM_LIST)).toEqual([]);
+  });
+
+  it("uses Shibuya's own fees and bands for the same furniture", async () => {
+    expect((await look("shibuya", "sofa", dims(160, 85, 80)))?.feeJpy).toBe(2300);
+    expect((await look("meguro", "sofa", dims(160, 85, 80)))?.feeJpy).toBe(2100);
+    // Storage: Meguro measures the two longest sides, Shibuya width + height.
+    const shelf = dims(60, 30, 90);
+    expect(await look("meguro", "storage", shelf)).toMatchObject({ feeJpy: 800, measure: "twoLongestSum", measuredCm: 150 });
+    expect(await look("shibuya", "storage", shelf)).toMatchObject({ feeJpy: 900, measure: "widthPlusHeight", measuredCm: 150 });
+    // A 100 cm table: "100 cm or less" in Meguro, "100 cm or more" band in Shibuya.
+    expect((await look("meguro", "table", dims(100, 50, 40)))?.feeJpy).toBe(400);
+    expect((await look("shibuya", "table", dims(100, 50, 40)))?.feeJpy).toBe(900);
+    expect((await look("shibuya", "tv-stand", dims(120, 40, 45)))?.feeJpy).toBe(900);
+    expect((await look("shibuya", "stove", dims(45, 45, 60)))?.feeJpy).toBe(400);
+  });
+
+  it("routes TVs to the 23-ward appliance recycling center", async () => {
+    const tv = await look("shibuya", "tv", dims(110, 10, 65));
+    expect(tv).toMatchObject({ kind: "not_accepted", booking: { url: "https://kaden23rc.jp/kaden23rc/" } });
   });
 });

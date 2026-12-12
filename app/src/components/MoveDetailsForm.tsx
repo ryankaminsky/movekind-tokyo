@@ -138,7 +138,7 @@ export function MoveDetailsForm({ inventory, busy = false, onSubmit }: Props) {
               </option>
             ))}
           </select>
-          <p className="mt-1 text-xs text-stone-500">Disposal rules are loaded for Meguro first.</p>
+          <p className="mt-1 text-xs text-stone-500">Disposal rules are loaded for Meguro and Shibuya.</p>
         </div>
         <div>
           <label htmlFor="destinationWard" className={labelClass}>
@@ -180,7 +180,7 @@ export function MoveDetailsForm({ inventory, busy = false, onSubmit }: Props) {
           {daysLeft !== null && daysLeft >= 0 && !errors.moveOutDeadline && (
             <p className={`mt-1 text-xs ${daysLeft < 14 ? "text-amber-700" : "text-stone-500"}`}>
               {daysLeft} day{daysLeft === 1 ? "" : "s"} left
-              {daysLeft < 14 ? " — Meguro bulky-waste pickup can take about two weeks to book." : ""}
+              {daysLeft < 14 ? " — ward bulky-waste pickup can take about two weeks to book." : ""}
             </p>
           )}
         </div>
