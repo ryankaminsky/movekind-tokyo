@@ -28,6 +28,8 @@ export type ItemMeta = {
   itemId: string;
   name: string;
   category: string | null;
+  /** Display name of the graph ItemCategory node, when the item mapped to one. */
+  categoryName: string | null;
   disposal: DisposalInfo;
   resaleFactors: string[];
   options: ActionOption[];
@@ -47,6 +49,20 @@ export type PlanMeta = {
   itemReasons: Record<string, string[]>;
 };
 
+/** One rule lookup as it actually ran (timed on the server, per item). */
+export type GraphLookup = {
+  itemId: string;
+  category: string | null;
+  ruleId: string | null;
+  ms: number;
+};
+
+export type GraphTrace = {
+  source: "neo4j" | "local-package";
+  totalMs: number;
+  lookups: GraphLookup[];
+};
+
 export type RecommendMeta = {
   /** Where disposal rules came from: the live graph, or the labelled local fallback. */
   evidenceSource: "neo4j" | "local-package";
@@ -55,6 +71,7 @@ export type RecommendMeta = {
   moveAssumptions: string[];
   items: ItemMeta[];
   plans: PlanMeta[];
+  trace: GraphTrace;
   warnings: string[];
 };
 

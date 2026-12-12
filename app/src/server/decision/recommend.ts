@@ -4,8 +4,8 @@ import {
   type RecommendationResult,
 } from "@/lib/contracts";
 import { daysUntil } from "@/lib/decision-request";
-import type { ActionOption, DisposalInfo, ItemAction, ItemMeta, RecommendMeta } from "@/lib/recommend-response";
-import { resolveCategory } from "@/server/graph/categories";
+import type { ActionOption, DisposalInfo, GraphLookup, ItemAction, ItemMeta, RecommendMeta } from "@/lib/recommend-response";
+import { CATEGORIES, resolveCategory } from "@/server/graph/categories";
 import { MEASURE_LABELS } from "@/server/graph/measures";
 import type { EvidenceProvider, RuleEvidence } from "@/server/graph/types";
 import { WARD_PACKAGES } from "@/server/graph/wards";
@@ -206,11 +206,19 @@ export async function recommend(
   }
 
   const analyses: ItemAnalysis[] = [];
+  const lookups: GraphLookup[] = [];
   for (const item of request.inventory.items as Item[]) {
     const category = resolveCategory(item.category, item.name);
+    const started = performance.now();
     const rule = category
       ? await provider.lookup({ ward: request.originWard, category, dimensions: item.dimensions })
       : null;
+    lookups.push({
+      itemId: item.id,
+      category,
+      ruleId: rule?.ruleId ?? null,
+      ms: category ? Math.round((performance.now() - started) * 10) / 10 : 0,
+    });
     const resale = estimateResale(item, category, daysLeft);
     const options = buildOptions(rule, resale, fullMove.perItemJpy[item.id] ?? 0, daysLeft);
     analyses.push({ item, category, rule, resale, options, wardFeeJpy: rule?.feeJpy ?? null });
@@ -240,6 +248,7 @@ export async function recommend(
     itemId: a.item.id,
     name: a.item.name,
     category: a.category,
+    categoryName: CATEGORIES.find((c) => c.slug === a.category)?.name ?? null,
     disposal: disposalInfo(a.rule),
     resaleFactors: a.resale.factors,
     options: a.options,
@@ -255,6 +264,11 @@ export async function recommend(
       moveAssumptions: fullMove.assumptions,
       items,
       plans: plans.map((p) => p.meta),
+      trace: {
+        source: provider.source,
+        totalMs: Math.round(lookups.reduce((s, l) => s + l.ms, 0) * 10) / 10,
+        lookups,
+      },
       warnings,
     },
   };

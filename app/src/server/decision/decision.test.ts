@@ -183,3 +183,16 @@ describe("per-plan item reasons", () => {
     for (const r of result.itemRecommendations) expect(recommended.itemReasons[r.itemId]).toEqual(r.reasons);
   });
 });
+
+describe("graph trace", () => {
+  it("records one timed lookup per item, labelled with the evidence source", async () => {
+    const { meta } = await recommend(request(), provider, today);
+    expect(meta.trace.source).toBe("local-package");
+    expect(meta.trace.lookups.map((l) => l.itemId)).toEqual(livingRoom.map((i) => i.id));
+    const piano = meta.trace.lookups.find((l) => l.itemId === "item-7")!;
+    expect(piano).toMatchObject({ category: null, ruleId: null, ms: 0 });
+    const sofa = meta.trace.lookups.find((l) => l.itemId === "item-1")!;
+    expect(sofa.ruleId).toBe("meguro-sofa-two-plus");
+    expect(meta.items.find((i) => i.itemId === "item-1")!.categoryName).toBe("Sofa");
+  });
+});

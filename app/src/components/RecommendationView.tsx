@@ -5,7 +5,9 @@ import { Fragment, useState } from "react";
 import type { DecisionRequest, RecommendationResult } from "@/lib/contracts";
 import { addDays, isoDate } from "@/lib/decision-request";
 import type { ItemAction, ItemMeta, PlanMeta, RecommendMeta } from "@/lib/recommend-response";
+import { CopyCypherButton, ProvenanceGraph } from "@/components/GraphViews";
 import { ItemThumb } from "@/components/ItemThumb";
+import { itemProvenanceCypher, planProvenanceCypher } from "@/lib/cypher";
 
 type Props = {
   request: DecisionRequest;
@@ -20,11 +22,26 @@ type ItemRec = RecommendationResult["itemRecommendations"][number];
 const yen = (n: number) => `¥${Math.round(n).toLocaleString("en-US")}`;
 
 const ACTIONS: Record<ItemAction, { label: string; className: string }> = {
-  sell: { label: "Sell", className: "bg-emerald-100 text-emerald-800 ring-emerald-200" },
-  give_away: { label: "Give away", className: "bg-sky-100 text-sky-800 ring-sky-200" },
-  dispose: { label: "Meguro pickup", className: "bg-amber-100 text-amber-900 ring-amber-200" },
-  recycle: { label: "Appliance recycling", className: "bg-violet-100 text-violet-800 ring-violet-200" },
-  move: { label: "Move", className: "bg-stone-200 text-stone-800 ring-stone-300" },
+  sell: {
+    label: "Sell",
+    className: "bg-emerald-100 text-emerald-800 ring-emerald-200",
+  },
+  give_away: {
+    label: "Give away",
+    className: "bg-sky-100 text-sky-800 ring-sky-200",
+  },
+  dispose: {
+    label: "Meguro pickup",
+    className: "bg-amber-100 text-amber-900 ring-amber-200",
+  },
+  recycle: {
+    label: "Appliance recycling",
+    className: "bg-violet-100 text-violet-800 ring-violet-200",
+  },
+  move: {
+    label: "Move",
+    className: "bg-stone-200 text-stone-800 ring-stone-300",
+  },
 };
 const ACTION_ORDER: ItemAction[] = ["sell", "give_away", "dispose", "recycle", "move"];
 
@@ -39,7 +56,9 @@ const PRIORITY_LABEL: Record<DecisionRequest["priority"], string> = {
 function ActionChip({ action }: { action: ItemAction }) {
   const a = ACTIONS[action];
   return (
-    <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${a.className}`}>
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${a.className}`}
+    >
       {a.label}
     </span>
   );
@@ -108,7 +127,8 @@ function SourceBadge({ meta }: { meta: RecommendMeta }) {
     </span>
   ) : (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900 ring-1 ring-amber-300">
-      <span className="size-1.5 rounded-full bg-amber-500" aria-hidden /> Local Meguro data package — Neo4j not connected
+      <span className="size-1.5 rounded-full bg-amber-500" aria-hidden /> Local Meguro data package — Neo4j not
+      connected
     </span>
   );
 }
@@ -136,7 +156,14 @@ function planMoney(plan: Plan, planMeta: PlanMeta) {
   ].filter(Boolean);
   const costs = plan.totalCost.expected;
   const proceeds = planMeta.expectedIncomeJpy;
-  return { costs, low: plan.totalCost.low, high: plan.totalCost.high, parts: parts.join(" · "), proceeds, net: proceeds - costs };
+  return {
+    costs,
+    low: plan.totalCost.low,
+    high: plan.totalCost.high,
+    parts: parts.join(" · "),
+    proceeds,
+    net: proceeds - costs,
+  };
 }
 
 function NetLabel({ net, className = "" }: { net: number; className?: string }) {
@@ -180,16 +207,22 @@ function PlanCard({
       <div className="flex items-start justify-between gap-2">
         <h4 className="text-sm font-semibold text-stone-900">{plan.title}</h4>
         {planMeta.recommended ? (
-          <span className="shrink-0 rounded-full bg-teal-700 px-2 py-0.5 text-[11px] font-semibold text-white">Recommended</span>
+          <span className="shrink-0 rounded-full bg-teal-700 px-2 py-0.5 text-[11px] font-semibold text-white">
+            Recommended
+          </span>
         ) : excluded ? (
-          <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-800">Excluded</span>
+          <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-800">
+            Excluded
+          </span>
         ) : null}
       </div>
       {(() => {
         const m = planMoney(plan, planMeta);
         return (
           <>
-            <p className={`mt-2 text-lg font-semibold tabular-nums ${m.net >= 0 ? "text-emerald-700" : "text-stone-900"}`}>
+            <p
+              className={`mt-2 text-lg font-semibold tabular-nums ${m.net >= 0 ? "text-emerald-700" : "text-stone-900"}`}
+            >
               <NetLabel net={m.net} className="mr-1.5 text-xs font-medium text-stone-500" />
               {netValue(m.net)}
             </p>
@@ -233,8 +266,16 @@ function planChecklist(plan: Plan, planMeta: PlanMeta, meta: RecommendMeta, requ
 
   const sell = idsBy("sell").length;
   const give = idsBy("give_away").length;
-  if (sell) steps.push({ when: "Today", text: `List ${plural(sell)} on Mercari or Jimoty` });
-  if (give) steps.push({ when: "Today", text: `Offer ${plural(give)} for free on Jimoty` });
+  if (sell)
+    steps.push({
+      when: "Today",
+      text: `List ${plural(sell)} on Mercari or Jimoty`,
+    });
+  if (give)
+    steps.push({
+      when: "Today",
+      text: `Offer ${plural(give)} for free on Jimoty`,
+    });
 
   const dispose = idsBy("dispose");
   if (dispose.length) {
@@ -248,18 +289,39 @@ function planChecklist(plan: Plan, planMeta: PlanMeta, meta: RecommendMeta, requ
       b += c?.b ?? 0;
       fee += (c?.a ?? 0) * 200 + (c?.b ?? 0) * 300;
     }
-    steps.push({ when: "Today", text: `Book Meguro pickup for ${plural(dispose.length)} — online or 03-5715-0053` });
-    if (a || b) steps.push({ when: "Before pickup", text: `Buy Meguro stickers: ${a} × A + ${b} × B (${yen(fee)})` });
-    steps.push({ when: "Pickup day", text: "Put items out by 8:00 with stickers showing the date and your name" });
+    steps.push({
+      when: "Today",
+      text: `Book Meguro pickup for ${plural(dispose.length)} — online or 03-5715-0053`,
+    });
+    if (a || b)
+      steps.push({
+        when: "Before pickup",
+        text: `Buy Meguro stickers: ${a} × A + ${b} × B (${yen(fee)})`,
+      });
+    steps.push({
+      when: "Pickup day",
+      text: "Put items out by 8:00 with stickers showing the date and your name",
+    });
   }
-  if (sell || give) steps.push({ when: fallbackLabel, text: "Anything still here: switch it to Meguro pickup or recycling" });
+  if (sell || give)
+    steps.push({
+      when: fallbackLabel,
+      text: "Anything still here: switch it to Meguro pickup or recycling",
+    });
 
   const recycle = idsBy("recycle").length;
-  if (recycle) steps.push({ when: "Before moving", text: `Arrange appliance recycling for ${plural(recycle)} via the retailer or maker` });
+  if (recycle)
+    steps.push({
+      when: "Before moving",
+      text: `Arrange appliance recycling for ${plural(recycle)} via the retailer or maker`,
+    });
 
   if (planMeta.itemsMoved) {
     const range = plan.steps.find((s) => s.startsWith("Get mover quotes"))?.match(/\(estimate ([^)]+)\)/)?.[1];
-    steps.push({ when: "This week", text: `Get mover quotes for ${plural(planMeta.itemsMoved)}${range ? ` (est. ${range})` : ""}` });
+    steps.push({
+      when: "This week",
+      text: `Get mover quotes for ${plural(planMeta.itemsMoved)}${range ? ` (est. ${range})` : ""}`,
+    });
   }
   return steps;
 }
@@ -290,11 +352,17 @@ function PlanSummary({
   return (
     <div className="rounded-3xl bg-stone-900 p-5 text-white sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className={`text-xs font-semibold uppercase tracking-wide ${isRecommended ? "text-teal-300" : "text-amber-300"}`}>
+        <p
+          className={`text-xs font-semibold uppercase tracking-wide ${isRecommended ? "text-teal-300" : "text-amber-300"}`}
+        >
           {isRecommended ? "Recommended plan" : "Alternative plan"}
         </p>
         {!isRecommended && (
-          <button type="button" onClick={onBack} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium hover:bg-white/20">
+          <button
+            type="button"
+            onClick={onBack}
+            className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium hover:bg-white/20"
+          >
             Back to recommended: {recommendedTitle}
           </button>
         )}
@@ -412,7 +480,11 @@ function CostCell({ item, rec, highlighted }: { item: ItemMeta; rec: ItemRec; hi
 function ProceedsCell({ rec, action }: { rec: ItemRec; action: ItemAction }) {
   const highlighted = action === "sell";
   if (action === "give_away") {
-    return <p className="rounded-lg bg-sky-50 px-2 py-1 text-sm font-medium text-sky-800 ring-1 ring-sky-200">Free to a new home</p>;
+    return (
+      <p className="rounded-lg bg-sky-50 px-2 py-1 text-sm font-medium text-sky-800 ring-1 ring-sky-200">
+        Free to a new home
+      </p>
+    );
   }
   return (
     <div className={`rounded-lg px-2 py-1 ${highlighted ? "bg-emerald-50 ring-1 ring-emerald-200" : ""}`}>
@@ -448,12 +520,22 @@ function NextStep({
       return (
         <div className="flex flex-wrap gap-1.5">
           {mercari && (
-            <a href={mercari} target="_blank" rel="noreferrer" className={`${linkButton} border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100`}>
+            <a
+              href={mercari}
+              target="_blank"
+              rel="noreferrer"
+              className={`${linkButton} border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100`}
+            >
               Mercari ↗
             </a>
           )}
           {jimoty && (
-            <a href={jimoty} target="_blank" rel="noreferrer" className={`${linkButton} border-stone-300 text-stone-700 hover:bg-stone-50`}>
+            <a
+              href={jimoty}
+              target="_blank"
+              rel="noreferrer"
+              className={`${linkButton} border-stone-300 text-stone-700 hover:bg-stone-50`}
+            >
               Jimoty ↗
             </a>
           )}
@@ -461,7 +543,12 @@ function NextStep({
       );
     case "give_away":
       return jimoty ? (
-        <a href={jimoty} target="_blank" rel="noreferrer" className={`${linkButton} border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100`}>
+        <a
+          href={jimoty}
+          target="_blank"
+          rel="noreferrer"
+          className={`${linkButton} border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100`}
+        >
           Offer free on Jimoty ↗
         </a>
       ) : null;
@@ -469,7 +556,12 @@ function NextStep({
     case "recycle":
       return booking ? (
         <div>
-          <a href={booking.url} target="_blank" rel="noreferrer" className={`${linkButton} border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100`}>
+          <a
+            href={booking.url}
+            target="_blank"
+            rel="noreferrer"
+            className={`${linkButton} border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100`}
+          >
             {action === "dispose" ? "Book Meguro pickup ↗" : "Appliance recycling guide ↗"}
           </a>
           {booking.phone && <p className="mt-1 text-xs text-stone-500">or call {booking.phone}</p>}
@@ -488,76 +580,120 @@ function WhyPanel({
   source,
   action,
   reasons,
+  ward,
 }: {
   rec: ItemRec;
   item: ItemMeta;
   source: RecommendMeta["evidenceSource"];
   action: ItemAction;
   reasons: string[];
+  ward: DecisionRequest["originWard"];
 }) {
   const ev = rec.evidence[0];
+  const d = item.disposal;
+  const counts = stickerCounts(d.stickers);
   return (
-    <div className="grid gap-4 rounded-xl bg-stone-50 p-4 text-sm lg:grid-cols-2">
-      <div className="space-y-3">
-        <ul className="list-disc space-y-1 pl-5 text-stone-700">
-          {reasons.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
-        <table className="w-full text-left text-xs">
-          <thead className="text-stone-500">
-            <tr>
-              <th className="py-1 pr-3 font-medium">Option</th>
-              <th className="py-1 pr-3 font-medium">Expected cost</th>
-              <th className="py-1 pr-3 font-medium">Effort</th>
-              <th className="py-1 font-medium">In time?</th>
-            </tr>
-          </thead>
-          <tbody>
-            {item.options.map((o) => (
-              <tr key={o.action} className={`border-t border-stone-200 ${o.action === action ? "font-semibold text-stone-900" : "text-stone-600"}`}>
-                <td className="py-1.5 pr-3">{ACTIONS[o.action].label}</td>
-                <td className="py-1.5 pr-3 tabular-nums">{o.expectedCostJpy < 0 ? `+${yen(-o.expectedCostJpy)} net` : yen(o.expectedCostJpy)}</td>
-                <td className="py-1.5 pr-3">
-                  <Effort score={o.effort} />
-                </td>
-                <td className="py-1.5">{o.feasible ? "Yes" : "No"}</td>
-              </tr>
+    <div className="space-y-4 rounded-xl bg-stone-50 p-4 text-sm">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="space-y-3">
+          <ul className="list-disc space-y-1 pl-5 text-stone-700">
+            {reasons.map((r) => (
+              <li key={r}>{r}</li>
             ))}
-          </tbody>
-        </table>
-        <p className="text-[11px] text-stone-500">Resale factors: {item.resaleFactors.join(" · ")}</p>
-      </div>
-      {ev ? (
-        <div className="rounded-lg border border-teal-200 bg-white p-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-            Official source · {source === "neo4j" ? "retrieved from Neo4j" : "local data package (Neo4j not connected)"}
-          </p>
-          <p className="mt-1 font-medium text-stone-900">{ev.documentTitle}</p>
-          <blockquote className="mt-1.5 border-l-2 border-teal-400 pl-3 text-stone-700">{ev.excerpt}</blockquote>
-          {item.disposal.measuredCm != null && (
-            <p className="mt-2 text-xs text-stone-600">
-              Size band: {item.disposal.sizeBandLabel} ({item.disposal.measureLabel} {item.disposal.measuredCm} cm)
-            </p>
-          )}
-          <p className="mt-2 text-stone-700">{item.disposal.instructions}</p>
-          <p className="mt-2 text-xs text-stone-500">
-            <a href={ev.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-teal-800 underline underline-offset-2">
-              Official page
-            </a>{" "}
-            · verified {ev.verifiedAt} · chunk <code>{ev.chunkId}</code>
-            {item.disposal.ruleId && (
-              <>
-                {" "}
-                · rule <code>{item.disposal.ruleId}</code>
-              </>
-            )}
-          </p>
+          </ul>
+          <table className="w-full text-left text-xs">
+            <thead className="text-stone-500">
+              <tr>
+                <th className="py-1 pr-3 font-medium">Option</th>
+                <th className="py-1 pr-3 font-medium">Expected cost</th>
+                <th className="py-1 pr-3 font-medium">Effort</th>
+                <th className="py-1 font-medium">In time?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {item.options.map((o) => (
+                <tr
+                  key={o.action}
+                  className={`border-t border-stone-200 ${o.action === action ? "font-semibold text-stone-900" : "text-stone-600"}`}
+                >
+                  <td className="py-1.5 pr-3">{ACTIONS[o.action].label}</td>
+                  <td className="py-1.5 pr-3 tabular-nums">
+                    {o.expectedCostJpy < 0 ? `+${yen(-o.expectedCostJpy)} net` : yen(o.expectedCostJpy)}
+                  </td>
+                  <td className="py-1.5 pr-3">
+                    <Effort score={o.effort} />
+                  </td>
+                  <td className="py-1.5">{o.feasible ? "Yes" : "No"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-[11px] text-stone-500">Resale factors: {item.resaleFactors.join(" · ")}</p>
         </div>
-      ) : (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
-          No Meguro rule matched this item, so no fee is shown. {item.disposal.instructions}
-        </p>
+        {ev ? (
+          <div className="rounded-lg border border-teal-200 bg-white p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-800">
+              Official source ·{" "}
+              {source === "neo4j" ? "retrieved from Neo4j" : "local data package (Neo4j not connected)"}
+            </p>
+            <p className="mt-1 font-medium text-stone-900">{ev.documentTitle}</p>
+            <blockquote className="mt-1.5 border-l-2 border-teal-400 pl-3 text-stone-700">{ev.excerpt}</blockquote>
+            {item.disposal.measuredCm != null && (
+              <p className="mt-2 text-xs text-stone-600">
+                Size band: {item.disposal.sizeBandLabel} ({item.disposal.measureLabel} {item.disposal.measuredCm} cm)
+              </p>
+            )}
+            <p className="mt-2 text-stone-700">{item.disposal.instructions}</p>
+            <p className="mt-2 text-xs text-stone-500">
+              <a
+                href={ev.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-teal-800 underline underline-offset-2"
+              >
+                Official page
+              </a>{" "}
+              · verified {ev.verifiedAt} · chunk <code>{ev.chunkId}</code>
+              {item.disposal.ruleId && (
+                <>
+                  {" "}
+                  · rule <code>{item.disposal.ruleId}</code>
+                </>
+              )}
+            </p>
+          </div>
+        ) : (
+          <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
+            No Meguro rule matched this item, so no fee is shown. {item.disposal.instructions}
+          </p>
+        )}
+      </div>
+      {ev && d.ruleId && (
+        <div>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-600">Graph path for this item</p>
+            {source === "neo4j" && (
+              <CopyCypherButton cypher={itemProvenanceCypher(ward, d.ruleId)} label="Copy Cypher for Neo4j Browser" />
+            )}
+          </div>
+          <ProvenanceGraph
+            source={source}
+            input={{
+              ward: ward[0].toUpperCase() + ward.slice(1),
+              ruleId: d.ruleId,
+              categoryName: item.categoryName,
+              sizeBandLabel: d.sizeBandLabel || "Any size",
+              measured: d.measuredCm != null ? `${d.measuredCm} cm` : null,
+              fee:
+                rec.disposalCostJpy != null
+                  ? `${yen(rec.disposalCostJpy)}${counts ? ` · ${counts.a}A + ${counts.b}B` : ""}`
+                  : null,
+              bookingLabel: d.booking?.label ?? null,
+              chunkLabel: `#${ev.chunkId.split(":").pop()} ${ev.chunkId.startsWith("meguro-online-item-list") ? "「" + ev.excerpt.split("›").pop()!.split(":")[0].trim() + "」" : ev.excerpt.slice(0, 40)}`,
+              documentTitle: ev.documentTitle,
+            }}
+          />
+        </div>
       )}
     </div>
   );
@@ -569,15 +705,19 @@ function ItemTable({
   planMeta,
   request,
   thumbnails,
+  open,
+  setOpen,
 }: {
   result: RecommendationResult;
   meta: RecommendMeta;
   planMeta: PlanMeta;
   request: DecisionRequest;
   thumbnails: Record<string, string>;
+  open: string | null;
+  setOpen: (id: string | null) => void;
 }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const cols = "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-3";
+  const cols =
+    "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-3";
 
   let fees = 0;
   let a = 0;
@@ -601,7 +741,9 @@ function ItemTable({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-      <div className={`hidden border-b border-stone-200 bg-stone-50 px-4 py-2.5 text-xs font-medium text-stone-500 ${cols}`}>
+      <div
+        className={`hidden border-b border-stone-200 bg-stone-50 px-4 py-2.5 text-xs font-medium text-stone-500 ${cols}`}
+      >
         <span>Item</span>
         <span>Action</span>
         <span>Pickup / recycle cost</span>
@@ -618,7 +760,7 @@ function ItemTable({
           const isOpen = open === rec.itemId;
           return (
             <Fragment key={rec.itemId}>
-              <li className={`space-y-2 px-4 py-3 md:space-y-0 ${cols}`}>
+              <li id={`item-row-${rec.itemId}`} className={`scroll-mt-6 space-y-2 px-4 py-3 md:space-y-0 ${cols}`}>
                 <div className="flex items-center gap-3">
                   <ItemThumb src={thumbnails[rec.itemId]} index={i} size="sm" />
                   <span className="font-medium text-stone-900">{item.name}</span>
@@ -650,7 +792,14 @@ function ItemTable({
               </li>
               {isOpen && (
                 <li className="px-4 pb-4">
-                  <WhyPanel rec={rec} item={item} source={meta.evidenceSource} action={action} reasons={reasons} />
+                  <WhyPanel
+                    rec={rec}
+                    item={item}
+                    source={meta.evidenceSource}
+                    action={action}
+                    reasons={reasons}
+                    ward={request.originWard}
+                  />
                 </li>
               )}
             </Fragment>
@@ -677,10 +826,104 @@ function ItemTable({
   );
 }
 
+/* ---------- graph activity ---------- */
+
+function GraphActivity({
+  result,
+  meta,
+  ward,
+  thumbnails,
+  onOpen,
+}: {
+  result: RecommendationResult;
+  meta: RecommendMeta;
+  ward: DecisionRequest["originWard"];
+  thumbnails: Record<string, string>;
+  onOpen: (itemId: string) => void;
+}) {
+  const t = meta.trace;
+  const ruleIds = t.lookups.map((l) => l.ruleId).filter((id): id is string => Boolean(id));
+  const chunks = new Set(result.itemRecommendations.flatMap((r) => r.evidence.map((e) => e.chunkId)));
+  const docs = new Set(result.itemRecommendations.flatMap((r) => r.evidence.map((e) => e.documentId)));
+  const live = t.source === "neo4j";
+  return (
+    <details
+      className={`group rounded-2xl border ${live ? "border-teal-200 bg-teal-50/40" : "border-amber-200 bg-amber-50/40"}`}
+    >
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm">
+        <span className={`font-semibold ${live ? "text-teal-900" : "text-amber-900"}`}>
+          {live ? "Graph activity" : "Rule lookups (local package)"}
+        </span>
+        <span className="text-stone-700">
+          {t.lookups.length} lookups · {t.totalMs} ms total · {new Set(ruleIds).size} rules · {chunks.size} source rows
+          · {docs.size} document{docs.size === 1 ? "" : "s"}
+        </span>
+        <span className="ml-auto text-xs font-medium text-teal-800 group-open:hidden">Show each lookup ›</span>
+        <span className="ml-auto hidden text-xs font-medium text-teal-800 group-open:inline">Hide</span>
+      </summary>
+      <div className="border-t border-stone-200/70 px-4 pb-4 pt-3">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-stone-600">
+            {live
+              ? "Each row is one Cypher traversal run against Neo4j for this request, with its measured time."
+              : "Neo4j isn't connected, so these lookups ran against the local Meguro package."}
+          </p>
+          {live && ruleIds.length > 0 && (
+            <CopyCypherButton cypher={planProvenanceCypher(ward, ruleIds)} label="Copy Cypher for the whole plan" />
+          )}
+        </div>
+        <ol className="divide-y divide-stone-200/70 text-sm">
+          {t.lookups.map((l, i) => {
+            const item = meta.items.find((m) => m.itemId === l.itemId)!;
+            const rec = result.itemRecommendations.find((r) => r.itemId === l.itemId)!;
+            const d = item.disposal;
+            const ev = rec.evidence[0];
+            const outcome =
+              d.kind === "bulky_fee" && rec.disposalCostJpy != null
+                ? yen(rec.disposalCostJpy)
+                : d.kind === "not_accepted"
+                  ? "not bulky waste → recycling"
+                  : "no rule";
+            return (
+              <li key={l.itemId}>
+                <button
+                  type="button"
+                  onClick={() => onOpen(l.itemId)}
+                  className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-2 text-left hover:bg-white/60 md:grid-cols-[auto_minmax(0,1.2fr)_minmax(0,2.4fr)_minmax(0,1.4fr)_auto]"
+                >
+                  <ItemThumb src={thumbnails[l.itemId]} index={i} size="sm" />
+                  <span className="truncate font-medium text-stone-900">{item.name}</span>
+                  <span
+                    className="hidden truncate font-mono text-xs text-stone-600 md:block"
+                    title={`${ward} → ${l.category ?? "?"}${d.measuredCm != null ? ` → ${d.measureLabel} ${d.measuredCm} cm` : ""}${
+                      d.sizeBandLabel && d.sizeBandLabel !== "Any size" ? ` → ${d.sizeBandLabel}` : ""
+                    } → ${outcome}`}
+                  >
+                    {ward} → {l.category ?? "?"}
+                    {d.measuredCm != null ? ` → ${d.measureLabel} ${d.measuredCm} cm` : ""}
+                    {d.sizeBandLabel && d.sizeBandLabel !== "Any size" ? ` → ${d.sizeBandLabel}` : ""} → {outcome}
+                  </span>
+                  <span className="hidden truncate text-xs text-stone-500 md:block">
+                    {ev ? `← ${ev.chunkId}` : "—"}
+                  </span>
+                  <span className="text-right text-xs tabular-nums text-stone-500">
+                    {l.category ? `${l.ms} ms` : "skipped"} <span className="text-teal-800">›</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </details>
+  );
+}
+
 /* ---------- page ---------- */
 
 export function RecommendationView({ request, result, meta, thumbnails = {} }: Props) {
   const [selectedId, setSelectedId] = useState(result.recommendedPlanId);
+  const [openItem, setOpenItem] = useState<string | null>(null);
   const recommendedPlan = result.plans.find((p) => p.id === result.recommendedPlanId)!;
   const selected = result.plans.find((p) => p.id === selectedId) ?? recommendedPlan;
   const selectedMeta = meta.plans.find((p) => p.id === selected.id)!;
@@ -703,6 +946,18 @@ export function RecommendationView({ request, result, meta, thumbnails = {} }: P
           {meta.daysUntilDeadline} days until {request.moveOutDeadline}
         </span>
       </div>
+      <GraphActivity
+        result={result}
+        meta={meta}
+        ward={request.originWard}
+        thumbnails={thumbnails}
+        onOpen={(id) => {
+          setOpenItem(id);
+          requestAnimationFrame(() =>
+            document.getElementById(`item-row-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+          );
+        }}
+      />
       {meta.notice && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{meta.notice}</p>}
       {meta.warnings.length > 0 && (
         <details className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
@@ -750,10 +1005,19 @@ export function RecommendationView({ request, result, meta, thumbnails = {} }: P
           What to do with each item
           <span className="ml-2 font-normal text-stone-500">in “{selected.title}”</span>
         </h3>
-        <ItemTable result={result} meta={meta} planMeta={selectedMeta} request={request} thumbnails={thumbnails} />
+        <ItemTable
+          result={result}
+          meta={meta}
+          planMeta={selectedMeta}
+          request={request}
+          thumbnails={thumbnails}
+          open={openItem}
+          setOpen={setOpenItem}
+        />
         <details className="mt-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm">
           <summary className="cursor-pointer font-medium text-stone-800">
-            Moving everything would cost {yen(result.moveEstimate.low)}–{yen(result.moveEstimate.high)} — see assumptions
+            Moving everything would cost {yen(result.moveEstimate.low)}–{yen(result.moveEstimate.high)} — see
+            assumptions
           </summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-stone-600">
             {meta.moveAssumptions.map((m) => (
@@ -762,8 +1026,9 @@ export function RecommendationView({ request, result, meta, thumbnails = {} }: P
           </ul>
         </details>
         <p className="mt-4 text-xs leading-relaxed text-stone-500">
-          Fees and booking steps come from Meguro&apos;s official sources (open “Why?” on any row). Resale ranges and moving
-          costs are estimates — check the marketplace links and get mover quotes. Nothing is booked, listed or paid for you.
+          Fees and booking steps come from Meguro&apos;s official sources (open “Why?” on any row). Resale ranges and
+          moving costs are estimates — check the marketplace links and get mover quotes. Nothing is booked, listed or
+          paid for you.
         </p>
       </section>
     </div>
